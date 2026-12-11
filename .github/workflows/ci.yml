@@ -7,22 +7,24 @@ permissions:
   contents: read
 jobs:
   renderer:
-    name: Compile upstream ClassiCube 1.4.0
+    name: Compile patched CubeFusion renderer
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: ClassiCube/ClassiCube
-          ref: '1.4.0'
           persist-credentials: false
       - run: |
           sudo apt-get update
           sudo apt-get install -y libx11-dev libxi-dev libgl1-mesa-dev gcc-mingw-w64-x86-64
-          make linux RELEASE=1
-          make windows RELEASE=1 CC=x86_64-w64-mingw32-gcc
+          python3 scripts/models.py
+          git diff --exit-code -- client/src/FusionModels.h
+          gcc -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections scripts/test-mesh.c -o /tmp/fusion-mesh-test
+          /tmp/fusion-mesh-test
+          make -C client linux RELEASE=1 JOBS=2
+          make -C client windows RELEASE=1 CC=x86_64-w64-mingw32-gcc JOBS=2
           mkdir -p renderer
-          cp ClassiCube ClassiCube.exe license.txt renderer/
-          git rev-parse HEAD > renderer/upstream-commit.txt
+          cp client/ClassiCube client/ClassiCube.exe client/license.txt renderer/
+          printf "Upstream 38206c309f759fb7cec126e0857682d56eabbb08\nCubeFusion revision %s\n" "$GITHUB_SHA" > renderer/upstream-commit.txt
           file renderer/ClassiCube renderer/ClassiCube.exe
       - uses: actions/upload-artifact@v4
         with:

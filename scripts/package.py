@@ -22,6 +22,9 @@ else:raise RuntimeError('Node runtime license not found')
 cc='ClassiCube.exe' if win else 'ClassiCube'
 shutil.copy2(P/'renderer'/cc,stage/cc)
 shutil.copy2(P/'renderer/license.txt',stage/'CLASSICUBE-LICENSE.txt')
+(stage/'texpacks').mkdir(exist_ok=True)
+shutil.copy2(P/'client/misc/cc_textures.zip',stage/'texpacks/default.zip')
+shutil.copy2(P/'client/credits.txt',stage/'CLASSICUBE-CREDITS.txt')
 shutil.copy2(P/'renderer/upstream-commit.txt',stage/'CLASSICUBE-COMMIT.txt')
 if not win:
     for p in (stage/'CubeFusion',stage/cc,stage/'runtime/node'):p.chmod(0o755)

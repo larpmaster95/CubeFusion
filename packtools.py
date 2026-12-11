@@ -34,9 +34,9 @@ def original(n,size=16):
         im=Image.new('RGBA',(size,size));d=ImageDraw.Draw(im);d.line((size//2,size-1,size//2,2),fill=(*rgb,255),width=max(2,size//5));d.line((2,size//2,size-3,size//2),fill=(*rgb,255),width=2)
     return im
 
-def read_texture(z,n):
+def read_texture(z,n,category="blocks"):
     if not z:return None
-    candidates=[f'assets/minecraft/textures/blocks/{n}.png',f'textures/blocks/{n}.png']
+    candidates=[f'assets/minecraft/textures/{category}/{n}.png',f'textures/{category}/{n}.png']
     for name in candidates:
         try:
             info=z.getinfo(name)
@@ -47,6 +47,19 @@ def read_texture(z,n):
                 return im.convert('RGBA').crop((0,0,im.width,min(im.width,im.height)))
         except (KeyError,OSError,ValueError):pass
     return None
+
+# Java 1.8 item names. Real textures are read only from a user-selected pack.
+ITEM_TEXTURES={256:'iron_shovel',257:'iron_pickaxe',258:'iron_axe',259:'flint_and_steel',260:'apple',261:'bow_standby',262:'arrow',263:'coal',264:'diamond',265:'iron_ingot',266:'gold_ingot',267:'iron_sword',268:'wood_sword',269:'wood_shovel',270:'wood_pickaxe',271:'wood_axe',272:'stone_sword',273:'stone_shovel',274:'stone_pickaxe',275:'stone_axe',276:'diamond_sword',277:'diamond_shovel',278:'diamond_pickaxe',279:'diamond_axe',280:'stick',281:'bowl',282:'mushroom_stew',283:'gold_sword',284:'gold_shovel',285:'gold_pickaxe',286:'gold_axe',287:'string',288:'feather',289:'gunpowder',290:'wood_hoe',291:'stone_hoe',292:'iron_hoe',293:'diamond_hoe',294:'gold_hoe',295:'seeds_wheat',296:'wheat',297:'bread',318:'flint',319:'porkchop_raw',320:'porkchop_cooked',321:'painting',322:'apple_golden',323:'sign',324:'door_wood',325:'bucket_empty',326:'bucket_water',327:'bucket_lava',328:'minecart_normal',329:'saddle',330:'door_iron',331:'redstone_dust',332:'snowball',333:'boat',334:'leather',335:'bucket_milk',336:'brick',337:'clay_ball',338:'reeds',339:'paper',340:'book_normal',341:'slimeball',342:'minecart_chest',343:'minecart_furnace',344:'egg',345:'compass',346:'fishing_rod_uncast',347:'clock',348:'glowstone_dust',349:'fish_cod_raw',350:'fish_cod_cooked',351:'dye_powder_black',352:'bone',353:'sugar',354:'cake',355:'bed',356:'repeater',357:'cookie',358:'map_filled',359:'shears',360:'melon',361:'seeds_pumpkin',362:'seeds_melon',363:'beef_raw',364:'beef_cooked',365:'chicken_raw',366:'chicken_cooked',367:'rotten_flesh',368:'ender_pearl',369:'blaze_rod',370:'ghast_tear',371:'gold_nugget',372:'nether_wart',373:'potion_bottle_drinkable',374:'potion_bottle_empty',375:'spider_eye',376:'spider_eye_fermented',377:'blaze_powder',378:'magma_cream',379:'brewing_stand',380:'cauldron',381:'ender_eye',382:'melon_speckled',383:'spawn_egg',384:'experience_bottle',385:'fireball',386:'book_writable',387:'book_written',388:'emerald',389:'item_frame',390:'flower_pot',391:'carrot',392:'potato',393:'potato_baked',394:'potato_poisonous',395:'map_empty',396:'carrot_golden',397:'skull_skeleton',398:'carrot_on_a_stick',399:'nether_star',400:'pumpkin_pie',401:'fireworks',402:'fireworks_charge',403:'book_enchanted',404:'comparator',405:'netherbrick',406:'quartz',407:'minecart_tnt',408:'minecart_hopper',409:'prismarine_shard',410:'prismarine_crystals',411:'rabbit_raw',412:'rabbit_cooked',413:'rabbit_stew',414:'rabbit_foot',415:'rabbit_hide',416:'armor_stand',417:'horse_armor_iron',418:'horse_armor_gold',419:'horse_armor_diamond',420:'lead',421:'name_tag',422:'minecart_command_block',423:'mutton_raw',424:'mutton_cooked',425:'banner_base',427:'door_spruce',428:'door_birch',429:'door_jungle',430:'door_acacia',431:'door_dark_oak'}
+for base,material in [(298,'leather'),(302,'chainmail'),(306,'iron'),(310,'diamond'),(314,'gold')]:
+    for i,part in enumerate(['helmet','chestplate','leggings','boots']):ITEM_TEXTURES[base+i]=material+'_'+part
+
+def item_atlas(z):
+    atlas=Image.new('RGBA',(512,256));found=0
+    for item,n in ITEM_TEXTURES.items():
+        im=read_texture(z,n,'items')
+        if im is None:continue # native UI uses a name fallback instead of fake item art
+        found+=1;atlas.paste(im.resize((16,16),Image.Resampling.NEAREST),((item%32)*16,(item//32)*16))
+    return atlas,found
 
 def convert(catalog_path,output,source=None,size=16):
     cat=json.loads(pathlib.Path(catalog_path).read_text());atlas=Image.new('RGBA',(size*16,size*16));found=0
@@ -62,9 +75,12 @@ def convert(catalog_path,output,source=None,size=16):
                     alpha=im.getchannel('A');im=ImageChops.multiply(im.convert('RGB'),Image.new('RGB',im.size,'#83bc59')).convert('RGBA');im.putalpha(alpha)
             else:im=original(n,size)
             atlas.paste(im,((i%16)*size,(i//16)*size))
-        if source and not found:raise ValueError('No supported Java 1.8 block textures found in this ZIP/JAR')
+        items,item_found=item_atlas(z)
+        if source and not found and not item_found:raise ValueError('No supported Java 1.8 textures found in this ZIP/JAR')
         buf=io.BytesIO();atlas.save(buf,format='PNG');output=pathlib.Path(output);output.parent.mkdir(parents=True,exist_ok=True)
-        with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as out:out.writestr('terrain.png',buf.getvalue())
+        item_buf=io.BytesIO();items.save(item_buf,format='PNG')
+        with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as out:
+            out.writestr('terrain.png',buf.getvalue());out.writestr('fusion-items.png',item_buf.getvalue())
         return found,len(cat['tiles'])
     finally:
         if z:z.close()
