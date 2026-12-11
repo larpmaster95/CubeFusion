@@ -1,11 +1,11 @@
 {
   "name": "cubefusion",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Experimental ClassiCube / Java 1.8 compatibility client",
   "scripts": {
     "start": "node src/main.js",
-    "test": "node --test test/core.test.js",
+    "test": "node --test test/core.test.js test/prism.test.js",
     "build:native": "node-gyp rebuild",
     "install": "node -e \"console.log('Run npm run build:native to enable C decoder')\""
   },

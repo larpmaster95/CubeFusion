@@ -1,0 +1,6128 @@
+{
+  "tiles": [
+    "stone",
+    "grass_top",
+    "grass_side",
+    "dirt",
+    "cobblestone",
+    "planks_oak",
+    "sapling_oak",
+    "bedrock",
+    "water_flow",
+    "water_still",
+    "lava_flow",
+    "lava_still",
+    "sand",
+    "gravel",
+    "gold_ore",
+    "iron_ore",
+    "coal_ore",
+    "log_oak_top",
+    "log_oak",
+    "leaves_oak",
+    "glass",
+    "wool_colored_white",
+    "hardened_clay_stained_white",
+    "glass_white",
+    "wool_colored_orange",
+    "hardened_clay_stained_orange",
+    "glass_orange",
+    "wool_colored_magenta",
+    "hardened_clay_stained_magenta",
+    "glass_magenta",
+    "wool_colored_light_blue",
+    "hardened_clay_stained_light_blue",
+    "glass_light_blue",
+    "wool_colored_yellow",
+    "hardened_clay_stained_yellow",
+    "glass_yellow",
+    "wool_colored_lime",
+    "hardened_clay_stained_lime",
+    "glass_lime",
+    "wool_colored_pink",
+    "hardened_clay_stained_pink",
+    "glass_pink",
+    "wool_colored_gray",
+    "hardened_clay_stained_gray",
+    "glass_gray",
+    "wool_colored_silver",
+    "hardened_clay_stained_silver",
+    "glass_silver",
+    "wool_colored_cyan",
+    "hardened_clay_stained_cyan",
+    "glass_cyan",
+    "wool_colored_purple",
+    "hardened_clay_stained_purple",
+    "glass_purple",
+    "wool_colored_blue",
+    "hardened_clay_stained_blue",
+    "glass_blue",
+    "wool_colored_brown",
+    "hardened_clay_stained_brown",
+    "glass_brown",
+    "wool_colored_green",
+    "hardened_clay_stained_green",
+    "glass_green",
+    "wool_colored_red",
+    "hardened_clay_stained_red",
+    "glass_red",
+    "wool_colored_black",
+    "hardened_clay_stained_black",
+    "glass_black",
+    "planks_spruce",
+    "log_spruce_top",
+    "log_spruce",
+    "planks_birch",
+    "log_birch_top",
+    "log_birch",
+    "planks_jungle",
+    "log_jungle_top",
+    "log_jungle",
+    "planks_acacia",
+    "log_acacia_top",
+    "log_acacia",
+    "planks_big_oak",
+    "log_big_oak_top",
+    "log_big_oak",
+    "stone_slab",
+    "sandstone",
+    "brick",
+    "stonebrick",
+    "nether_brick",
+    "quartz_block_side",
+    "door_wood_lower",
+    "door_wood_upper",
+    "door_iron_lower",
+    "door_iron_upper",
+    "bed_feet_top",
+    "bed_feet_side",
+    "bed_head_top",
+    "bed_head_side",
+    "snow",
+    "lapis_ore",
+    "lapis_block",
+    "sandstone_top",
+    "sandstone_normal",
+    "sandstone_bottom",
+    "web",
+    "tallgrass",
+    "flower_dandelion",
+    "flower_rose",
+    "gold_block",
+    "iron_block",
+    "tnt_top",
+    "tnt_side",
+    "tnt_bottom",
+    "bookshelf",
+    "cobblestone_mossy",
+    "obsidian",
+    "torch_on",
+    "chest_top",
+    "chest_side",
+    "diamond_ore",
+    "diamond_block",
+    "crafting_table_top",
+    "crafting_table_side",
+    "farmland_dry",
+    "furnace_top",
+    "furnace_side",
+    "ladder",
+    "ice",
+    "cactus_top",
+    "cactus_side",
+    "cactus_bottom",
+    "clay",
+    "netherrack",
+    "soul_sand",
+    "glowstone",
+    "trapdoor",
+    "iron_bars",
+    "end_stone",
+    "emerald_ore",
+    "emerald_block",
+    "redstone_block",
+    "slime",
+    "sea_lantern",
+    "hardened_clay",
+    "ice_packed",
+    "sponge",
+    "mushroom_brown",
+    "mushroom_red"
+  ],
+  "blocks": [
+    {
+      "id": 1,
+      "mc": 1,
+      "meta": null,
+      "name": "Stone",
+      "textures": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 2,
+      "mc": 2,
+      "meta": null,
+      "name": "Grass",
+      "textures": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 3,
+      "mc": 3,
+      "meta": null,
+      "name": "Dirt",
+      "textures": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 4,
+      "mc": 4,
+      "meta": null,
+      "name": "Cobblestone",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 5,
+      "mc": 5,
+      "meta": null,
+      "name": "Oak Planks",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 6,
+      "mc": 6,
+      "meta": null,
+      "name": "Oak Sapling",
+      "textures": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 7,
+      "mc": 7,
+      "meta": null,
+      "name": "Bedrock",
+      "textures": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 8,
+      "mc": 8,
+      "meta": null,
+      "name": "Flowing Water",
+      "textures": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 5,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 9,
+      "mc": 9,
+      "meta": null,
+      "name": "Water",
+      "textures": [
+        9,
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 5,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 10,
+      "mc": 10,
+      "meta": null,
+      "name": "Flowing Lava",
+      "textures": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 6,
+      "draw": 0,
+      "sprite": false,
+      "bright": 1
+    },
+    {
+      "id": 11,
+      "mc": 11,
+      "meta": null,
+      "name": "Lava",
+      "textures": [
+        11,
+        11,
+        11,
+        11,
+        11,
+        11
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 6,
+      "draw": 0,
+      "sprite": false,
+      "bright": 1
+    },
+    {
+      "id": 12,
+      "mc": 12,
+      "meta": null,
+      "name": "Sand",
+      "textures": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 13,
+      "mc": 13,
+      "meta": null,
+      "name": "Gravel",
+      "textures": [
+        13,
+        13,
+        13,
+        13,
+        13,
+        13
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 14,
+      "mc": 14,
+      "meta": null,
+      "name": "Gold Ore",
+      "textures": [
+        14,
+        14,
+        14,
+        14,
+        14,
+        14
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 15,
+      "mc": 15,
+      "meta": null,
+      "name": "Iron Ore",
+      "textures": [
+        15,
+        15,
+        15,
+        15,
+        15,
+        15
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 16,
+      "mc": 16,
+      "meta": null,
+      "name": "Coal Ore",
+      "textures": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 17,
+      "mc": 17,
+      "meta": null,
+      "name": "Oak Log",
+      "textures": [
+        17,
+        18,
+        18,
+        18,
+        18,
+        17
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 18,
+      "mc": 18,
+      "meta": null,
+      "name": "Oak Leaves",
+      "textures": [
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 2,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 20,
+      "mc": 20,
+      "meta": null,
+      "name": "Glass",
+      "textures": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 66,
+      "mc": 35,
+      "meta": [
+        0
+      ],
+      "name": "White Wool",
+      "textures": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 67,
+      "mc": 159,
+      "meta": [
+        0
+      ],
+      "name": "White Clay",
+      "textures": [
+        22,
+        22,
+        22,
+        22,
+        22,
+        22
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 68,
+      "mc": 95,
+      "meta": [
+        0
+      ],
+      "name": "White Glass",
+      "textures": [
+        23,
+        23,
+        23,
+        23,
+        23,
+        23
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 69,
+      "mc": 35,
+      "meta": [
+        1
+      ],
+      "name": "Orange Wool",
+      "textures": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 70,
+      "mc": 159,
+      "meta": [
+        1
+      ],
+      "name": "Orange Clay",
+      "textures": [
+        25,
+        25,
+        25,
+        25,
+        25,
+        25
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 71,
+      "mc": 95,
+      "meta": [
+        1
+      ],
+      "name": "Orange Glass",
+      "textures": [
+        26,
+        26,
+        26,
+        26,
+        26,
+        26
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 72,
+      "mc": 35,
+      "meta": [
+        2
+      ],
+      "name": "Magenta Wool",
+      "textures": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 73,
+      "mc": 159,
+      "meta": [
+        2
+      ],
+      "name": "Magenta Clay",
+      "textures": [
+        28,
+        28,
+        28,
+        28,
+        28,
+        28
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 74,
+      "mc": 95,
+      "meta": [
+        2
+      ],
+      "name": "Magenta Glass",
+      "textures": [
+        29,
+        29,
+        29,
+        29,
+        29,
+        29
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 75,
+      "mc": 35,
+      "meta": [
+        3
+      ],
+      "name": "Light_Blue Wool",
+      "textures": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 76,
+      "mc": 159,
+      "meta": [
+        3
+      ],
+      "name": "Light_Blue Clay",
+      "textures": [
+        31,
+        31,
+        31,
+        31,
+        31,
+        31
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 77,
+      "mc": 95,
+      "meta": [
+        3
+      ],
+      "name": "Light_Blue Glass",
+      "textures": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 78,
+      "mc": 35,
+      "meta": [
+        4
+      ],
+      "name": "Yellow Wool",
+      "textures": [
+        33,
+        33,
+        33,
+        33,
+        33,
+        33
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 79,
+      "mc": 159,
+      "meta": [
+        4
+      ],
+      "name": "Yellow Clay",
+      "textures": [
+        34,
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 80,
+      "mc": 95,
+      "meta": [
+        4
+      ],
+      "name": "Yellow Glass",
+      "textures": [
+        35,
+        35,
+        35,
+        35,
+        35,
+        35
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 81,
+      "mc": 35,
+      "meta": [
+        5
+      ],
+      "name": "Lime Wool",
+      "textures": [
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 82,
+      "mc": 159,
+      "meta": [
+        5
+      ],
+      "name": "Lime Clay",
+      "textures": [
+        37,
+        37,
+        37,
+        37,
+        37,
+        37
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 83,
+      "mc": 95,
+      "meta": [
+        5
+      ],
+      "name": "Lime Glass",
+      "textures": [
+        38,
+        38,
+        38,
+        38,
+        38,
+        38
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 84,
+      "mc": 35,
+      "meta": [
+        6
+      ],
+      "name": "Pink Wool",
+      "textures": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 85,
+      "mc": 159,
+      "meta": [
+        6
+      ],
+      "name": "Pink Clay",
+      "textures": [
+        40,
+        40,
+        40,
+        40,
+        40,
+        40
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 86,
+      "mc": 95,
+      "meta": [
+        6
+      ],
+      "name": "Pink Glass",
+      "textures": [
+        41,
+        41,
+        41,
+        41,
+        41,
+        41
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 87,
+      "mc": 35,
+      "meta": [
+        7
+      ],
+      "name": "Gray Wool",
+      "textures": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 88,
+      "mc": 159,
+      "meta": [
+        7
+      ],
+      "name": "Gray Clay",
+      "textures": [
+        43,
+        43,
+        43,
+        43,
+        43,
+        43
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 89,
+      "mc": 95,
+      "meta": [
+        7
+      ],
+      "name": "Gray Glass",
+      "textures": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 90,
+      "mc": 35,
+      "meta": [
+        8
+      ],
+      "name": "Silver Wool",
+      "textures": [
+        45,
+        45,
+        45,
+        45,
+        45,
+        45
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 91,
+      "mc": 159,
+      "meta": [
+        8
+      ],
+      "name": "Silver Clay",
+      "textures": [
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 92,
+      "mc": 95,
+      "meta": [
+        8
+      ],
+      "name": "Silver Glass",
+      "textures": [
+        47,
+        47,
+        47,
+        47,
+        47,
+        47
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 93,
+      "mc": 35,
+      "meta": [
+        9
+      ],
+      "name": "Cyan Wool",
+      "textures": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        48
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 94,
+      "mc": 159,
+      "meta": [
+        9
+      ],
+      "name": "Cyan Clay",
+      "textures": [
+        49,
+        49,
+        49,
+        49,
+        49,
+        49
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 95,
+      "mc": 95,
+      "meta": [
+        9
+      ],
+      "name": "Cyan Glass",
+      "textures": [
+        50,
+        50,
+        50,
+        50,
+        50,
+        50
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 96,
+      "mc": 35,
+      "meta": [
+        10
+      ],
+      "name": "Purple Wool",
+      "textures": [
+        51,
+        51,
+        51,
+        51,
+        51,
+        51
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 97,
+      "mc": 159,
+      "meta": [
+        10
+      ],
+      "name": "Purple Clay",
+      "textures": [
+        52,
+        52,
+        52,
+        52,
+        52,
+        52
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 98,
+      "mc": 95,
+      "meta": [
+        10
+      ],
+      "name": "Purple Glass",
+      "textures": [
+        53,
+        53,
+        53,
+        53,
+        53,
+        53
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 99,
+      "mc": 35,
+      "meta": [
+        11
+      ],
+      "name": "Blue Wool",
+      "textures": [
+        54,
+        54,
+        54,
+        54,
+        54,
+        54
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 100,
+      "mc": 159,
+      "meta": [
+        11
+      ],
+      "name": "Blue Clay",
+      "textures": [
+        55,
+        55,
+        55,
+        55,
+        55,
+        55
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 101,
+      "mc": 95,
+      "meta": [
+        11
+      ],
+      "name": "Blue Glass",
+      "textures": [
+        56,
+        56,
+        56,
+        56,
+        56,
+        56
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 102,
+      "mc": 35,
+      "meta": [
+        12
+      ],
+      "name": "Brown Wool",
+      "textures": [
+        57,
+        57,
+        57,
+        57,
+        57,
+        57
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 103,
+      "mc": 159,
+      "meta": [
+        12
+      ],
+      "name": "Brown Clay",
+      "textures": [
+        58,
+        58,
+        58,
+        58,
+        58,
+        58
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 104,
+      "mc": 95,
+      "meta": [
+        12
+      ],
+      "name": "Brown Glass",
+      "textures": [
+        59,
+        59,
+        59,
+        59,
+        59,
+        59
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 105,
+      "mc": 35,
+      "meta": [
+        13
+      ],
+      "name": "Green Wool",
+      "textures": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 106,
+      "mc": 159,
+      "meta": [
+        13
+      ],
+      "name": "Green Clay",
+      "textures": [
+        61,
+        61,
+        61,
+        61,
+        61,
+        61
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 107,
+      "mc": 95,
+      "meta": [
+        13
+      ],
+      "name": "Green Glass",
+      "textures": [
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 108,
+      "mc": 35,
+      "meta": [
+        14
+      ],
+      "name": "Red Wool",
+      "textures": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        63
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 109,
+      "mc": 159,
+      "meta": [
+        14
+      ],
+      "name": "Red Clay",
+      "textures": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 110,
+      "mc": 95,
+      "meta": [
+        14
+      ],
+      "name": "Red Glass",
+      "textures": [
+        65,
+        65,
+        65,
+        65,
+        65,
+        65
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 111,
+      "mc": 35,
+      "meta": [
+        15
+      ],
+      "name": "Black Wool",
+      "textures": [
+        66,
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 112,
+      "mc": 159,
+      "meta": [
+        15
+      ],
+      "name": "Black Clay",
+      "textures": [
+        67,
+        67,
+        67,
+        67,
+        67,
+        67
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 113,
+      "mc": 95,
+      "meta": [
+        15
+      ],
+      "name": "Black Glass",
+      "textures": [
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 114,
+      "mc": 17,
+      "meta": [
+        4
+      ],
+      "name": "Oak Log",
+      "textures": [
+        18,
+        17,
+        17,
+        18,
+        18,
+        18
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 115,
+      "mc": 17,
+      "meta": [
+        8
+      ],
+      "name": "Oak Log",
+      "textures": [
+        18,
+        18,
+        18,
+        17,
+        17,
+        18
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 116,
+      "mc": 5,
+      "meta": [
+        1
+      ],
+      "name": "Spruce Planks",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 117,
+      "mc": 17,
+      "meta": [
+        1
+      ],
+      "name": "Spruce Log",
+      "textures": [
+        70,
+        71,
+        71,
+        71,
+        71,
+        70
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 118,
+      "mc": 17,
+      "meta": [
+        5
+      ],
+      "name": "Spruce Log",
+      "textures": [
+        71,
+        70,
+        70,
+        71,
+        71,
+        71
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 119,
+      "mc": 17,
+      "meta": [
+        9
+      ],
+      "name": "Spruce Log",
+      "textures": [
+        71,
+        71,
+        71,
+        70,
+        70,
+        71
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 120,
+      "mc": 5,
+      "meta": [
+        2
+      ],
+      "name": "Birch Planks",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 121,
+      "mc": 17,
+      "meta": [
+        2
+      ],
+      "name": "Birch Log",
+      "textures": [
+        73,
+        74,
+        74,
+        74,
+        74,
+        73
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 122,
+      "mc": 17,
+      "meta": [
+        6
+      ],
+      "name": "Birch Log",
+      "textures": [
+        74,
+        73,
+        73,
+        74,
+        74,
+        74
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 123,
+      "mc": 17,
+      "meta": [
+        10
+      ],
+      "name": "Birch Log",
+      "textures": [
+        74,
+        74,
+        74,
+        73,
+        73,
+        74
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 124,
+      "mc": 5,
+      "meta": [
+        3
+      ],
+      "name": "Jungle Planks",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 125,
+      "mc": 17,
+      "meta": [
+        3
+      ],
+      "name": "Jungle Log",
+      "textures": [
+        76,
+        77,
+        77,
+        77,
+        77,
+        76
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 126,
+      "mc": 17,
+      "meta": [
+        7
+      ],
+      "name": "Jungle Log",
+      "textures": [
+        77,
+        76,
+        76,
+        77,
+        77,
+        77
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 127,
+      "mc": 17,
+      "meta": [
+        11
+      ],
+      "name": "Jungle Log",
+      "textures": [
+        77,
+        77,
+        77,
+        76,
+        76,
+        77
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 128,
+      "mc": 5,
+      "meta": [
+        4
+      ],
+      "name": "Acacia Planks",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 129,
+      "mc": 162,
+      "meta": [
+        0
+      ],
+      "name": "Acacia Log",
+      "textures": [
+        79,
+        80,
+        80,
+        80,
+        80,
+        79
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 130,
+      "mc": 162,
+      "meta": [
+        4
+      ],
+      "name": "Acacia Log",
+      "textures": [
+        80,
+        79,
+        79,
+        80,
+        80,
+        80
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 131,
+      "mc": 162,
+      "meta": [
+        8
+      ],
+      "name": "Acacia Log",
+      "textures": [
+        80,
+        80,
+        80,
+        79,
+        79,
+        80
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 132,
+      "mc": 5,
+      "meta": [
+        5
+      ],
+      "name": "Big_Oak Planks",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 133,
+      "mc": 162,
+      "meta": [
+        1
+      ],
+      "name": "Big_Oak Log",
+      "textures": [
+        82,
+        83,
+        83,
+        83,
+        83,
+        82
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 134,
+      "mc": 162,
+      "meta": [
+        5
+      ],
+      "name": "Big_Oak Log",
+      "textures": [
+        83,
+        82,
+        82,
+        83,
+        83,
+        83
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 135,
+      "mc": 162,
+      "meta": [
+        9
+      ],
+      "name": "Big_Oak Log",
+      "textures": [
+        83,
+        83,
+        83,
+        82,
+        82,
+        83
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 136,
+      "mc": 44,
+      "meta": [
+        0
+      ],
+      "name": "Stone Slab Slab",
+      "textures": [
+        84,
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 137,
+      "mc": 44,
+      "meta": [
+        8
+      ],
+      "name": "Stone Slab Slab",
+      "textures": [
+        84,
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 138,
+      "mc": 44,
+      "meta": [
+        1
+      ],
+      "name": "Sandstone Slab",
+      "textures": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 139,
+      "mc": 44,
+      "meta": [
+        9
+      ],
+      "name": "Sandstone Slab",
+      "textures": [
+        85,
+        85,
+        85,
+        85,
+        85,
+        85
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 140,
+      "mc": 44,
+      "meta": [
+        2
+      ],
+      "name": "Planks Oak Slab",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 141,
+      "mc": 44,
+      "meta": [
+        10
+      ],
+      "name": "Planks Oak Slab",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 142,
+      "mc": 44,
+      "meta": [
+        3
+      ],
+      "name": "Cobblestone Slab",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 143,
+      "mc": 44,
+      "meta": [
+        11
+      ],
+      "name": "Cobblestone Slab",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 144,
+      "mc": 44,
+      "meta": [
+        4
+      ],
+      "name": "Brick Slab",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 145,
+      "mc": 44,
+      "meta": [
+        12
+      ],
+      "name": "Brick Slab",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 146,
+      "mc": 44,
+      "meta": [
+        5
+      ],
+      "name": "Stonebrick Slab",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 147,
+      "mc": 44,
+      "meta": [
+        13
+      ],
+      "name": "Stonebrick Slab",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 148,
+      "mc": 44,
+      "meta": [
+        6
+      ],
+      "name": "Nether Brick Slab",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 149,
+      "mc": 44,
+      "meta": [
+        14
+      ],
+      "name": "Nether Brick Slab",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 150,
+      "mc": 44,
+      "meta": [
+        7
+      ],
+      "name": "Quartz Block Side Slab",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 151,
+      "mc": 44,
+      "meta": [
+        15
+      ],
+      "name": "Quartz Block Side Slab",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 152,
+      "mc": 126,
+      "meta": [
+        0
+      ],
+      "name": "Oak Slab",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 153,
+      "mc": 126,
+      "meta": [
+        8
+      ],
+      "name": "Oak Slab",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 154,
+      "mc": 126,
+      "meta": [
+        1
+      ],
+      "name": "Spruce Slab",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 155,
+      "mc": 126,
+      "meta": [
+        9
+      ],
+      "name": "Spruce Slab",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 156,
+      "mc": 126,
+      "meta": [
+        2
+      ],
+      "name": "Birch Slab",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 157,
+      "mc": 126,
+      "meta": [
+        10
+      ],
+      "name": "Birch Slab",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 158,
+      "mc": 126,
+      "meta": [
+        3
+      ],
+      "name": "Jungle Slab",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 159,
+      "mc": 126,
+      "meta": [
+        11
+      ],
+      "name": "Jungle Slab",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 160,
+      "mc": 126,
+      "meta": [
+        4
+      ],
+      "name": "Acacia Slab",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 161,
+      "mc": 126,
+      "meta": [
+        12
+      ],
+      "name": "Acacia Slab",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 162,
+      "mc": 126,
+      "meta": [
+        5
+      ],
+      "name": "Big_Oak Slab",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 163,
+      "mc": 126,
+      "meta": [
+        13
+      ],
+      "name": "Big_Oak Slab",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        8,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 164,
+      "mc": 64,
+      "meta": [
+        0
+      ],
+      "name": "Oak Door Lower",
+      "textures": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        3,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 165,
+      "mc": 64,
+      "meta": [
+        1
+      ],
+      "name": "Oak Door Lower",
+      "textures": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        3
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 166,
+      "mc": 64,
+      "meta": [
+        2
+      ],
+      "name": "Oak Door Lower",
+      "textures": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "box": [
+        13,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 167,
+      "mc": 64,
+      "meta": [
+        3
+      ],
+      "name": "Oak Door Lower",
+      "textures": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "box": [
+        0,
+        0,
+        13,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 168,
+      "mc": 64,
+      "meta": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "name": "Oak Door Upper",
+      "textures": [
+        91,
+        91,
+        91,
+        91,
+        91,
+        91
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        3,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 169,
+      "mc": 64,
+      "meta": [
+        4
+      ],
+      "name": "Oak Door Open",
+      "textures": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        3
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 170,
+      "mc": 64,
+      "meta": [
+        5
+      ],
+      "name": "Oak Door Open",
+      "textures": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "box": [
+        13,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 171,
+      "mc": 64,
+      "meta": [
+        6
+      ],
+      "name": "Oak Door Open",
+      "textures": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "box": [
+        0,
+        0,
+        13,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 172,
+      "mc": 64,
+      "meta": [
+        7
+      ],
+      "name": "Oak Door Open",
+      "textures": [
+        90,
+        90,
+        90,
+        90,
+        90,
+        90
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        3,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 173,
+      "mc": 71,
+      "meta": [
+        0
+      ],
+      "name": "Iron Door Lower",
+      "textures": [
+        92,
+        92,
+        92,
+        92,
+        92,
+        92
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        3,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 174,
+      "mc": 71,
+      "meta": [
+        1
+      ],
+      "name": "Iron Door Lower",
+      "textures": [
+        92,
+        92,
+        92,
+        92,
+        92,
+        92
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        3
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 175,
+      "mc": 71,
+      "meta": [
+        2
+      ],
+      "name": "Iron Door Lower",
+      "textures": [
+        92,
+        92,
+        92,
+        92,
+        92,
+        92
+      ],
+      "box": [
+        13,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 176,
+      "mc": 71,
+      "meta": [
+        3
+      ],
+      "name": "Iron Door Lower",
+      "textures": [
+        92,
+        92,
+        92,
+        92,
+        92,
+        92
+      ],
+      "box": [
+        0,
+        0,
+        13,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 177,
+      "mc": 71,
+      "meta": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "name": "Iron Door Upper",
+      "textures": [
+        93,
+        93,
+        93,
+        93,
+        93,
+        93
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        3,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 178,
+      "mc": 71,
+      "meta": [
+        4
+      ],
+      "name": "Iron Door Open",
+      "textures": [
+        92,
+        92,
+        92,
+        92,
+        92,
+        92
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        3
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 179,
+      "mc": 71,
+      "meta": [
+        5
+      ],
+      "name": "Iron Door Open",
+      "textures": [
+        92,
+        92,
+        92,
+        92,
+        92,
+        92
+      ],
+      "box": [
+        13,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 180,
+      "mc": 71,
+      "meta": [
+        6
+      ],
+      "name": "Iron Door Open",
+      "textures": [
+        92,
+        92,
+        92,
+        92,
+        92,
+        92
+      ],
+      "box": [
+        0,
+        0,
+        13,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 181,
+      "mc": 71,
+      "meta": [
+        7
+      ],
+      "name": "Iron Door Open",
+      "textures": [
+        92,
+        92,
+        92,
+        92,
+        92,
+        92
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        3,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 182,
+      "mc": 26,
+      "meta": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "name": "Bed Foot",
+      "textures": [
+        94,
+        95,
+        95,
+        95,
+        95,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        9,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 183,
+      "mc": 26,
+      "meta": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "name": "Bed Head",
+      "textures": [
+        96,
+        97,
+        97,
+        97,
+        97,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        9,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 184,
+      "mc": 78,
+      "meta": [
+        0
+      ],
+      "name": "Snow 1",
+      "textures": [
+        98,
+        98,
+        98,
+        98,
+        98,
+        98
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        2,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 185,
+      "mc": 78,
+      "meta": [
+        1
+      ],
+      "name": "Snow 2",
+      "textures": [
+        98,
+        98,
+        98,
+        98,
+        98,
+        98
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        4,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 186,
+      "mc": 78,
+      "meta": [
+        2
+      ],
+      "name": "Snow 3",
+      "textures": [
+        98,
+        98,
+        98,
+        98,
+        98,
+        98
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        6,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 187,
+      "mc": 78,
+      "meta": [
+        3
+      ],
+      "name": "Snow 4",
+      "textures": [
+        98,
+        98,
+        98,
+        98,
+        98,
+        98
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 188,
+      "mc": 78,
+      "meta": [
+        4
+      ],
+      "name": "Snow 5",
+      "textures": [
+        98,
+        98,
+        98,
+        98,
+        98,
+        98
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        10,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 189,
+      "mc": 78,
+      "meta": [
+        5
+      ],
+      "name": "Snow 6",
+      "textures": [
+        98,
+        98,
+        98,
+        98,
+        98,
+        98
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        12,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 190,
+      "mc": 78,
+      "meta": [
+        6
+      ],
+      "name": "Snow 7",
+      "textures": [
+        98,
+        98,
+        98,
+        98,
+        98,
+        98
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        14,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 191,
+      "mc": 78,
+      "meta": [
+        7
+      ],
+      "name": "Snow 8",
+      "textures": [
+        98,
+        98,
+        98,
+        98,
+        98,
+        98
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 192,
+      "mc": 21,
+      "meta": null,
+      "name": "Lapis Ore",
+      "textures": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 193,
+      "mc": 22,
+      "meta": null,
+      "name": "Lapis Block",
+      "textures": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 194,
+      "mc": 24,
+      "meta": null,
+      "name": "Sandstone",
+      "textures": [
+        101,
+        102,
+        102,
+        102,
+        102,
+        103
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 195,
+      "mc": 30,
+      "meta": null,
+      "name": "Cobweb",
+      "textures": [
+        104,
+        104,
+        104,
+        104,
+        104,
+        104
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 196,
+      "mc": 31,
+      "meta": null,
+      "name": "Tall Grass",
+      "textures": [
+        105,
+        105,
+        105,
+        105,
+        105,
+        105
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 197,
+      "mc": 37,
+      "meta": null,
+      "name": "Dandelion",
+      "textures": [
+        106,
+        106,
+        106,
+        106,
+        106,
+        106
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 198,
+      "mc": 38,
+      "meta": null,
+      "name": "Poppy",
+      "textures": [
+        107,
+        107,
+        107,
+        107,
+        107,
+        107
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 199,
+      "mc": 41,
+      "meta": null,
+      "name": "Gold Block",
+      "textures": [
+        108,
+        108,
+        108,
+        108,
+        108,
+        108
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 200,
+      "mc": 42,
+      "meta": null,
+      "name": "Iron Block",
+      "textures": [
+        109,
+        109,
+        109,
+        109,
+        109,
+        109
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 201,
+      "mc": 45,
+      "meta": null,
+      "name": "Bricks",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 202,
+      "mc": 46,
+      "meta": null,
+      "name": "TNT",
+      "textures": [
+        110,
+        111,
+        111,
+        111,
+        111,
+        112
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 203,
+      "mc": 47,
+      "meta": null,
+      "name": "Bookshelf",
+      "textures": [
+        5,
+        113,
+        113,
+        113,
+        113,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 204,
+      "mc": 48,
+      "meta": null,
+      "name": "Mossy Cobblestone",
+      "textures": [
+        114,
+        114,
+        114,
+        114,
+        114,
+        114
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 205,
+      "mc": 49,
+      "meta": null,
+      "name": "Obsidian",
+      "textures": [
+        115,
+        115,
+        115,
+        115,
+        115,
+        115
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 206,
+      "mc": 50,
+      "meta": null,
+      "name": "Torch",
+      "textures": [
+        116,
+        116,
+        116,
+        116,
+        116,
+        116
+      ],
+      "box": [
+        6,
+        0,
+        6,
+        10,
+        10,
+        10
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": false,
+      "bright": 1
+    },
+    {
+      "id": 207,
+      "mc": 54,
+      "meta": null,
+      "name": "Chest",
+      "textures": [
+        117,
+        118,
+        118,
+        118,
+        118,
+        117
+      ],
+      "box": [
+        1,
+        0,
+        1,
+        15,
+        14,
+        15
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 208,
+      "mc": 56,
+      "meta": null,
+      "name": "Diamond Ore",
+      "textures": [
+        119,
+        119,
+        119,
+        119,
+        119,
+        119
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 209,
+      "mc": 57,
+      "meta": null,
+      "name": "Diamond Block",
+      "textures": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 210,
+      "mc": 58,
+      "meta": null,
+      "name": "Crafting Table",
+      "textures": [
+        121,
+        122,
+        122,
+        122,
+        122,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 211,
+      "mc": 60,
+      "meta": null,
+      "name": "Farmland",
+      "textures": [
+        123,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        15,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 212,
+      "mc": 61,
+      "meta": null,
+      "name": "Furnace",
+      "textures": [
+        124,
+        125,
+        125,
+        125,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 213,
+      "mc": 65,
+      "meta": null,
+      "name": "Ladder",
+      "textures": [
+        126,
+        126,
+        126,
+        126,
+        126,
+        126
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        2
+      ],
+      "collision": 7,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 214,
+      "mc": 79,
+      "meta": null,
+      "name": "Ice",
+      "textures": [
+        127,
+        127,
+        127,
+        127,
+        127,
+        127
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 3,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 215,
+      "mc": 80,
+      "meta": null,
+      "name": "Snow Block",
+      "textures": [
+        98,
+        98,
+        98,
+        98,
+        98,
+        98
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 216,
+      "mc": 81,
+      "meta": null,
+      "name": "Cactus",
+      "textures": [
+        128,
+        129,
+        129,
+        129,
+        129,
+        130
+      ],
+      "box": [
+        1,
+        0,
+        1,
+        15,
+        16,
+        15
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 217,
+      "mc": 82,
+      "meta": null,
+      "name": "Clay",
+      "textures": [
+        131,
+        131,
+        131,
+        131,
+        131,
+        131
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 218,
+      "mc": 85,
+      "meta": null,
+      "name": "Fence",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        6,
+        0,
+        6,
+        10,
+        16,
+        10
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 219,
+      "mc": 87,
+      "meta": null,
+      "name": "Netherrack",
+      "textures": [
+        132,
+        132,
+        132,
+        132,
+        132,
+        132
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 220,
+      "mc": 88,
+      "meta": null,
+      "name": "Soul Sand",
+      "textures": [
+        133,
+        133,
+        133,
+        133,
+        133,
+        133
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        14,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 221,
+      "mc": 89,
+      "meta": null,
+      "name": "Glowstone",
+      "textures": [
+        134,
+        134,
+        134,
+        134,
+        134,
+        134
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 1
+    },
+    {
+      "id": 222,
+      "mc": 96,
+      "meta": null,
+      "name": "Trapdoor",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        3,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 223,
+      "mc": 98,
+      "meta": null,
+      "name": "Stone Bricks",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 224,
+      "mc": 101,
+      "meta": null,
+      "name": "Iron Bars",
+      "textures": [
+        136,
+        136,
+        136,
+        136,
+        136,
+        136
+      ],
+      "box": [
+        7,
+        0,
+        0,
+        9,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 225,
+      "mc": 102,
+      "meta": null,
+      "name": "Glass Pane",
+      "textures": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "box": [
+        7,
+        0,
+        0,
+        9,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 226,
+      "mc": 112,
+      "meta": null,
+      "name": "Nether Bricks",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 227,
+      "mc": 121,
+      "meta": null,
+      "name": "End Stone",
+      "textures": [
+        137,
+        137,
+        137,
+        137,
+        137,
+        137
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 228,
+      "mc": 129,
+      "meta": null,
+      "name": "Emerald Ore",
+      "textures": [
+        138,
+        138,
+        138,
+        138,
+        138,
+        138
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 229,
+      "mc": 133,
+      "meta": null,
+      "name": "Emerald Block",
+      "textures": [
+        139,
+        139,
+        139,
+        139,
+        139,
+        139
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 230,
+      "mc": 152,
+      "meta": null,
+      "name": "Redstone Block",
+      "textures": [
+        140,
+        140,
+        140,
+        140,
+        140,
+        140
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 231,
+      "mc": 155,
+      "meta": null,
+      "name": "Quartz",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 232,
+      "mc": 165,
+      "meta": null,
+      "name": "Slime",
+      "textures": [
+        141,
+        141,
+        141,
+        141,
+        141,
+        141
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 3,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 233,
+      "mc": 169,
+      "meta": null,
+      "name": "Sea Lantern",
+      "textures": [
+        142,
+        142,
+        142,
+        142,
+        142,
+        142
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 1
+    },
+    {
+      "id": 234,
+      "mc": 172,
+      "meta": null,
+      "name": "Terracotta",
+      "textures": [
+        143,
+        143,
+        143,
+        143,
+        143,
+        143
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 235,
+      "mc": 174,
+      "meta": null,
+      "name": "Packed Ice",
+      "textures": [
+        144,
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 3,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 19,
+      "mc": null,
+      "meta": null,
+      "name": "Sponge",
+      "textures": [
+        145,
+        145,
+        145,
+        145,
+        145,
+        145
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 21,
+      "mc": null,
+      "meta": null,
+      "name": "Red Cloth",
+      "textures": [
+        63,
+        63,
+        63,
+        63,
+        63,
+        63
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 22,
+      "mc": null,
+      "meta": null,
+      "name": "Orange Cloth",
+      "textures": [
+        24,
+        24,
+        24,
+        24,
+        24,
+        24
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 23,
+      "mc": null,
+      "meta": null,
+      "name": "Yellow Cloth",
+      "textures": [
+        33,
+        33,
+        33,
+        33,
+        33,
+        33
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 24,
+      "mc": null,
+      "meta": null,
+      "name": "Lime Cloth",
+      "textures": [
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 25,
+      "mc": null,
+      "meta": null,
+      "name": "Green Cloth",
+      "textures": [
+        60,
+        60,
+        60,
+        60,
+        60,
+        60
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 26,
+      "mc": null,
+      "meta": null,
+      "name": "Aqua Cloth",
+      "textures": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        48
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 27,
+      "mc": null,
+      "meta": null,
+      "name": "Cyan Cloth",
+      "textures": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        48
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 28,
+      "mc": null,
+      "meta": null,
+      "name": "Light Blue Cloth",
+      "textures": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 29,
+      "mc": null,
+      "meta": null,
+      "name": "Blue Cloth",
+      "textures": [
+        54,
+        54,
+        54,
+        54,
+        54,
+        54
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 30,
+      "mc": null,
+      "meta": null,
+      "name": "Purple Cloth",
+      "textures": [
+        51,
+        51,
+        51,
+        51,
+        51,
+        51
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 31,
+      "mc": null,
+      "meta": null,
+      "name": "Magenta Cloth",
+      "textures": [
+        27,
+        27,
+        27,
+        27,
+        27,
+        27
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 32,
+      "mc": null,
+      "meta": null,
+      "name": "Pink Cloth",
+      "textures": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 33,
+      "mc": null,
+      "meta": null,
+      "name": "Light Pink Cloth",
+      "textures": [
+        39,
+        39,
+        39,
+        39,
+        39,
+        39
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 34,
+      "mc": null,
+      "meta": null,
+      "name": "Black Cloth",
+      "textures": [
+        66,
+        66,
+        66,
+        66,
+        66,
+        66
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 35,
+      "mc": null,
+      "meta": null,
+      "name": "Gray Cloth",
+      "textures": [
+        42,
+        42,
+        42,
+        42,
+        42,
+        42
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 36,
+      "mc": null,
+      "meta": null,
+      "name": "White Cloth",
+      "textures": [
+        21,
+        21,
+        21,
+        21,
+        21,
+        21
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 37,
+      "mc": null,
+      "meta": null,
+      "name": "Flower",
+      "textures": [
+        106,
+        106,
+        106,
+        106,
+        106,
+        106
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 38,
+      "mc": null,
+      "meta": null,
+      "name": "Poppy",
+      "textures": [
+        107,
+        107,
+        107,
+        107,
+        107,
+        107
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 39,
+      "mc": null,
+      "meta": null,
+      "name": "Brown Mushroom",
+      "textures": [
+        146,
+        146,
+        146,
+        146,
+        146,
+        146
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 40,
+      "mc": null,
+      "meta": null,
+      "name": "Red Mushroom",
+      "textures": [
+        147,
+        147,
+        147,
+        147,
+        147,
+        147
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 41,
+      "mc": null,
+      "meta": null,
+      "name": "Gold",
+      "textures": [
+        108,
+        108,
+        108,
+        108,
+        108,
+        108
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 42,
+      "mc": null,
+      "meta": null,
+      "name": "Iron",
+      "textures": [
+        109,
+        109,
+        109,
+        109,
+        109,
+        109
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 43,
+      "mc": null,
+      "meta": null,
+      "name": "Double Slab",
+      "textures": [
+        84,
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 44,
+      "mc": null,
+      "meta": null,
+      "name": "Slab",
+      "textures": [
+        84,
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        8,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 45,
+      "mc": null,
+      "meta": null,
+      "name": "Brick",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 46,
+      "mc": null,
+      "meta": null,
+      "name": "TNT",
+      "textures": [
+        111,
+        111,
+        111,
+        111,
+        111,
+        111
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 47,
+      "mc": null,
+      "meta": null,
+      "name": "Bookshelf",
+      "textures": [
+        113,
+        113,
+        113,
+        113,
+        113,
+        113
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 48,
+      "mc": null,
+      "meta": null,
+      "name": "Mossy Cobblestone",
+      "textures": [
+        114,
+        114,
+        114,
+        114,
+        114,
+        114
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 49,
+      "mc": null,
+      "meta": null,
+      "name": "Obsidian",
+      "textures": [
+        115,
+        115,
+        115,
+        115,
+        115,
+        115
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    }
+  ]
+}
