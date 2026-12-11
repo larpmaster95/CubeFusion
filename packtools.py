@@ -34,8 +34,30 @@ def original(n,size=16):
         im=Image.new('RGBA',(size,size));d=ImageDraw.Draw(im);d.line((size//2,size-1,size//2,2),fill=(*rgb,255),width=max(2,size//5));d.line((2,size//2,size-3,size//2),fill=(*rgb,255),width=2)
     return im
 
+ALIASES={'stone_slab':'stone_slab_side','sandstone':'sandstone_normal','end_portal_frame_top':'endframe_top','podzol_top':'dirt_podzol_top','sapling_big_oak':'sapling_roofed_oak'}
+def read_png(z,name):
+    if not z:return None
+    for prefix in ('assets/minecraft/textures/','textures/'):
+        try:
+            info=z.getinfo(prefix+name+'.png')
+            if info.file_size>8*1024*1024:continue
+            with Image.open(io.BytesIO(z.read(info))) as im:
+                if im.width<1 or im.height<1 or im.width>1024 or im.height>16384:continue
+                return im.convert('RGBA')
+        except (KeyError,OSError,ValueError):pass
+    return None
+
 def read_texture(z,n,category="blocks"):
     if not z:return None
+    if category=='blocks':
+        n=ALIASES.get(n,n)
+        if n in ('chest_top','chest_side'):
+            chest=read_png(z,'entity/chest/normal')
+            if chest is not None:
+                chest=chest.resize((64,64),Image.Resampling.NEAREST)
+                if n=='chest_top':return chest.crop((14,0,28,14))
+                out=Image.new('RGBA',(14,14));out.paste(chest.crop((14,14,28,19)),(0,0));out.paste(chest.crop((14,34,28,44)),(0,4));return out
+        if n=='barrier':return read_png(z,'items/barrier')
     candidates=[f'assets/minecraft/textures/{category}/{n}.png',f'textures/{category}/{n}.png']
     for name in candidates:
         try:
@@ -61,6 +83,18 @@ def item_atlas(z):
         found+=1;atlas.paste(im.resize((16,16),Image.Resampling.NEAREST),((item%32)*16,(item//32)*16))
     return atlas,found
 
+def gui_images(z):
+    # Minecraft's supplied 256x256 sprite sheets are retained only in a user's local pack.
+    mapping={'fusion-widgets.png':'gui/widgets','fusion-icons.png':'gui/icons','fusion-inventory.png':'gui/container/inventory','fusion-crafting.png':'gui/container/crafting_table','fusion-chest.png':'gui/container/generic_54'}
+    for dest,src in mapping.items():
+        im=read_png(z,src)
+        if im is None:continue
+        im=im.resize((256,256),Image.Resampling.NEAREST)
+        buf=io.BytesIO();im.save(buf,format='PNG');yield dest,buf.getvalue()
+        # The standard CC GUI button sheet uses the same button UVs as Java widgets.
+        if dest=='fusion-widgets.png':yield 'gui.png',buf.getvalue()
+        if dest=='fusion-icons.png':yield 'icons.png',buf.getvalue()
+
 def convert(catalog_path,output,source=None,size=16):
     cat=json.loads(pathlib.Path(catalog_path).read_text());atlas=Image.new('RGBA',(size*16,size*(32 if len(cat['tiles'])>256 else 16)));found=0
     z=zipfile.ZipFile(source) if source else None
@@ -81,6 +115,7 @@ def convert(catalog_path,output,source=None,size=16):
         item_buf=io.BytesIO();items.save(item_buf,format='PNG')
         with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as out:
             out.writestr('terrain.png',buf.getvalue());out.writestr('fusion-items.png',item_buf.getvalue())
+            for name,data in gui_images(z):out.writestr(name,data)
         return found,len(cat['tiles'])
     finally:
         if z:z.close()

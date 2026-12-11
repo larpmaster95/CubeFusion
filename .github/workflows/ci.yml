@@ -20,6 +20,8 @@ jobs:
           git diff --exit-code -- client/src/FusionModels.h
           gcc -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections scripts/test-mesh.c -o /tmp/fusion-mesh-test
           /tmp/fusion-mesh-test
+          gcc -O2 scripts/test-chunks.c -o /tmp/fusion-chunks-test
+          /tmp/fusion-chunks-test
           make -C client linux RELEASE=1 JOBS=2
           make -C client windows RELEASE=1 CC=x86_64-w64-mingw32-gcc JOBS=2
           mkdir -p renderer

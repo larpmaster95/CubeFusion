@@ -94,6 +94,7 @@ static struct CpeExt
 	customModels_Ext    = { "CustomModels", 2 },
 	pluginMessages_Ext  = { "PluginMessages", 1 },
  fusionInventory_Ext = { "CubeFusionInventory", 1 },
+ fusionChunks_Ext = { "CubeFusionChunks", 1 },
 	extTeleport_Ext     = { "ExtEntityTeleport", 1 },
 	lightingMode_Ext    = { "LightingMode", 1 },
 	cinematicGui_Ext    = { "CinematicGui", 1 },
@@ -108,7 +109,7 @@ static struct CpeExt* cpe_clientExtensions[] = {
 	&messageTypes_Ext, &hackControl_Ext, &playerClick_Ext, &fullCP437_Ext, &longerMessages_Ext, &blockDefs_Ext,
 	&blockDefsExt_Ext, &bulkBlockUpdate_Ext, &textColors_Ext, &envMapAspect_Ext, &entityProperty_Ext, &extEntityPos_Ext,
 	&twoWayPing_Ext, &invOrder_Ext, &instantMOTD_Ext, &fastMap_Ext, &setHotbar_Ext, &setSpawnpoint_Ext, &velControl_Ext,
-	&customParticles_Ext, &pluginMessages_Ext, &fusionInventory_Ext, &extTeleport_Ext, &lightingMode_Ext, &cinematicGui_Ext, &notifyAction_Ext,
+	&customParticles_Ext, &pluginMessages_Ext, &fusionInventory_Ext, &fusionChunks_Ext, &extTeleport_Ext, &lightingMode_Ext, &cinematicGui_Ext, &notifyAction_Ext,
 	&toggleBlockList_Ext,
 #ifdef CUSTOM_MODELS
 	&customModels_Ext,
@@ -1553,7 +1554,10 @@ static void CPE_SpawnEffect(cc_uint8* data) {
 
 static void CPE_PluginMessage(cc_uint8* data) {
 	cc_uint8 channel = data[0];
- if (channel == 201 && IsSupported(fusionInventory_Ext) && IsSupported(pluginMessages_Ext)) Fusion_Packet(data + 1);
+ if (channel == 201 && IsSupported(fusionInventory_Ext) && IsSupported(pluginMessages_Ext)) {
+  if(data[1]>=39 && data[1]<=44 && !IsSupported(fusionChunks_Ext))return;
+  Fusion_Packet(data + 1);
+ }
 	Event_RaisePluginMessage(&NetEvents.PluginMessageReceived, channel, data + 1);
 }
 

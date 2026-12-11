@@ -259,7 +259,44 @@
     "door_birch_upper",
     "door_jungle_upper",
     "door_acacia_upper",
-    "door_dark_oak_upper"
+    "door_dark_oak_upper",
+    "sapling_spruce",
+    "sapling_birch",
+    "sapling_jungle",
+    "sapling_acacia",
+    "sapling_big_oak",
+    "leaves_spruce",
+    "leaves_birch",
+    "leaves_jungle",
+    "leaves_big_oak",
+    "fern",
+    "flower_blue_orchid",
+    "flower_allium",
+    "flower_houstonia",
+    "flower_tulip_red",
+    "flower_tulip_orange",
+    "flower_tulip_white",
+    "flower_tulip_pink",
+    "flower_oxeye_daisy",
+    "sandstone_carved",
+    "sandstone_smooth",
+    "rail_golden_powered",
+    "rail_detector_powered",
+    "rail_activator_powered",
+    "rail_normal_turned",
+    "quartz_block_top",
+    "quartz_block_chiseled_top",
+    "quartz_block_chiseled",
+    "quartz_block_lines_top",
+    "quartz_block_lines",
+    "furnace_front_off",
+    "cocoa_stage_0",
+    "cocoa_stage_1",
+    "double_plant_sunflower_bottom",
+    "double_plant_syringa_bottom",
+    "double_plant_fern_bottom",
+    "double_plant_rose_bottom",
+    "double_plant_paeonia_bottom"
   ],
   "blocks": [
     {
@@ -5010,9 +5047,10 @@
         10
       ],
       "collision": 2,
-      "draw": 0,
+      "draw": 1,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "fence"
     },
     {
       "id": 219,
@@ -5168,7 +5206,8 @@
       "collision": 2,
       "draw": 1,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 225,
@@ -5194,7 +5233,8 @@
       "collision": 2,
       "draw": 1,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 226,
@@ -7576,17 +7616,18 @@
         88
       ],
       "box": [
+        6,
         0,
-        0,
-        0,
+        6,
+        10,
         16,
-        16,
-        16
+        10
       ],
       "collision": 2,
-      "draw": 0,
+      "draw": 1,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "fence"
     },
     {
       "id": 288,
@@ -8616,17 +8657,18 @@
         23
       ],
       "box": [
+        7,
         0,
         0,
-        0,
-        16,
+        9,
         16,
         16
       ],
       "collision": 2,
       "draw": 0,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 328,
@@ -8727,7 +8769,7 @@
         16,
         16
       ],
-      "collision": 0,
+      "collision": 2,
       "draw": 4,
       "sprite": false,
       "bright": 0
@@ -9214,17 +9256,18 @@
         69
       ],
       "box": [
+        6,
         0,
-        0,
-        0,
+        6,
+        10,
         16,
-        16,
-        16
+        10
       ],
       "collision": 2,
-      "draw": 0,
+      "draw": 1,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "fence"
     },
     {
       "id": 351,
@@ -9240,17 +9283,18 @@
         72
       ],
       "box": [
+        6,
         0,
-        0,
-        0,
+        6,
+        10,
         16,
-        16,
-        16
+        10
       ],
       "collision": 2,
-      "draw": 0,
+      "draw": 1,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "fence"
     },
     {
       "id": 352,
@@ -9266,17 +9310,18 @@
         75
       ],
       "box": [
+        6,
         0,
-        0,
-        0,
+        6,
+        10,
         16,
-        16,
-        16
+        10
       ],
       "collision": 2,
-      "draw": 0,
+      "draw": 1,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "fence"
     },
     {
       "id": 353,
@@ -9292,17 +9337,18 @@
         81
       ],
       "box": [
+        6,
         0,
-        0,
-        0,
+        6,
+        10,
         16,
-        16,
-        16
+        10
       ],
       "collision": 2,
-      "draw": 0,
+      "draw": 1,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "fence"
     },
     {
       "id": 354,
@@ -9318,17 +9364,18 @@
         78
       ],
       "box": [
+        6,
         0,
-        0,
-        0,
+        6,
+        10,
         16,
-        16,
-        16
+        10
       ],
       "collision": 2,
-      "draw": 0,
+      "draw": 1,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "fence"
     },
     {
       "id": 355,
@@ -9514,7 +9561,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 362,
@@ -9570,7 +9618,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 364,
@@ -9626,7 +9675,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 366,
@@ -9682,7 +9732,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 368,
@@ -9738,7 +9789,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 370,
@@ -9794,7 +9846,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 372,
@@ -9850,7 +9903,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 374,
@@ -9906,7 +9960,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 376,
@@ -9962,7 +10017,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 378,
@@ -10018,7 +10074,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 380,
@@ -10074,7 +10131,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 382,
@@ -10130,7 +10188,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 384,
@@ -10186,7 +10245,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 386,
@@ -10242,7 +10302,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 388,
@@ -10298,7 +10359,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 390,
@@ -10354,7 +10416,8 @@
       "collision": 2,
       "draw": 3,
       "sprite": false,
-      "bright": 0
+      "bright": 0,
+      "model": "pane"
     },
     {
       "id": 392,
@@ -13850,6 +13913,6321 @@
         16,
         16,
         3
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 517,
+      "mc": 6,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Oak Sapling",
+      "textures": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 518,
+      "mc": 6,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Spruce Sapling",
+      "textures": [
+        260,
+        260,
+        260,
+        260,
+        260,
+        260
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 519,
+      "mc": 6,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Birch Sapling",
+      "textures": [
+        261,
+        261,
+        261,
+        261,
+        261,
+        261
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 520,
+      "mc": 6,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Jungle Sapling",
+      "textures": [
+        262,
+        262,
+        262,
+        262,
+        262,
+        262
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 521,
+      "mc": 6,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Acacia Sapling",
+      "textures": [
+        263,
+        263,
+        263,
+        263,
+        263,
+        263
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 522,
+      "mc": 6,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Big Oak Sapling",
+      "textures": [
+        264,
+        264,
+        264,
+        264,
+        264,
+        264
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 523,
+      "mc": 18,
+      "meta": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "name": "Oak Leaves",
+      "textures": [
+        19,
+        19,
+        19,
+        19,
+        19,
+        19
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 2,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 524,
+      "mc": 18,
+      "meta": [
+        1,
+        5,
+        9,
+        13
+      ],
+      "name": "Spruce Leaves",
+      "textures": [
+        265,
+        265,
+        265,
+        265,
+        265,
+        265
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 2,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 525,
+      "mc": 18,
+      "meta": [
+        2,
+        6,
+        10,
+        14
+      ],
+      "name": "Birch Leaves",
+      "textures": [
+        266,
+        266,
+        266,
+        266,
+        266,
+        266
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 2,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 526,
+      "mc": 18,
+      "meta": [
+        3,
+        7,
+        11,
+        15
+      ],
+      "name": "Jungle Leaves",
+      "textures": [
+        267,
+        267,
+        267,
+        267,
+        267,
+        267
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 2,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 527,
+      "mc": 161,
+      "meta": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "name": "Acacia Leaves",
+      "textures": [
+        208,
+        208,
+        208,
+        208,
+        208,
+        208
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 528,
+      "mc": 161,
+      "meta": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "name": "Big Oak Leaves",
+      "textures": [
+        268,
+        268,
+        268,
+        268,
+        268,
+        268
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 529,
+      "mc": 31,
+      "meta": [
+        0
+      ],
+      "name": "Deadbush",
+      "textures": [
+        153,
+        153,
+        153,
+        153,
+        153,
+        153
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 530,
+      "mc": 31,
+      "meta": [
+        1
+      ],
+      "name": "Tallgrass",
+      "textures": [
+        105,
+        105,
+        105,
+        105,
+        105,
+        105
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 531,
+      "mc": 31,
+      "meta": [
+        2
+      ],
+      "name": "Fern",
+      "textures": [
+        269,
+        269,
+        269,
+        269,
+        269,
+        269
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 532,
+      "mc": 38,
+      "meta": [
+        0
+      ],
+      "name": "Poppy",
+      "textures": [
+        107,
+        107,
+        107,
+        107,
+        107,
+        107
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 533,
+      "mc": 38,
+      "meta": [
+        1
+      ],
+      "name": "Blue_Orchid",
+      "textures": [
+        270,
+        270,
+        270,
+        270,
+        270,
+        270
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 534,
+      "mc": 38,
+      "meta": [
+        2
+      ],
+      "name": "Allium",
+      "textures": [
+        271,
+        271,
+        271,
+        271,
+        271,
+        271
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 535,
+      "mc": 38,
+      "meta": [
+        3
+      ],
+      "name": "Houstonia",
+      "textures": [
+        272,
+        272,
+        272,
+        272,
+        272,
+        272
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 536,
+      "mc": 38,
+      "meta": [
+        4
+      ],
+      "name": "Tulip_Red",
+      "textures": [
+        273,
+        273,
+        273,
+        273,
+        273,
+        273
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 537,
+      "mc": 38,
+      "meta": [
+        5
+      ],
+      "name": "Tulip_Orange",
+      "textures": [
+        274,
+        274,
+        274,
+        274,
+        274,
+        274
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 538,
+      "mc": 38,
+      "meta": [
+        6
+      ],
+      "name": "Tulip_White",
+      "textures": [
+        275,
+        275,
+        275,
+        275,
+        275,
+        275
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 539,
+      "mc": 38,
+      "meta": [
+        7
+      ],
+      "name": "Tulip_Pink",
+      "textures": [
+        276,
+        276,
+        276,
+        276,
+        276,
+        276
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 540,
+      "mc": 38,
+      "meta": [
+        8
+      ],
+      "name": "Oxeye_Daisy",
+      "textures": [
+        277,
+        277,
+        277,
+        277,
+        277,
+        277
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 541,
+      "mc": 24,
+      "meta": [
+        0
+      ],
+      "name": "Sandstone_Normal",
+      "textures": [
+        101,
+        102,
+        102,
+        102,
+        102,
+        103
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 542,
+      "mc": 24,
+      "meta": [
+        1
+      ],
+      "name": "Sandstone_Carved",
+      "textures": [
+        101,
+        278,
+        278,
+        278,
+        278,
+        103
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 543,
+      "mc": 24,
+      "meta": [
+        2
+      ],
+      "name": "Sandstone_Smooth",
+      "textures": [
+        101,
+        279,
+        279,
+        279,
+        279,
+        103
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 544,
+      "mc": 125,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Oak Double Slab",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 545,
+      "mc": 125,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Spruce Double Slab",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 546,
+      "mc": 125,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Birch Double Slab",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 547,
+      "mc": 125,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Jungle Double Slab",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 548,
+      "mc": 125,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Acacia Double Slab",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 549,
+      "mc": 125,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Big_Oak Double Slab",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 550,
+      "mc": 53,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Oak Stairs 0",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 551,
+      "mc": 53,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Oak Stairs 1",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 552,
+      "mc": 53,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Oak Stairs 2",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 553,
+      "mc": 53,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Oak Stairs 3",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 554,
+      "mc": 53,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Oak Stairs 4",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 555,
+      "mc": 53,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Oak Stairs 5",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 556,
+      "mc": 53,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Oak Stairs 6",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 557,
+      "mc": 53,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Oak Stairs 7",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 558,
+      "mc": 67,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Cobblestone Stairs 0",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 559,
+      "mc": 67,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Cobblestone Stairs 1",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 560,
+      "mc": 67,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Cobblestone Stairs 2",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 561,
+      "mc": 67,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Cobblestone Stairs 3",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 562,
+      "mc": 67,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Cobblestone Stairs 4",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 563,
+      "mc": 67,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Cobblestone Stairs 5",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 564,
+      "mc": 67,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Cobblestone Stairs 6",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 565,
+      "mc": 67,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Cobblestone Stairs 7",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 566,
+      "mc": 108,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Brick Stairs 0",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 567,
+      "mc": 108,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Brick Stairs 1",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 568,
+      "mc": 108,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Brick Stairs 2",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 569,
+      "mc": 108,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Brick Stairs 3",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 570,
+      "mc": 108,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Brick Stairs 4",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 571,
+      "mc": 108,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Brick Stairs 5",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 572,
+      "mc": 108,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Brick Stairs 6",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 573,
+      "mc": 108,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Brick Stairs 7",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 574,
+      "mc": 109,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Stone Brick Stairs 0",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 575,
+      "mc": 109,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Stone Brick Stairs 1",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 576,
+      "mc": 109,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Stone Brick Stairs 2",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 577,
+      "mc": 109,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Stone Brick Stairs 3",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 578,
+      "mc": 109,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Stone Brick Stairs 4",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 579,
+      "mc": 109,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Stone Brick Stairs 5",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 580,
+      "mc": 109,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Stone Brick Stairs 6",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 581,
+      "mc": 109,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Stone Brick Stairs 7",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 582,
+      "mc": 114,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Nether Brick Stairs 0",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 583,
+      "mc": 114,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Nether Brick Stairs 1",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 584,
+      "mc": 114,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Nether Brick Stairs 2",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 585,
+      "mc": 114,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Nether Brick Stairs 3",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 586,
+      "mc": 114,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Nether Brick Stairs 4",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 587,
+      "mc": 114,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Nether Brick Stairs 5",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 588,
+      "mc": 114,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Nether Brick Stairs 6",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 589,
+      "mc": 114,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Nether Brick Stairs 7",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 590,
+      "mc": 128,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Sandstone Stairs 0",
+      "textures": [
+        102,
+        102,
+        102,
+        102,
+        102,
+        102
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 591,
+      "mc": 128,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Sandstone Stairs 1",
+      "textures": [
+        102,
+        102,
+        102,
+        102,
+        102,
+        102
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 592,
+      "mc": 128,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Sandstone Stairs 2",
+      "textures": [
+        102,
+        102,
+        102,
+        102,
+        102,
+        102
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 593,
+      "mc": 128,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Sandstone Stairs 3",
+      "textures": [
+        102,
+        102,
+        102,
+        102,
+        102,
+        102
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 594,
+      "mc": 128,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Sandstone Stairs 4",
+      "textures": [
+        102,
+        102,
+        102,
+        102,
+        102,
+        102
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 595,
+      "mc": 128,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Sandstone Stairs 5",
+      "textures": [
+        102,
+        102,
+        102,
+        102,
+        102,
+        102
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 596,
+      "mc": 128,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Sandstone Stairs 6",
+      "textures": [
+        102,
+        102,
+        102,
+        102,
+        102,
+        102
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 597,
+      "mc": 128,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Sandstone Stairs 7",
+      "textures": [
+        102,
+        102,
+        102,
+        102,
+        102,
+        102
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 598,
+      "mc": 134,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Spruce Stairs 0",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 599,
+      "mc": 134,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Spruce Stairs 1",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 600,
+      "mc": 134,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Spruce Stairs 2",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 601,
+      "mc": 134,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Spruce Stairs 3",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 602,
+      "mc": 134,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Spruce Stairs 4",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 603,
+      "mc": 134,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Spruce Stairs 5",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 604,
+      "mc": 134,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Spruce Stairs 6",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 605,
+      "mc": 134,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Spruce Stairs 7",
+      "textures": [
+        69,
+        69,
+        69,
+        69,
+        69,
+        69
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 606,
+      "mc": 135,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Birch Stairs 0",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 607,
+      "mc": 135,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Birch Stairs 1",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 608,
+      "mc": 135,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Birch Stairs 2",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 609,
+      "mc": 135,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Birch Stairs 3",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 610,
+      "mc": 135,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Birch Stairs 4",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 611,
+      "mc": 135,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Birch Stairs 5",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 612,
+      "mc": 135,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Birch Stairs 6",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 613,
+      "mc": 135,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Birch Stairs 7",
+      "textures": [
+        72,
+        72,
+        72,
+        72,
+        72,
+        72
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 614,
+      "mc": 136,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Jungle Stairs 0",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 615,
+      "mc": 136,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Jungle Stairs 1",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 616,
+      "mc": 136,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Jungle Stairs 2",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 617,
+      "mc": 136,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Jungle Stairs 3",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 618,
+      "mc": 136,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Jungle Stairs 4",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 619,
+      "mc": 136,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Jungle Stairs 5",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 620,
+      "mc": 136,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Jungle Stairs 6",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 621,
+      "mc": 136,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Jungle Stairs 7",
+      "textures": [
+        75,
+        75,
+        75,
+        75,
+        75,
+        75
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 622,
+      "mc": 156,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Quartz Stairs 0",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 623,
+      "mc": 156,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Quartz Stairs 1",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 624,
+      "mc": 156,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Quartz Stairs 2",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 625,
+      "mc": 156,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Quartz Stairs 3",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 626,
+      "mc": 156,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Quartz Stairs 4",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 627,
+      "mc": 156,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Quartz Stairs 5",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 628,
+      "mc": 156,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Quartz Stairs 6",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 629,
+      "mc": 156,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Quartz Stairs 7",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 630,
+      "mc": 163,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Acacia Stairs 0",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 631,
+      "mc": 163,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Acacia Stairs 1",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 632,
+      "mc": 163,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Acacia Stairs 2",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 633,
+      "mc": 163,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Acacia Stairs 3",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 634,
+      "mc": 163,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Acacia Stairs 4",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 635,
+      "mc": 163,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Acacia Stairs 5",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 636,
+      "mc": 163,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Acacia Stairs 6",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 637,
+      "mc": 163,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Acacia Stairs 7",
+      "textures": [
+        78,
+        78,
+        78,
+        78,
+        78,
+        78
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 638,
+      "mc": 164,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Dark Oak Stairs 0",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 639,
+      "mc": 164,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Dark Oak Stairs 1",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 640,
+      "mc": 164,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Dark Oak Stairs 2",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 641,
+      "mc": 164,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Dark Oak Stairs 3",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 642,
+      "mc": 164,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Dark Oak Stairs 4",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 643,
+      "mc": 164,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Dark Oak Stairs 5",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 644,
+      "mc": 164,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Dark Oak Stairs 6",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 645,
+      "mc": 164,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Dark Oak Stairs 7",
+      "textures": [
+        81,
+        81,
+        81,
+        81,
+        81,
+        81
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 646,
+      "mc": 180,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Red Sandstone Stairs 0",
+      "textures": [
+        216,
+        216,
+        216,
+        216,
+        216,
+        216
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 0
+    },
+    {
+      "id": 647,
+      "mc": 180,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Red Sandstone Stairs 1",
+      "textures": [
+        216,
+        216,
+        216,
+        216,
+        216,
+        216
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 1
+    },
+    {
+      "id": 648,
+      "mc": 180,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Red Sandstone Stairs 2",
+      "textures": [
+        216,
+        216,
+        216,
+        216,
+        216,
+        216
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 2
+    },
+    {
+      "id": 649,
+      "mc": 180,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Red Sandstone Stairs 3",
+      "textures": [
+        216,
+        216,
+        216,
+        216,
+        216,
+        216
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 3
+    },
+    {
+      "id": 650,
+      "mc": 180,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Red Sandstone Stairs 4",
+      "textures": [
+        216,
+        216,
+        216,
+        216,
+        216,
+        216
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 4
+    },
+    {
+      "id": 651,
+      "mc": 180,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Red Sandstone Stairs 5",
+      "textures": [
+        216,
+        216,
+        216,
+        216,
+        216,
+        216
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 5
+    },
+    {
+      "id": 652,
+      "mc": 180,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Red Sandstone Stairs 6",
+      "textures": [
+        216,
+        216,
+        216,
+        216,
+        216,
+        216
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 6
+    },
+    {
+      "id": 653,
+      "mc": 180,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Red Sandstone Stairs 7",
+      "textures": [
+        216,
+        216,
+        216,
+        216,
+        216,
+        216
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0,
+      "model": "stairs",
+      "modelMeta": 7
+    },
+    {
+      "id": 654,
+      "mc": 27,
+      "meta": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "name": "Rail_Golden Powered",
+      "textures": [
+        280,
+        280,
+        280,
+        280,
+        280,
+        280
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        1,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 655,
+      "mc": 28,
+      "meta": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "name": "Rail_Detector Powered",
+      "textures": [
+        281,
+        281,
+        281,
+        281,
+        281,
+        281
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        1,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 656,
+      "mc": 157,
+      "meta": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "name": "Rail_Activator Powered",
+      "textures": [
+        282,
+        282,
+        282,
+        282,
+        282,
+        282
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        1,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 657,
+      "mc": 66,
+      "meta": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "name": "Curved Rail",
+      "textures": [
+        283,
+        283,
+        283,
+        283,
+        283,
+        283
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        1,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 658,
+      "mc": 155,
+      "meta": [
+        0
+      ],
+      "name": "Quartz 0",
+      "textures": [
+        284,
+        89,
+        89,
+        89,
+        89,
+        284
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 659,
+      "mc": 155,
+      "meta": [
+        1
+      ],
+      "name": "Quartz 1",
+      "textures": [
+        285,
+        286,
+        286,
+        286,
+        286,
+        285
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 660,
+      "mc": 155,
+      "meta": [
+        2
+      ],
+      "name": "Quartz 2",
+      "textures": [
+        287,
+        288,
+        288,
+        288,
+        288,
+        287
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 661,
+      "mc": 155,
+      "meta": [
+        3
+      ],
+      "name": "Quartz 3",
+      "textures": [
+        288,
+        287,
+        287,
+        288,
+        288,
+        288
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 662,
+      "mc": 155,
+      "meta": [
+        4
+      ],
+      "name": "Quartz 4",
+      "textures": [
+        288,
+        288,
+        288,
+        287,
+        287,
+        288
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 663,
+      "mc": 43,
+      "meta": [
+        0,
+        8
+      ],
+      "name": "Double Slab 0",
+      "textures": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 664,
+      "mc": 43,
+      "meta": [
+        1,
+        9
+      ],
+      "name": "Double Slab 1",
+      "textures": [
+        102,
+        102,
+        102,
+        102,
+        102,
+        102
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 665,
+      "mc": 43,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Double Slab 2",
+      "textures": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 666,
+      "mc": 43,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Double Slab 3",
+      "textures": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 667,
+      "mc": 43,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Double Slab 4",
+      "textures": [
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 668,
+      "mc": 43,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Double Slab 5",
+      "textures": [
+        87,
+        87,
+        87,
+        87,
+        87,
+        87
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 669,
+      "mc": 43,
+      "meta": [
+        6,
+        14
+      ],
+      "name": "Double Slab 6",
+      "textures": [
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 670,
+      "mc": 43,
+      "meta": [
+        7,
+        15
+      ],
+      "name": "Double Slab 7",
+      "textures": [
+        89,
+        89,
+        89,
+        89,
+        89,
+        89
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 671,
+      "mc": 61,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Furnace 2",
+      "textures": [
+        124,
+        125,
+        125,
+        289,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 672,
+      "mc": 61,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Furnace 3",
+      "textures": [
+        124,
+        125,
+        125,
+        125,
+        289,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 673,
+      "mc": 61,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Furnace 4",
+      "textures": [
+        124,
+        289,
+        125,
+        125,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 674,
+      "mc": 61,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Furnace 5",
+      "textures": [
+        124,
+        125,
+        289,
+        125,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 675,
+      "mc": 62,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Furnace Front On 2",
+      "textures": [
+        124,
+        125,
+        125,
+        162,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 1
+    },
+    {
+      "id": 676,
+      "mc": 62,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Furnace Front On 3",
+      "textures": [
+        124,
+        125,
+        125,
+        125,
+        162,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 1
+    },
+    {
+      "id": 677,
+      "mc": 62,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Furnace Front On 4",
+      "textures": [
+        124,
+        162,
+        125,
+        125,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 1
+    },
+    {
+      "id": 678,
+      "mc": 62,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Furnace Front On 5",
+      "textures": [
+        124,
+        125,
+        162,
+        125,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 1
+    },
+    {
+      "id": 679,
+      "mc": 23,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Dispenser 2",
+      "textures": [
+        124,
+        125,
+        125,
+        148,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 680,
+      "mc": 23,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Dispenser 3",
+      "textures": [
+        124,
+        125,
+        125,
+        125,
+        148,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 681,
+      "mc": 23,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Dispenser 4",
+      "textures": [
+        124,
+        148,
+        125,
+        125,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 682,
+      "mc": 23,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Dispenser 5",
+      "textures": [
+        124,
+        125,
+        148,
+        125,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 683,
+      "mc": 158,
+      "meta": [
+        2,
+        10
+      ],
+      "name": "Dropper 2",
+      "textures": [
+        124,
+        125,
+        125,
+        207,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 684,
+      "mc": 158,
+      "meta": [
+        3,
+        11
+      ],
+      "name": "Dropper 3",
+      "textures": [
+        124,
+        125,
+        125,
+        125,
+        207,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 685,
+      "mc": 158,
+      "meta": [
+        4,
+        12
+      ],
+      "name": "Dropper 4",
+      "textures": [
+        124,
+        207,
+        125,
+        125,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 686,
+      "mc": 158,
+      "meta": [
+        5,
+        13
+      ],
+      "name": "Dropper 5",
+      "textures": [
+        124,
+        125,
+        207,
+        125,
+        125,
+        124
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 0,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 687,
+      "mc": 127,
+      "meta": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "name": "Cocoa 0",
+      "textures": [
+        290,
+        290,
+        290,
+        290,
+        290,
+        290
+      ],
+      "box": [
+        4,
+        4,
+        4,
+        12,
+        12,
+        12
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 688,
+      "mc": 127,
+      "meta": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "name": "Cocoa 1",
+      "textures": [
+        291,
+        291,
+        291,
+        291,
+        291,
+        291
+      ],
+      "box": [
+        4,
+        4,
+        4,
+        12,
+        12,
+        12
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 689,
+      "mc": 127,
+      "meta": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "name": "Cocoa 2",
+      "textures": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "box": [
+        4,
+        4,
+        4,
+        12,
+        12,
+        12
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 690,
+      "mc": 175,
+      "meta": [
+        0
+      ],
+      "name": "Double sunflower",
+      "textures": [
+        292,
+        292,
+        292,
+        292,
+        292,
+        292
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 691,
+      "mc": 175,
+      "meta": [
+        1
+      ],
+      "name": "Double syringa",
+      "textures": [
+        293,
+        293,
+        293,
+        293,
+        293,
+        293
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 692,
+      "mc": 175,
+      "meta": [
+        2
+      ],
+      "name": "Double grass",
+      "textures": [
+        214,
+        214,
+        214,
+        214,
+        214,
+        214
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 693,
+      "mc": 175,
+      "meta": [
+        3
+      ],
+      "name": "Double fern",
+      "textures": [
+        294,
+        294,
+        294,
+        294,
+        294,
+        294
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 694,
+      "mc": 175,
+      "meta": [
+        4
+      ],
+      "name": "Double rose",
+      "textures": [
+        295,
+        295,
+        295,
+        295,
+        295,
+        295
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 695,
+      "mc": 175,
+      "meta": [
+        5
+      ],
+      "name": "Double paeonia",
+      "textures": [
+        296,
+        296,
+        296,
+        296,
+        296,
+        296
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 0,
+      "draw": 1,
+      "sprite": true,
+      "bright": 0
+    },
+    {
+      "id": 696,
+      "mc": 96,
+      "meta": [
+        0
+      ],
+      "name": "Wood Trapdoor 0",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        3,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 697,
+      "mc": 96,
+      "meta": [
+        1
+      ],
+      "name": "Wood Trapdoor 1",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        3,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 698,
+      "mc": 96,
+      "meta": [
+        2
+      ],
+      "name": "Wood Trapdoor 2",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        3,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 699,
+      "mc": 96,
+      "meta": [
+        3
+      ],
+      "name": "Wood Trapdoor 3",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        3,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 700,
+      "mc": 96,
+      "meta": [
+        4
+      ],
+      "name": "Wood Trapdoor 4",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        0,
+        13,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 701,
+      "mc": 96,
+      "meta": [
+        5
+      ],
+      "name": "Wood Trapdoor 5",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        3
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 702,
+      "mc": 96,
+      "meta": [
+        6
+      ],
+      "name": "Wood Trapdoor 6",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        13,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 703,
+      "mc": 96,
+      "meta": [
+        7
+      ],
+      "name": "Wood Trapdoor 7",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        3,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 704,
+      "mc": 96,
+      "meta": [
+        8
+      ],
+      "name": "Wood Trapdoor 8",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 705,
+      "mc": 96,
+      "meta": [
+        9
+      ],
+      "name": "Wood Trapdoor 9",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 706,
+      "mc": 96,
+      "meta": [
+        10
+      ],
+      "name": "Wood Trapdoor 10",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 707,
+      "mc": 96,
+      "meta": [
+        11
+      ],
+      "name": "Wood Trapdoor 11",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 708,
+      "mc": 96,
+      "meta": [
+        12
+      ],
+      "name": "Wood Trapdoor 12",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        0,
+        13,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 709,
+      "mc": 96,
+      "meta": [
+        13
+      ],
+      "name": "Wood Trapdoor 13",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        3
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 710,
+      "mc": 96,
+      "meta": [
+        14
+      ],
+      "name": "Wood Trapdoor 14",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        13,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 711,
+      "mc": 96,
+      "meta": [
+        15
+      ],
+      "name": "Wood Trapdoor 15",
+      "textures": [
+        135,
+        135,
+        135,
+        135,
+        135,
+        135
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        3,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 712,
+      "mc": 167,
+      "meta": [
+        0
+      ],
+      "name": "Iron Trapdoor 0",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        3,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 713,
+      "mc": 167,
+      "meta": [
+        1
+      ],
+      "name": "Iron Trapdoor 1",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        3,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 714,
+      "mc": 167,
+      "meta": [
+        2
+      ],
+      "name": "Iron Trapdoor 2",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        3,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 715,
+      "mc": 167,
+      "meta": [
+        3
+      ],
+      "name": "Iron Trapdoor 3",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        3,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 716,
+      "mc": 167,
+      "meta": [
+        4
+      ],
+      "name": "Iron Trapdoor 4",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        0,
+        13,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 717,
+      "mc": 167,
+      "meta": [
+        5
+      ],
+      "name": "Iron Trapdoor 5",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        3
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 718,
+      "mc": 167,
+      "meta": [
+        6
+      ],
+      "name": "Iron Trapdoor 6",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        13,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 719,
+      "mc": 167,
+      "meta": [
+        7
+      ],
+      "name": "Iron Trapdoor 7",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        3,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 720,
+      "mc": 167,
+      "meta": [
+        8
+      ],
+      "name": "Iron Trapdoor 8",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 721,
+      "mc": 167,
+      "meta": [
+        9
+      ],
+      "name": "Iron Trapdoor 9",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 722,
+      "mc": 167,
+      "meta": [
+        10
+      ],
+      "name": "Iron Trapdoor 10",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 723,
+      "mc": 167,
+      "meta": [
+        11
+      ],
+      "name": "Iron Trapdoor 11",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        13,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 724,
+      "mc": 167,
+      "meta": [
+        12
+      ],
+      "name": "Iron Trapdoor 12",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        0,
+        13,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 725,
+      "mc": 167,
+      "meta": [
+        13
+      ],
+      "name": "Iron Trapdoor 13",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        16,
+        16,
+        3
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 726,
+      "mc": 167,
+      "meta": [
+        14
+      ],
+      "name": "Iron Trapdoor 14",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        13,
+        0,
+        0,
+        16,
+        16,
+        16
+      ],
+      "collision": 2,
+      "draw": 1,
+      "sprite": false,
+      "bright": 0
+    },
+    {
+      "id": 727,
+      "mc": 167,
+      "meta": [
+        15
+      ],
+      "name": "Iron Trapdoor 15",
+      "textures": [
+        210,
+        210,
+        210,
+        210,
+        210,
+        210
+      ],
+      "box": [
+        0,
+        0,
+        0,
+        3,
+        16,
+        16
       ],
       "collision": 2,
       "draw": 1,

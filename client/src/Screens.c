@@ -25,6 +25,7 @@
 #include "InputHandler.h"
 #include "Protocol.h"
 #include "Fusion.h"
+#include "FusionChunks.h"
 
 #define CHAT_MAX_STATUS Array_Elems(Chat_Status)
 #define CHAT_MAX_BOTTOMRIGHT Array_Elems(Chat_BottomRight)
@@ -139,6 +140,7 @@ static void HUDScreen_BuildPosition(struct HUDScreen* s, struct VertexTextured* 
 	Gfx_Make2DQuad(&tex, PACKEDCOL_WHITE, &cur);
 
 	IVec3_Floor(&pos, &Entities.CurPlayer->Base.Position);
+ if(Fusion_ChunkEpoch){pos.x+=Fusion_OriginX;pos.z+=Fusion_OriginZ;}
 	atlas->curX = tex.x + tex.width;
 
 	/* Make (X, Y, Z) suffix */
@@ -223,7 +225,7 @@ int HUDScreen_LayoutHotbar(void) {
 	struct HUDScreen* s = &HUDScreen_Instance;
 	s->hotbar.scale     = Gui_GetHotbarScale();
 	Widget_Layout(&s->hotbar);
-	return Fusion_Ready ? max(s->hotbar.height,65) : s->hotbar.height;
+	return Fusion_Ready ? max(s->hotbar.height,Window_Main.Width>=368?104:52) : s->hotbar.height;
 }
 
 static void HUDScreen_Layout(void* screen) {
@@ -350,6 +352,7 @@ static void HUDScreen_Update(void* screen, float delta) {
 	}
 
 	IVec3_Floor(&pos, &Entities.CurPlayer->Base.Position);
+ if(Fusion_ChunkEpoch){pos.x+=Fusion_OriginX;pos.z+=Fusion_OriginZ;}
 	if (pos.x != s->lastX || pos.y != s->lastY || pos.z != s->lastZ) {
 		s->dirty = true;
 	}

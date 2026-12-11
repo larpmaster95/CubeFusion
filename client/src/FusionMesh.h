@@ -3,20 +3,25 @@
 #include "FusionModels.h"
 struct FusionBox { float x1,y1,z1,x2,y2,z2; int texFace; };
 static cc_bool Fusion_IsModel(BlockID b) {
- return Fusion_Models && (b==FUSION_BED_FOOT||b==FUSION_BED_HEAD||b==FUSION_FENCE||b==FUSION_BARS||b==FUSION_PANE||b==FUSION_OAK_UPPER||b==FUSION_IRON_UPPER);
+ return Fusion_Models && (Fusion_ModelKind[b]||b==FUSION_BED_FOOT||b==FUSION_BED_HEAD||b==FUSION_FENCE||b==FUSION_BARS||b==FUSION_PANE||b==FUSION_OAK_UPPER||b==FUSION_IRON_UPPER);
 }
 static void Fusion_Box(struct FusionBox* a,int* count,int x1,int y1,int z1,int x2,int y2,int z2,int texFace) {
  struct FusionBox* b=&a[(*count)++];b->x1=x1/16.0f;b->y1=y1/16.0f;b->z1=z1/16.0f;b->x2=x2/16.0f;b->y2=y2/16.0f;b->z2=z2/16.0f;b->texFace=texFace;
 }
 static cc_bool Fusion_Connect(BlockID b,BlockID n) {
  if(n==b||Blocks.FullOpaque[n])return true;
+ if(Fusion_ModelKind[b]&&Fusion_ModelKind[b]==Fusion_ModelKind[n])return true;
  return (b==FUSION_PANE||b==FUSION_BARS)&&(n==FUSION_PANE||n==FUSION_BARS);
 }
 static int Fusion_Boxes(BlockID b,int c,struct FusionBox* a) {
  int n=0,i,j,k,off,lower,other;cc_bool sides[4];
- if(b==FUSION_FENCE||b==FUSION_BARS||b==FUSION_PANE){
+ if(Fusion_ModelKind[b]==1){
+  int m=Fusion_ModelMeta[b],y=(m&4)?8:0,step=(m&4)?0:8;
+  Fusion_Box(a,&n,0,y,0,16,y+8,16,-1);
+  switch(m&3){case 0:Fusion_Box(a,&n,8,step,0,16,step+8,16,-1);break;case 1:Fusion_Box(a,&n,0,step,0,8,step+8,16,-1);break;case 2:Fusion_Box(a,&n,0,step,8,16,step+8,16,-1);break;default:Fusion_Box(a,&n,0,step,0,16,step+8,8,-1);break;}
+ }else if(Fusion_ModelKind[b]==2||Fusion_ModelKind[b]==3||b==FUSION_FENCE||b==FUSION_BARS||b==FUSION_PANE){
   for(i=0;i<4;i++)sides[i]=Fusion_Connect(b,Builder_Chunk[c+Builder_Offsets[i]]);
-  if(b==FUSION_FENCE){Fusion_Box(a,&n,6,0,6,10,16,10,-1);for(i=0;i<4;i++)if(sides[i])for(j=0;j<2;j++){k=5+j*6;switch(i){case 0:Fusion_Box(a,&n,0,k,7,6,k+3,9,-1);break;case 1:Fusion_Box(a,&n,10,k,7,16,k+3,9,-1);break;case 2:Fusion_Box(a,&n,7,k,0,9,k+3,6,-1);break;case 3:Fusion_Box(a,&n,7,k,10,9,k+3,16,-1);break;}}}
+  if(Fusion_ModelKind[b]==2||b==FUSION_FENCE){Fusion_Box(a,&n,6,0,6,10,16,10,-1);for(i=0;i<4;i++)if(sides[i])for(j=0;j<2;j++){k=5+j*6;switch(i){case 0:Fusion_Box(a,&n,0,k,7,6,k+3,9,-1);break;case 1:Fusion_Box(a,&n,10,k,7,16,k+3,9,-1);break;case 2:Fusion_Box(a,&n,7,k,0,9,k+3,6,-1);break;case 3:Fusion_Box(a,&n,7,k,10,9,k+3,16,-1);break;}}}
   else {if(!sides[0]&&!sides[1]&&!sides[2]&&!sides[3])for(i=0;i<4;i++)sides[i]=true;Fusion_Box(a,&n,7,0,7,9,16,9,-1);if(sides[0])Fusion_Box(a,&n,0,0,7,7,16,9,-1);if(sides[1])Fusion_Box(a,&n,9,0,7,16,16,9,-1);if(sides[2])Fusion_Box(a,&n,7,0,0,9,16,7,-1);if(sides[3])Fusion_Box(a,&n,7,0,9,9,16,16,-1);}
  }else if(b==FUSION_BED_FOOT||b==FUSION_BED_HEAD){
   Fusion_Box(a,&n,0,3,0,16,9,16,-1);other=b==FUSION_BED_FOOT?FUSION_BED_HEAD:FUSION_BED_FOOT;for(i=0;i<4;i++)sides[i]=Builder_Chunk[c+Builder_Offsets[i]]==other;

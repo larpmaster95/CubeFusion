@@ -17,8 +17,8 @@ def child_env():
 def child_flags():return subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
 class Launcher:
     def __init__(self,root):
-        self.root=root;self.bridge=None;self.game=None;self.starting=False;self.messages=queue.Queue();self.control=tempfile.TemporaryDirectory(prefix='cubefusion-');self.dir=pathlib.Path(self.control.name);self.pack=ROOT/'assets/default-pack.zip';self.state={};self.last_state='';self.inventory_window=None;self.inv_buttons=[];self.slot_buttons=[]
-        root.title('CubeFusion | Prism 0.5');root.geometry('840x650');root.minsize(720,580);root.configure(bg=BG)
+        self.root=root;self.bridge=None;self.game=None;self.starting=False;self.messages=queue.Queue();self.control=tempfile.TemporaryDirectory(prefix='cubefusion-');self.dir=pathlib.Path(self.control.name);self.pack=ROOT/'assets/default-pack.zip';self.user_pack=pathlib.Path.home()/'.cubefusion'/'appearance-0.6.zip';self.state={};self.last_state='';self.inventory_window=None;self.inv_buttons=[];self.slot_buttons=[]
+        root.title('CubeFusion | Horizon 0.6');root.geometry('840x650');root.minsize(720,580);root.configure(bg=BG)
         try:self.icon=tk.PhotoImage(file=str(ROOT/'assets/icon.png'));root.iconphoto(True,self.icon)
         except tk.TclError:self.icon=None
         style=ttk.Style();style.theme_use('clam');style.configure('TFrame',background=BG);style.configure('TLabel',background=BG,foreground=FG);style.configure('TButton',background=BTN,foreground=FG,padding=9,borderwidth=0);style.map('TButton',background=[('active','#385a73'),('disabled','#23303a')]);style.configure('Accent.TButton',background=ACC,foreground=BG,font=('TkDefaultFont',11,'bold'));style.map('Accent.TButton',background=[('active','#a0f2c9')]);style.configure('TEntry',fieldbackground=PANEL,foreground=FG,insertcolor=FG,padding=7);style.configure('TNotebook',background=BG,borderwidth=0);style.configure('TNotebook.Tab',background=PANEL,foreground=FG,padding=(15,9));style.map('TNotebook.Tab',background=[('selected',BTN)])
@@ -27,7 +27,7 @@ class Launcher:
         if self.icon:ttk.Label(head,image=self.icon.subsample(3,3)).pack(side='left',padx=(0,15));self.logo=self.icon.subsample(3,3)
         # Keep image reference and use correct label image.
         if self.icon:head.winfo_children()[0].configure(image=self.logo)
-        titles=ttk.Frame(head);titles.pack(side='left',fill='x',expand=True);ttk.Label(titles,text='CUBEFUSION',font=('TkDefaultFont',25,'bold'),foreground=ACC).pack(anchor='w');ttk.Label(titles,text='PRISM  /  0.5    •    Two worlds, one engine',foreground=MUTED).pack(anchor='w')
+        titles=ttk.Frame(head);titles.pack(side='left',fill='x',expand=True);ttk.Label(titles,text='CUBEFUSION',font=('TkDefaultFont',25,'bold'),foreground=ACC).pack(anchor='w');ttk.Label(titles,text='HORIZON  /  0.6    •    Two worlds, one engine',foreground=MUTED).pack(anchor='w')
         self.status=tk.StringVar(value='READY  •  Offline');ttk.Label(head,textvariable=self.status,foreground=ACC).pack(side='right')
         tabs=ttk.Notebook(outer);tabs.pack(fill='both',expand=True,pady=(18,0));play=ttk.Frame(tabs,padding=14);assets=ttk.Frame(tabs,padding=14);logs=ttk.Frame(tabs,padding=14);tabs.add(play,text='PLAY');tabs.add(assets,text='APPEARANCE');tabs.add(logs,text='CONNECTION LOG')
         ttk.Label(play,text='Choose your world',font=('TkDefaultFont',16,'bold')).pack(anchor='w',pady=(0,10));row=ttk.Frame(play);row.pack(fill='x');ttk.Button(row,text='CLASSICUBE  |  Original game',command=self.classic).pack(side='left',expand=True,fill='x',padx=(0,5));ttk.Button(row,text='MINECRAFT  |  Java 1.8.9',style='Accent.TButton',command=self.minecraft).pack(side='left',expand=True,fill='x',padx=(5,0))
@@ -35,8 +35,13 @@ class Launcher:
         ttk.Label(play,text='ClassiCube executable',foreground=MUTED).pack(anchor='w',pady=(12,4));row=ttk.Frame(play);row.pack(fill='x');self.exe=tk.StringVar(value=self.find_exe());ttk.Entry(row,textvariable=self.exe).pack(side='left',fill='x',expand=True);ttk.Button(row,text='Browse',command=self.browse).pack(side='left',padx=(5,0))
         row=ttk.Frame(play);row.pack(fill='x',pady=16);ttk.Button(row,text='Open Java inventory',command=self.open_inventory).pack(side='left',fill='x',expand=True);ttk.Button(row,text='Join address',command=lambda:self.action('join',target=self.target.get().strip())).pack(side='left',padx=5);ttk.Button(row,text='Disconnect game',command=self.stop_game).pack(side='left')
         ttk.Label(play,text='Microsoft sign-in codes appear only in the private connection log.\nUse 1–9 and mouse wheel to select items; /mc use to interact.\nPress E in the game for Java inventory; Tab opens the creative catalogue.',foreground=MUTED,wraplength=660,justify='left').pack(anchor='w')
-        ttk.Label(assets,text='Resource packs',font=('TkDefaultFont',16,'bold')).pack(anchor='w');self.pack_status=tk.StringVar(value='Prism original fallback atlas');ttk.Label(assets,textvariable=self.pack_status,wraplength=620).pack(anchor='w',pady=12);ttk.Button(assets,text='Import Java 1.8 resource pack (.zip or .jar)',command=self.import_pack,style='Accent.TButton').pack(fill='x');ttk.Button(assets,text='Use original Prism atlas',command=self.reset_pack).pack(fill='x',pady=8);ttk.Label(assets,text='Imports local block and item textures into the native client.\nAccept the in-game local texture pack prompt. Restart Minecraft mode\nafter changing packs. Complex Java model JSON is not imported.',foreground=MUTED,justify='left',wraplength=630).pack(anchor='w',pady=10)
+        ttk.Label(assets,text='Resource packs',font=('TkDefaultFont',16,'bold')).pack(anchor='w');self.pack_status=tk.StringVar(value='Horizon original fallback atlas');ttk.Label(assets,textvariable=self.pack_status,wraplength=620).pack(anchor='w',pady=12);ttk.Button(assets,text='Import Java 1.8 resource pack (.zip or .jar)',command=self.import_pack,style='Accent.TButton').pack(fill='x');ttk.Button(assets,text='Use original Horizon atlas',command=self.reset_pack).pack(fill='x',pady=8);ttk.Label(assets,text='Imports local block, item, hotbar and inventory textures.\nAccept the in-game local texture pack prompt. Restart Minecraft mode\nafter changing packs. Complex Java model JSON is not imported.',foreground=MUTED,justify='left',wraplength=630).pack(anchor='w',pady=10)
         self.log=tk.Text(logs,height=10,wrap='word',state='disabled',bg=PANEL,fg=FG,insertbackground=FG,relief='flat');self.log.pack(fill='both',expand=True);ttk.Button(logs,text='Clear log',command=self.clear_log).pack(anchor='e',pady=7);self.tabs=tabs;self.logs=logs
+        if self.user_pack.is_file():
+            self.pack=self.user_pack;self.pack_status.set('Saved local Java appearance pack')
+        elif (ROOT/'client.jar').is_file():
+            try:self.load_pack(ROOT/'client.jar')
+            except Exception as e:self.pack_status.set('Local JAR import failed: '+str(e))
         root.after(100,self.poll);root.protocol('WM_DELETE_WINDOW',self.close)
     def find_exe(self):
         for n in ('ClassiCube.exe','ClassiCube','classicube'):
@@ -46,12 +51,17 @@ class Launcher:
     def browse(self):
         p=filedialog.askopenfilename(title='Select ClassiCube executable');
         if p:self.exe.set(p)
-    def reset_pack(self):self.pack=ROOT/'assets/default-pack.zip';self.pack_status.set('Prism original fallback atlas')
+    def reset_pack(self):
+        self.pack=ROOT/'assets/default-pack.zip';self.pack_status.set('Horizon original fallback atlas')
+        try:self.user_pack.unlink(missing_ok=True)
+        except OSError as e:messagebox.showerror('Appearance',str(e))
+    def load_pack(self,p):
+        self.user_pack.parent.mkdir(parents=True,exist_ok=True);dest=self.dir/'imported.zip';n,total=convert(ROOT/'assets/catalog.json',dest,p);shutil.copy2(dest,self.user_pack);self.pack=self.user_pack;self.pack_status.set(f'{pathlib.Path(p).name}  •  {n}/{total} textures imported')
     def import_pack(self):
         p=filedialog.askopenfilename(filetypes=[('Java resource pack or JAR','*.zip *.jar'),('All files','*')]);
         if not p:return
         try:
-            dest=self.dir/'imported.zip';n,total=convert(ROOT/'assets/catalog.json',dest,p);self.pack=dest;self.pack_status.set(f'{pathlib.Path(p).name}  •  {n}/{total} textures imported')
+            self.load_pack(p)
         except Exception as e:messagebox.showerror('Resource pack',str(e))
     def clear_log(self):self.log.configure(state='normal');self.log.delete('1.0','end');self.log.configure(state='disabled')
     def client(self,args):

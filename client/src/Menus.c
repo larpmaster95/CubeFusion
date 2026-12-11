@@ -1,4 +1,5 @@
 #include "Menus.h"
+#include "Fusion.h"
 #include "Widgets.h"
 #include "Game.h"
 #include "Event.h"
@@ -487,6 +488,7 @@ static struct PauseScreen {
 } PauseScreen;
 
 static void PauseScreenBase_Quit(void* a, void* b) { 
+ if(Fusion_Ready){cc_string msg=String_FromConst("/mc leave");Server.SendChat(&msg);Gui_Remove((struct Screen*)&PauseScreen);return;}
 	Window_RequestClose(); 
 }
 
@@ -517,6 +519,7 @@ static struct Widget* pause_widgets[1 + 6 + 2];
 static void PauseScreen_CheckHacksAllowed(void* screen) {
 	struct PauseScreen* s = (struct PauseScreen*)screen;
 	if (Gui.ClassicMenu) return;
+ if(Fusion_Ready){Widget_SetDisabled(&s->btns[1],false);return;}
 
 	Widget_SetDisabled(&s->btns[1],
 			!Entities.CurPlayer->Hacks.CanAnyHacks); /* select texture pack */
@@ -528,7 +531,7 @@ static void PauseScreen_ContextRecreated(void* screen) {
 	struct FontDesc titleFont;
 	PauseScreenBase_ContextRecreated(s, &titleFont);
 
-	ButtonWidget_SetConst(&s->quit, "Quit game", &titleFont);
+	ButtonWidget_SetConst(&s->quit, Fusion_Ready?"Disconnect":"Quit game", &titleFont);
 	PauseScreen_CheckHacksAllowed(s);
 	Font_Free(&titleFont);
 }
@@ -539,10 +542,16 @@ static void PauseScreen_Layout(void* screen) {
 	Menu_LayoutBack(&s->back);
 	Widget_SetLocation(&s->quit,  ANCHOR_MAX,    ANCHOR_MAX,    5,    5);
 	Widget_SetLocation(&s->title, ANCHOR_CENTRE, ANCHOR_CENTRE, 0, -100);
+ if(Fusion_Ready){Widget_SetLocation(&s->title,ANCHOR_CENTRE,ANCHOR_CENTRE,0,-145);Widget_SetLocation(&s->back,ANCHOR_CENTRE,ANCHOR_CENTRE,0,-100);Widget_SetLocation(&s->quit,ANCHOR_CENTRE,ANCHOR_CENTRE,0,100);}
 }
 
 static void PauseScreen_Init(void* screen) {
 	struct PauseScreen* s = (struct PauseScreen*)screen;
+	static const struct SimpleButtonDesc javaDescs[] = {
+  {0,-50,"Options...",Menu_SwitchOptions},
+  {0,0,"Resource packs...",Menu_SwitchTexPacks},
+  {0,50,"Controls / hotkeys...",Menu_SwitchHotkeys}
+ };
 	static const struct SimpleButtonDesc descs[] = {
 		{ -160,  -50, "Options...",             Menu_SwitchOptions   },
 		{ -160,    0, "Change texture pack...", Menu_SwitchTexPacks  },
@@ -558,13 +567,13 @@ static void PauseScreen_Init(void* screen) {
 	s->widgetsPerPage = 3;
 	Event_Register_(&UserEvents.HackPermsChanged, s, PauseScreen_CheckHacksAllowed);
 
-	s->descs      = descs;
-	s->descsCount = Array_Elems(descs);
+	s->descs      = Fusion_Ready?javaDescs:descs;
+	s->descsCount = Fusion_Ready?Array_Elems(javaDescs):Array_Elems(descs);
 	PauseScreenBase_AddWidgets(s, 300);
-	ButtonWidget_Add(s, &s->quit, 120, PauseScreenBase_Quit);
+	ButtonWidget_Add(s, &s->quit, Fusion_Ready?300:120, PauseScreenBase_Quit);
 	s->maxVertices = Screen_CalcDefaultMaxVertices(s);
 
-	if (Server.IsSinglePlayer) return;
+	if (Server.IsSinglePlayer||Fusion_Ready) return;
 	s->btns[3].flags = WIDGET_FLAG_DISABLED;
 	s->btns[4].flags = WIDGET_FLAG_DISABLED;
 }

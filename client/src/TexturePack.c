@@ -643,6 +643,7 @@ cc_result TexturePack_ExtractCurrent(cc_bool forceReload) {
 
 	/* don't pointlessly load default texture pack */
 	if (!usingDefault || forceReload) {
+		Fusion_FreeTextures();
 		res = ExtractUserTextures();
 		usingDefault = true;
 	}
@@ -670,6 +671,7 @@ static void ApplyDownloaded(struct HttpRequest* item) {
 	/* Took too long to download and is no longer active texture pack */
 	if (!String_Equals(&TexturePack_Url, &url)) return;
 
+	Fusion_FreeTextures();
 	Stream_ReadonlyMemory(&mem, item->data, item->size);
 	ExtractFrom(&mem, &url);
 	usingDefault = false;
