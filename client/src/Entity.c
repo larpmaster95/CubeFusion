@@ -1,4 +1,5 @@
 #include "Entity.h"
+#include "Fusion.h"
 #include "ExtMath.h"
 #include "World.h"
 #include "Block.h"
@@ -728,11 +729,12 @@ static void LocalPlayer_Tick(struct Entity* e, float delta) {
 	Vec3 headingVelocity;
 
 	if (!World.Loaded) return;
-	p->Collisions.StepSize = hacks->FullBlockStep && hacks->Enabled && hacks->CanSpeed ? 1.0f : 0.5f;
+	p->Collisions.StepSize = Fusion_Ready ? 0.6f : hacks->FullBlockStep && hacks->Enabled && hacks->CanSpeed ? 1.0f : 0.5f;
 	p->OldVelocity = e->Velocity;
 	wasOnGround    = e->OnGround;
 
 	LocalInterpComp_AdvanceState(&p->Interp, e);
+ Fusion_Movement();
 	LocalPlayer_HandleInput(p, &xMoving, &zMoving);
 	hacks->Floating = hacks->Noclip || hacks->Flying;
 	if (!hacks->Floating && hacks->CanBePushed) PhysicsComp_DoEntityPush(e);
@@ -745,6 +747,7 @@ static void LocalPlayer_Tick(struct Entity* e, float delta) {
 	PhysicsComp_UpdateVelocityState(&p->Physics);
 	headingVelocity = Vec3_RotateY3(xMoving, 0, zMoving, e->Yaw * MATH_DEG2RAD);
 	PhysicsComp_PhysicsTick(&p->Physics, headingVelocity);
+ Fusion_SendPosition();
 
 	/* Fixes high jump, when holding down a movement key, jump, fly, then let go of fly key */
 	if (p->Hacks.Floating) e->Velocity.y = 0.0f;

@@ -1,4 +1,5 @@
 ﻿#include "EntityComponents.h"
+#include "Fusion.h"
 #include "String_.h"
 #include "ExtMath.h"
 #include "World.h"
@@ -835,9 +836,11 @@ static void PhysicsComp_MoveHor(struct PhysicsComp* comp, Vec3 vel, float factor
 	Vec3_AddBy(&entity->Velocity, &vel);
 }
 
+static cc_bool Fusion_HasFloor(struct Entity* e,float dx,float dz){struct AABB bb;Entity_GetBounds(e,&bb);bb.Min.x+=dx;bb.Max.x+=dx;bb.Min.z+=dz;bb.Max.z+=dz;bb.Max.y=bb.Min.y+0.01f;bb.Min.y-=0.6f;return Respawn_HighestSolidY(&bb)!=RESPAWN_NOT_FOUND;}
 static void PhysicsComp_Move(struct PhysicsComp* comp, Vec3 drag, float gravity, float yMul) {
 	struct Entity* entity = comp->Entity;
-	entity->Velocity.y *= yMul;
+	if(Fusion_Ready&&Fusion_Sneaking&&entity==&Entities.CurPlayer->Base&&entity->OnGround&&!comp->Hacks->Floating){float x=entity->Velocity.x,z=entity->Velocity.z;int i;for(i=0;i<32&&x&&!Fusion_HasFloor(entity,x,0);i++)x=Math_AbsF(x)<=0.05f?0:x+(x>0?-0.05f:0.05f);for(i=0;i<32&&z&&!Fusion_HasFloor(entity,0,z);i++)z=Math_AbsF(z)<=0.05f?0:z+(z>0?-0.05f:0.05f);for(i=0;i<32&&x&&z&&!Fusion_HasFloor(entity,x,z);i++){x=Math_AbsF(x)<=0.05f?0:x+(x>0?-0.05f:0.05f);z=Math_AbsF(z)<=0.05f?0:z+(z>0?-0.05f:0.05f);}entity->Velocity.x=x;entity->Velocity.z=z;}
+ entity->Velocity.y *= yMul;
 
 	if (!comp->Hacks->Noclip) {
 		Collisions_MoveAndWallSlide(comp->Collisions);
@@ -845,8 +848,7 @@ static void PhysicsComp_Move(struct PhysicsComp* comp, Vec3 drag, float gravity,
 	Vec3_AddBy(&entity->Position, &entity->Velocity);
 
 	entity->Velocity.y /= yMul;
-	Vec3_Mul3By(&entity->Velocity, &drag);
-	entity->Velocity.y -= gravity;
+	if(Fusion_Ready&&entity==&Entities.CurPlayer->Base){entity->Velocity.y-=gravity;Vec3_Mul3By(&entity->Velocity,&drag);}else{Vec3_Mul3By(&entity->Velocity, &drag);entity->Velocity.y -= gravity;}
 }
 
 static void PhysicsComp_MoveFlying(struct PhysicsComp* comp, Vec3 vel, float factor, Vec3 drag, float gravity, float yMul) {
@@ -947,6 +949,7 @@ void PhysicsComp_PhysicsTick(struct PhysicsComp* comp, Vec3 vel) {
 	/* previously horSpeed used to be multiplied by factor of 0.02 in last case */
 	/* it's now multiplied by 0.1, so need to divide by 5 so user speed modifier comes out same */
 
+	if(Fusion_Ready&&entity==&Entities.CurPlayer->Base){horSpeed*=Fusion_MoveScale();verSpeed=1.0f;}
 	/* TODO: this is a temp fix to avoid crashing for high horizontal speed */
 	Math_Clamp(horSpeed, -75.0f, 75.0f);
 	/* vertical speed never goes below: base speed * 1.0 */

@@ -62,14 +62,14 @@ def item_atlas(z):
     return atlas,found
 
 def convert(catalog_path,output,source=None,size=16):
-    cat=json.loads(pathlib.Path(catalog_path).read_text());atlas=Image.new('RGBA',(size*16,size*16));found=0
+    cat=json.loads(pathlib.Path(catalog_path).read_text());atlas=Image.new('RGBA',(size*16,size*(32 if len(cat['tiles'])>256 else 16)));found=0
     z=zipfile.ZipFile(source) if source else None
     try:
         for i,n in enumerate(cat['tiles']):
             im=read_texture(z,n)
             if im is not None:
                 found+=1;im=im.resize((size,size),Image.Resampling.NEAREST)
-                if n in ('grass_top','leaves_oak','tallgrass'):
+                if n=='grass_top' or n.startswith('leaves_') or n in ('tallgrass','vine','fern','waterlily'):
                     # Java uses biome tint on grayscale foliage; approximate fixed temperate tint.
                     from PIL import ImageChops
                     alpha=im.getchannel('A');im=ImageChops.multiply(im.convert('RGB'),Image.new('RGB',im.size,'#83bc59')).convert('RGBA');im.putalpha(alpha)

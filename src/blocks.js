@@ -5,6 +5,6 @@ const wool=[36,22,32,28,24,26,33,34,35,29,31,30,3,25,21,34];
 function mapState(s){const id=s>>>4,m=s&15;if(id===35||id===159)return wool[m];return ids[id]??1;}
 const table=Buffer.alloc(65536);for(let i=0;i<table.length;i++)table[i]=mapState(i);
 let native;try{native=require('../build/Release/fusion.node');}catch{}
-function decodeSection(buf,mapping=table){if(!Buffer.isBuffer(buf)||buf.length!==8192)throw Error('Invalid section');if(native)return native.decodeSection(buf,mapping);const out=Buffer.alloc(4096);for(let i=0;i<4096;i++)out[i]=mapping[buf.readUInt16LE(i*2)];return out;}
+function decodeSection(buf,mapping=table){if(!Buffer.isBuffer(buf)||buf.length!==8192)throw Error('Invalid section');if(native)return native.decodeSection(buf,mapping);const wide=mapping.length===131072;const out=Buffer.alloc(wide?8192:4096);for(let i=0;i<4096;i++){const state=buf.readUInt16LE(i*2);if(wide)out.writeUInt16LE(mapping.readUInt16LE(state*2),i*2);else out[i]=mapping[state];}return out;}
 const reverse={};for(const [id,c] of Object.entries(ids))if(c!==0&&reverse[c]===undefined)reverse[c]=Number(id);for(let i=0;i<=20;i++)reverse[i]=i;Object.assign(reverse,{37:37,38:38,39:39,40:40,41:41,42:42,43:43,44:44,45:45,46:46,47:47,48:48,49:49});
 module.exports={mapState,decodeSection,table,native:!!native,reverse,wool};

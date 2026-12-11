@@ -274,6 +274,7 @@ static void MouseStateUpdate(int button, cc_bool pressed) {
 }
 
 static void MouseStatePress(int button) {
+ if(Fusion_Ready && button!=MOUSE_MIDDLE) Fusion_BeginClick(button==MOUSE_LEFT);
 	input_deltaAcc  = 0;
 	input_pickingId = -1;
 	MouseStateUpdate(button, true);
@@ -283,6 +284,7 @@ static void MouseStateRelease(int button) {
 	input_pickingId = -1;
 	if (!input_buttonsDown[button]) return;
  if (button == MOUSE_LEFT) Fusion_CancelDig();
+ if (button == MOUSE_RIGHT) Fusion_EndUse();
 	MouseStateUpdate(button, false);
 }
 
@@ -405,7 +407,7 @@ static cc_bool CheckIsFree(BlockID block) {
 }
 
 static void InputHandler_DeleteBlock(void) {
- if (Fusion_Ready) { Fusion_Interact(true); return; }
+ if (Fusion_Ready) { HeldBlockRenderer_ClickAnim(true); Fusion_Interact(true); return; }
 	IVec3 pos;
 	BlockID old;
 	/* always play delete animations, even if we aren't deleting a block */
@@ -701,6 +703,7 @@ static cc_bool BindTriggered_ThirdPerson(int key, struct InputDevice* device) {
 
 static cc_bool BindTriggered_DropBlock(int key, struct InputDevice* device) {
 	if (Gui.InputGrab) return false;
+ if(Fusion_Ready){Fusion_Drop(Input_IsCtrlPressed());return true;}
 	
 	if (Inventory_CheckChangeSelected() && Inventory_SelectedBlock != BLOCK_AIR) {
 		/* Don't assign SelectedIndex directly, because we don't want held block
