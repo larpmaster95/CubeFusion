@@ -95,12 +95,12 @@ def gui_images(z):
         if dest=='fusion-widgets.png':yield 'gui.png',buf.getvalue()
         if dest=='fusion-icons.png':yield 'icons.png',buf.getvalue()
 
-def java_font(z):
+def java_font(z, mapping_path):
     if not z:return None
     ascii_img=read_png(z,'font/ascii')
     if ascii_img is None:return None
     ascii_img=ascii_img.resize((256,256),Image.Resampling.NEAREST)
-    table=json.loads((BASE/'assets/cp437.json').read_text());out=Image.new('RGBA',(256,256));pages={}
+    table=json.loads(pathlib.Path(mapping_path).read_text(encoding='utf-8'));out=Image.new('RGBA',(256,256));pages={}
     for i,cp in enumerate(table):
         if 32<=cp<127:
             glyph=ascii_img.crop(((cp%16)*16,(cp//16)*16,(cp%16+1)*16,(cp//16+1)*16))
@@ -183,7 +183,7 @@ def convert(catalog_path,output,source=None,size=16):
         with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as out:
             out.writestr('terrain.png',buf.getvalue());out.writestr('fusion-items.png',item_buf.getvalue())
             for name,data in gui_images(z):out.writestr(name,data)
-            font=java_font(z)
+            font=java_font(z,pathlib.Path(catalog_path).resolve().with_name('cp437.json'))
             if font:out.writestr('default.png',font)
             anim=animations(z,cat,size)
             if anim:out.writestr('animations.png',anim[0]);out.writestr('animations.txt',anim[1])

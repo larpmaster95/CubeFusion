@@ -803,6 +803,7 @@ void PhysicsComp_DoNormalJump(struct PhysicsComp* comp) {
 	if (comp->JumpVel == 0.0f || hacks->MaxJumps <= 0) return;
 
 	entity->Velocity.y = comp->JumpVel;
+ if(Fusion_Ready&&entity==&Entities.CurPlayer->Base){entity->Velocity.y=Fusion_JumpSpeed();if(Fusion_Sprinting()){float yaw=entity->Yaw*MATH_DEG2RAD;entity->Velocity.x+=Math_SinF(yaw)*0.2f;entity->Velocity.z-=Math_CosF(yaw)*0.2f;}comp->CanLiquidJump=false;return;}
 	if (hacks->Speeding     && hacks->CanSpeed) entity->Velocity.y += comp->JumpVel;
 	if (hacks->HalfSpeeding && hacks->CanSpeed) entity->Velocity.y += comp->JumpVel / 2;
 	comp->CanLiquidJump = false;
@@ -953,7 +954,7 @@ void PhysicsComp_PhysicsTick(struct PhysicsComp* comp, Vec3 vel) {
 	/* previously horSpeed used to be multiplied by factor of 0.02 in last case */
 	/* it's now multiplied by 0.1, so need to divide by 5 so user speed modifier comes out same */
 
-	if(Fusion_Ready&&entity==&Entities.CurPlayer->Base){horSpeed*=Fusion_MoveScale();verSpeed=1.0f;}
+	if(Fusion_Ready&&entity==&Entities.CurPlayer->Base){horSpeed=baseSpeed*Fusion_MoveScale();verSpeed=1.0f;}
 	/* TODO: this is a temp fix to avoid crashing for high horizontal speed */
 	Math_Clamp(horSpeed, -75.0f, 75.0f);
 	/* vertical speed never goes below: base speed * 1.0 */

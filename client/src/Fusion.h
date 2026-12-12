@@ -18,6 +18,8 @@ void Fusion_Drop(cc_bool stack);
 void Fusion_Movement(void);
 void Fusion_SendPosition(void);
 float Fusion_MoveScale(void);
+float Fusion_JumpSpeed(void);
+cc_bool Fusion_Sprinting(void);
 extern cc_bool Fusion_Sneaking;
 void Fusion_AtlasChanged(void);
 void Fusion_RegisterTextures(void);

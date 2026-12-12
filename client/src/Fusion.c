@@ -9,6 +9,7 @@
 #include "String_.h"
 #include "Inventory.h"
 #include "Protocol.h"
+#include "Server.h"
 #include "Input.h"
 #include "Window.h"
 #include "Platform.h"
@@ -41,8 +42,12 @@ static cc_bool creativeView, shown, suppressClose, released, panelDirty, hudDirt
 cc_bool Fusion_Ready, Fusion_Models, Fusion_Sneaking;
 static cc_bool freshLeft,freshRight,usedEntityLeft,usedEntityRight;
 static int moveFlags,xpLevel,xpBar,armorPoints;
+static float effectSpeed=1.0f,effectJump=0.42f;
 static Vec3 knockback, explosion;static cc_bool knockbackPending;
-static struct Screen screen;
+static struct Screen screen,deathScreen;
+static cc_bool deathShown,respawnSent;
+static double hurtTime=-10;
+static void UpdateDeathScreen(void);
 static struct Texture panel, hud, cursorTex, sidebar;
 static char sidebarLines[16][64], sidebarIncoming[16][64];
 static int sidebarCount;static cc_bool sidebarDirty=true;
@@ -57,7 +62,7 @@ static void Send(int type,int a,int b,int c,int d,int e,int f) {
 static void CopyName(char* dst,const cc_uint8* src,int n) {int i;for(i=0;i<n-1&&src[i];i++){cc_uint8 c=src[i];dst[i]=(c!='&')?c:'?';}dst[i]=0;}
 static void ReadItem(struct FItem* i,cc_uint8* p) {i->id=(p[2]<<8)|p[3];i->damage=(p[4]<<8)|p[5];i->count=p[6];i->block=p[7]|(p[63]<<8);CopyName(i->name,p+8,56);}
 static int Cursor(float n){return n<=0?0:n>=1?15:(int)(n*16);}
-void Fusion_Interact(cc_bool dig){struct RayTracer* r=&Game_SelectedPos;cc_uint8 p[64]={0};cc_bool fresh=dig?freshLeft:freshRight;static const cc_uint8 faces[]={4,5,2,3,0,1};if(!Fusion_Ready)return;if((dig?usedEntityLeft:usedEntityRight))return;
+void Fusion_Interact(cc_bool dig){struct RayTracer* r=&Game_SelectedPos;cc_uint8 p[64]={0};cc_bool fresh=dig?freshLeft:freshRight;static const cc_uint8 faces[]={4,5,2,3,0,1};if(!Fusion_Ready||state.hp==0)return;if((dig?usedEntityLeft:usedEntityRight))return;
  if(dig?freshLeft:freshRight){struct Entity* self=&Entities.CurPlayer->Base;Vec3 eye=Entity_GetEyePosition(self),dir=Vec3_GetDirVector(self->Yaw*MATH_DEG2RAD,self->Pitch*MATH_DEG2RAD),diff;int i,target=-1;float near=state.mode==1?4.5f:3.0f,t0,t1;if(r->valid){Vec3_Sub(&diff,&r->intersect,&eye);near=min(near,Math_SqrtF(Vec3_LengthSquared(&diff)));}for(i=0;i<127;i++){struct Entity* e=Entities.List[i];if(!e||!Intersection_RayIntersectsRotatedBox(eye,dir,e,&t0,&t1)||t0<0||t0>near)continue;near=t0;target=i;}if(dig)freshLeft=false;else freshRight=false;if(target>=0){Send(27,target,dig?1:0,0,0,0,0);if(dig)usedEntityLeft=true;else usedEntityRight=true;return;}}p[0]=dig?25:24;p[13]=fresh;if(r->valid&&r->pos.x>=0&&r->pos.x<256&&r->pos.y>=0&&r->pos.y<256&&r->pos.z>=0&&r->pos.z<256&&r->closest<6){p[1]=1;p[2]=r->pos.x;p[3]=r->pos.y;p[4]=r->pos.z;p[5]=faces[r->closest];p[6]=Cursor(r->intersect.x-r->pos.x);p[7]=Cursor(r->intersect.y-r->pos.y);p[8]=Cursor(r->intersect.z-r->pos.z);}Mem_WriteU32_BE(p+9,Fusion_ChunkEpoch);CPE_SendPluginMessage(FUSION_CHANNEL,p);}
 void Fusion_CancelDig(void){freshLeft=usedEntityLeft=false;if(Fusion_Ready)Send(26,0,0,0,0,0,0);}
 void Fusion_BeginClick(cc_bool dig){if(dig){freshLeft=true;usedEntityLeft=false;if(Fusion_Ready)Entities.CurPlayer->Base.Anim.FusionSwingStart=Game.Time;}else{freshRight=true;usedEntityRight=false;}}
@@ -65,10 +70,12 @@ void Fusion_EndUse(void){freshRight=usedEntityRight=false;if(Fusion_Ready)Send(2
 void Fusion_Drop(cc_bool stack){if(Fusion_Ready)Send(30,stack,0,0,0,0,0);}
 void Fusion_Movement(void){int flags;if(!Fusion_Ready)return;Fusion_Sneaking=!Gui.InputGrab&&Input_IsShiftPressed();flags=(Fusion_Sneaking?1:0)|(!Gui.InputGrab&&!Fusion_Sneaking&&Input_IsCtrlPressed()&&(state.food>6||state.mode==1)?2:0)|(Entities.CurPlayer->Hacks.Flying?4:0);if(flags!=moveFlags){moveFlags=flags;Send(28,flags,0,0,0,0,0);}if(knockbackPending){Entities.CurPlayer->Base.Velocity=knockback;knockbackPending=false;}Entities.CurPlayer->Base.Velocity.x+=explosion.x;Entities.CurPlayer->Base.Velocity.y+=explosion.y;Entities.CurPlayer->Base.Velocity.z+=explosion.z;Vec3_Set(explosion,0,0,0);}
 void Fusion_SendPosition(void){struct Entity* e=&Entities.CurPlayer->Base;cc_uint8 p[64]={0};float yaw=e->Yaw-180.0f,pitch=e->Pitch;if(!Fusion_Ready)return;if(pitch>180)pitch-=360;p[0]=32;Mem_WriteU32_BE(p+1,(cc_int32)(e->Position.x*4096));Mem_WriteU32_BE(p+5,(cc_int32)(e->Position.y*4096));Mem_WriteU32_BE(p+9,(cc_int32)(e->Position.z*4096));Mem_WriteU32_BE(p+13,(cc_int32)(yaw*4096));Mem_WriteU32_BE(p+17,(cc_int32)(pitch*4096));p[21]=e->OnGround;Mem_WriteU32_BE(p+22,Fusion_ChunkEpoch);CPE_SendPluginMessage(FUSION_CHANNEL,p);}
-float Fusion_MoveScale(void){return !Fusion_Ready?1.0f:moveFlags&1?0.3f:moveFlags&2?1.3f:1.0f;}
+float Fusion_MoveScale(void){return !Fusion_Ready?1.0f:effectSpeed*(moveFlags&1?0.3f:moveFlags&2?1.3f:1.0f);}
+float Fusion_JumpSpeed(void){return effectJump;}
+cc_bool Fusion_Sprinting(void){return Fusion_Ready&&(moveFlags&2)!=0;}
 void Fusion_AtlasChanged(void){hudDirty=panelDirty=true;}
 void Fusion_HUDLost(void) {FusionDecor_Lost();Gfx_DeleteTexture(&hud.ID);Gfx_DeleteTexture(&sidebar.ID);sidebarDirty=hudDirty=true;}
-void Fusion_Reset(void) {FusionDecor_Reset();Fusion_ChunkReset();receiving=creativeReceiving=false;Fusion_Ready=Fusion_Models=Fusion_Sneaking=false;moveFlags=xpLevel=xpBar=armorPoints=0;sidebarCount=0;Mem_Set(sidebarLines,0,sizeof(sidebarLines));Mem_Set(sidebarIncoming,0,sizeof(sidebarIncoming));knockbackPending=false;Vec3_Set(explosion,0,0,0);freshLeft=freshRight=usedEntityLeft=usedEntityRight=false;suppressClose=true;if(shown)Gui_Remove(&screen);suppressClose=false;Mem_Set(&state,0,sizeof(state));Mem_Set(&incoming,0,sizeof(incoming));Fusion_HUDLost();}
+void Fusion_Reset(void) {if(deathShown)Gui_Remove(&deathScreen);hurtTime=-10;FusionDecor_Reset();Fusion_ChunkReset();receiving=creativeReceiving=false;Fusion_Ready=Fusion_Models=Fusion_Sneaking=false;moveFlags=xpLevel=xpBar=armorPoints=0;effectSpeed=1.0f;effectJump=0.42f;sidebarCount=0;Mem_Set(sidebarLines,0,sizeof(sidebarLines));Mem_Set(sidebarIncoming,0,sizeof(sidebarIncoming));knockbackPending=false;Vec3_Set(explosion,0,0,0);freshLeft=freshRight=usedEntityLeft=usedEntityRight=false;suppressClose=true;if(shown)Gui_Remove(&screen);suppressClose=false;Mem_Set(&state,0,sizeof(state));Mem_Set(&incoming,0,sizeof(incoming));Fusion_HUDLost();}
 void Fusion_SelectSlot(int slot) {if(!Fusion_Ready||slot<0||slot>8)return;state.held=slot;hudDirty=true;Send(16,slot,0,0,0,0,0);}
 void Fusion_Packet(cc_uint8* p) {
  int idx=p[1],oldWindow,i;if(p[0]>=45&&p[0]<=50){FusionDecor_Packet(p);return;}if(p[0]>=39&&p[0]<=44){Fusion_ChunkPacket(p);return;}switch(p[0]){
@@ -76,13 +83,14 @@ void Fusion_Packet(cc_uint8* p) {
  case 2:if(receiving&&idx<MAX_SLOTS)ReadItem(&incoming.slots[idx],p);break;
  case 3:if(receiving&&idx<9)ReadItem(&incoming.hotbar[idx],p);break;
  case 4:if(receiving)ReadItem(&incoming.cursor,p);break;
- case 5:if(!receiving)break;receiving=false;oldWindow=state.window;state=incoming;Fusion_Ready=state.ready;Fusion_Models=state.ready&&state.models;panelDirty=hudDirty=true;if(!Fusion_Ready){Fusion_Reset();return;}Inventory.Offset=0;for(i=0;i<9;i++)Inventory.Table[i]=state.hotbar[i].block<BLOCK_COUNT?state.hotbar[i].block:0;Inventory.SelectedIndex=state.held;Event_RaiseVoid(&UserEvents.HeldBlockChanged);if(state.mode!=1)creativeView=false;if(oldWindow!=state.window){creativeView=false;scrollRow=0;if(state.window){if(shown){suppressClose=true;Gui_Remove(&screen);suppressClose=false;}Fusion_ShowInventory();}else if(shown){suppressClose=true;Gui_Remove(&screen);suppressClose=false;}}break;
+ case 5:if(!receiving)break;receiving=false;oldWindow=state.window;if(state.ready&&incoming.ready&&state.hp!=255&&incoming.hp<state.hp)hurtTime=Game.Time;state=incoming;Fusion_Ready=state.ready;Fusion_Models=state.ready&&state.models;panelDirty=hudDirty=true;if(!Fusion_Ready){Fusion_Reset();return;}UpdateDeathScreen();Inventory.Offset=0;for(i=0;i<9;i++)Inventory.Table[i]=state.hotbar[i].block<BLOCK_COUNT?state.hotbar[i].block:0;Inventory.SelectedIndex=state.held;Event_RaiseVoid(&UserEvents.HeldBlockChanged);if(state.mode!=1)creativeView=false;if(oldWindow!=state.window){creativeView=false;scrollRow=0;if(state.window){if(shown){suppressClose=true;Gui_Remove(&screen);suppressClose=false;}Fusion_ShowInventory();}else if(shown){suppressClose=true;Gui_Remove(&screen);suppressClose=false;}}break;
  case 6:if(!Fusion_Ready||state.mode!=1)break;creativeReceiving=true;page=p[1];pages=p[2];creativeCount=p[3]<=PAGE_SIZE?p[3]:PAGE_SIZE;Mem_Set(creative,0,sizeof(creative));break;
  case 7:if(creativeReceiving&&idx<PAGE_SIZE)ReadItem(&creative[idx],p);break;
  case 8:if(creativeReceiving){creativeReceiving=false;panelDirty=true;}break;
  case 9:if(Fusion_Ready){knockback.x=(cc_int16)((p[1]<<8)|p[2])/8000.0f;knockback.y=(cc_int16)((p[3]<<8)|p[4])/8000.0f;knockback.z=(cc_int16)((p[5]<<8)|p[6])/8000.0f;knockbackPending=true;}break;
  case 51:if(idx<16){int j;for(j=0;j<60&&p[2+j];j++)sidebarIncoming[idx][j]=p[2+j];sidebarIncoming[idx][j]=0;}break;
  case 52:sidebarCount=min(16,idx);Mem_Copy(sidebarLines,sidebarIncoming,sizeof(sidebarLines));sidebarDirty=true;break;
+ case 56:effectSpeed=((p[1]<<8)|p[2])/1000.0f;effectJump=((p[3]<<8)|p[4])/1000.0f;break;
  case 55:if(Fusion_Ready&&Entities.List[idx])Entities.List[idx]->Anim.FusionSwingStart=Game.Time;break;
  case 54:armorPoints=min(20,idx);hudDirty=true;break;
  case 53:if(Fusion_Ready){explosion.x+=(cc_int16)((p[1]<<8)|p[2])/8000.0f;explosion.y+=(cc_int16)((p[3]<<8)|p[4])/8000.0f;explosion.z+=(cc_int16)((p[5]<<8)|p[6])/8000.0f;}break;
@@ -165,16 +173,31 @@ static void Free(void* obj){shown=false;creativeView=false;if(Fusion_Ready&&!sup
 static void Render(void* obj,float delta){if(panelDirty)BuildPanel();Gfx_Draw2DFlat(0,0,Window_Main.Width,Window_Main.Height,PackedCol_Make(0,0,0,120));if(panel.ID)Texture_Render(&panel);if(cursorTex.ID){cursorTex.x=max(0,min(Window_Main.Width-cursorTex.width,Pointers[0].x+8));cursorTex.y=max(0,min(Window_Main.Height-cursorTex.height,Pointers[0].y+8));Texture_Render(&cursorTex);}}
 static void Page(int n){if(n<0)n=0;if(pages&&n>=pages)n=pages-1;scrollRow=0;hoverSlot=-1;Send(20,n,0,0,0,0,0);}
 static int Click(void* obj,int id,int x,int y);
-static int Key(void* obj,int key,struct InputDevice* dev){if(key==CCMOUSE_R){Click(obj,0,Pointers[0].x,Pointers[0].y);return true;}if((key==CCKEY_E||InputBind_Claims(BIND_INVENTORY,key,dev))&&released){Gui_Remove(&screen);return true;}if(key==CCKEY_ESCAPE){Gui_Remove(&screen);return true;}if(key==CCKEY_TAB&&state.mode==1&&!state.window){creativeView=!creativeView;scrollRow=0;hoverSlot=-1;panelDirty=true;if(creativeView)Page(0);Layout(NULL);return true;}if(creativeView&&key==CCKEY_PAGEUP)Page(page-1);if(creativeView&&key==CCKEY_PAGEDOWN)Page(page+1);if(key>=CCKEY_1&&key<=CCKEY_9)Inventory_SetSelectedIndex(key-CCKEY_1);return true;}
+static int Key(void* obj,int key,struct InputDevice* dev){if(key==CCMOUSE_R){Click(obj,0,Pointers[0].x,Pointers[0].y);return true;}if((key==CCKEY_E||InputBind_Claims(BIND_INVENTORY,key,dev))&&released){Gui_Remove(&screen);return true;}if(key==CCKEY_ESCAPE){Gui_Remove(&screen);return true;}if(key==CCKEY_TAB&&state.mode==1&&!state.window){creativeView=!creativeView;scrollRow=0;hoverSlot=-1;panelDirty=true;if(creativeView)Page(0);Layout(NULL);return true;}if(creativeView&&key==CCKEY_PAGEUP)Page(page-1);if(creativeView&&key==CCKEY_PAGEDOWN)Page(page+1);if(!creativeView&&!state.pending&&hoverSlot>=0&&hoverSlot<ItemCount()){if(key>=CCKEY_1&&key<=CCKEY_9){state.pending=true;Send(33,state.window,hoverSlot,key-CCKEY_1,2,0,0);return true;}if(key==CCKEY_Q){state.pending=true;Send(33,state.window,hoverSlot,Input_IsCtrlPressed()?1:0,4,0,0);return true;}}if(key>=CCKEY_1&&key<=CCKEY_9)Inventory_SetSelectedIndex(key-CCKEY_1);return true;}
 static void KeyUp(void* obj,int key,struct InputDevice* dev){if(key==CCKEY_E||InputBind_Claims(BIND_INVENTORY,key,dev))released=true;}
 static int At(int x,int y){int i;x-=panelX;y-=panelY;for(i=0;i<ItemCount();i++)if(slotX[i]>=0&&x>=slotX[i]-uiScale&&x<slotX[i]+17*uiScale&&y>=slotY[i]-uiScale&&y<slotY[i]+17*uiScale)return i;return -1;}
 static int Move(void* obj,int id,int x,int y){int i=At(x,y);if(i>=ItemCount())i=-1;if(i!=hoverSlot){hoverSlot=i;panelDirty=true;}return true;}
-static int Click(void* obj,int id,int x,int y){int i=At(x,y);struct FItem* it;if(i<0||i>=ItemCount())return TOUCH_TYPE_GUI;if(creativeView){it=&creative[i];if(it->count)Send(19,0,it->id>>8,it->id,it->damage>>8,it->damage,Input_IsShiftPressed()?1:64);}else if(!state.pending){state.pending=true;panelDirty=true;Send(17,state.window,i,Input.Pressed[CCMOUSE_R]?1:0,0,0,0);}return TOUCH_TYPE_GUI;}
+static int Click(void* obj,int id,int x,int y){int i=At(x,y);struct FItem* it;if(i<0||i>=ItemCount()){if(!creativeView&&!state.pending&&state.cursor.count&&(x<panelX||x>=panelX+panelW||y<panelY||y>=panelY+panelH)){state.pending=true;Send(33,state.window,255,Input.Pressed[CCMOUSE_R]?1:0,0,0,0);}return TOUCH_TYPE_GUI;}if(creativeView){it=&creative[i];if(it->count)Send(19,0,it->id>>8,it->id,it->damage>>8,it->damage,Input_IsShiftPressed()?1:64);}else if(!state.pending){state.pending=true;panelDirty=true;if(Input_IsShiftPressed())Send(33,state.window,i,Input.Pressed[CCMOUSE_R]?1:0,1,0,0);else Send(17,state.window,i,Input.Pressed[CCMOUSE_R]?1:0,0,0,0);}return TOUCH_TYPE_GUI;}
 static int Scroll(void* obj,float delta){if(panelKind==1||panelKind==2||panelKind==4)return true;scrollRow=max(0,min(max(0,(ItemCount()+8)/9-visibleRows),scrollRow+(delta>0?-1:1)));panelDirty=true;return true;}
 static int Pad(void* obj,struct PadAxisUpdate* upd){return false;}
 static const struct ScreenVTABLE vtable={Init,Screen_NullUpdate,Free,Render,Screen_NullFunc,Key,KeyUp,Screen_TKeyPress,Screen_TText,Click,Screen_PointerUp,Move,Scroll,Layout,Lost,Recreated,Pad};
-void Fusion_ShowInventory(void){if(!Fusion_Ready||shown)return;Fusion_CancelDig();Fusion_EndUse();if(!state.window)Send(31,0,0,0,0,0,0);screen.VTABLE=&vtable;screen.grabsInput=true;screen.closable=true;screen.blocksWorld=false;creativeView=false;scrollRow=0;Gui_Add(&screen,GUI_PRIORITY_INVENTORY);}
+void Fusion_ShowInventory(void){if(!Fusion_Ready||shown||state.hp==0)return;Fusion_CancelDig();Fusion_EndUse();if(!state.window)Send(31,0,0,0,0,0,0);screen.VTABLE=&vtable;screen.grabsInput=true;screen.closable=true;screen.blocksWorld=false;creativeView=false;scrollRow=0;Gui_Add(&screen,GUI_PRIORITY_INVENTORY);}
 void Fusion_HideInventory(void){if(shown)Gui_Remove(&screen);}
+/* Modal Java death menu. No client-side respawn until server acknowledges it. */
+static struct Texture deathTex;
+static void DeathLost(void* obj){Gfx_DeleteTexture(&deathTex.ID);}
+static void DeathRecreated(void* obj){struct Context2D ctx;struct FontDesc f;struct DrawTextArgs a;cc_string t;DeathLost(obj);Context2D_Alloc(&ctx,280,150);Font_Make(&f,18,FONT_FLAGS_NONE);t=String_FromReadonly("You died!");DrawTextArgs_Make(&a,&t,&f,true);Context2D_DrawText(&ctx,&a,(280-Drawer2D_TextWidth(&a))/2,12);Font_Free(&f);Font_Make(&f,12,FONT_FLAGS_NONE);for(int i=0;i<2;i++){int y=60+36*i;Context2D_Clear(&ctx,BitmapCol_Make(100,100,100,255),30,y,220,30);t=String_FromReadonly(i?"Disconnect":"Respawn");DrawTextArgs_Make(&a,&t,&f,true);Context2D_DrawText(&ctx,&a,(280-Drawer2D_TextWidth(&a))/2,y+7);}Font_Free(&f);Context2D_MakeTexture(&deathTex,&ctx);Context2D_Free(&ctx);}
+static void DeathInit(void* obj){deathShown=true;respawnSent=false;}
+static void DeathFree(void* obj){deathShown=false;}
+static void DeathRender(void* obj,float delta){Gfx_Draw2DFlat(0,0,Window_Main.Width,Window_Main.Height,PackedCol_Make(110,0,0,125));deathTex.x=(Window_Main.Width-deathTex.width)/2;deathTex.y=(Window_Main.Height-deathTex.height)/2;if(deathTex.ID)Texture_Render(&deathTex);}
+static void RequestRespawn(void){if(!respawnSent){respawnSent=true;Send(22,0,0,0,0,0,0);}}
+static int DeathKey(void* obj,int key,struct InputDevice* dev){if(key==CCKEY_ENTER)RequestRespawn();return true;}
+static int DeathClick(void* obj,int id,int x,int y){x-=deathTex.x;y-=deathTex.y;if(x>=30&&x<250){if(y>=60&&y<90)RequestRespawn();else if(y>=96&&y<126){cc_string msg=String_FromConst("/mc leave");Server.SendChat(&msg);}}return TOUCH_TYPE_GUI;}
+static int DeathMove(void* obj,int id,int x,int y){return true;}
+static int DeathScroll(void* obj,float delta){return true;}
+static const struct ScreenVTABLE deathVtable={DeathInit,Screen_NullUpdate,DeathFree,DeathRender,Screen_NullFunc,DeathKey,KeyUp,Screen_TKeyPress,Screen_TText,DeathClick,Screen_PointerUp,DeathMove,DeathScroll,Screen_NullFunc,DeathLost,DeathRecreated,Pad};
+static void UpdateDeathScreen(void){if(state.hp==0&&state.ready){if(!deathShown){if(shown){suppressClose=true;Gui_Remove(&screen);suppressClose=false;}deathScreen.VTABLE=&deathVtable;deathScreen.grabsInput=true;deathScreen.closable=false;deathScreen.blocksWorld=false;Gui_Add(&deathScreen,GUI_PRIORITY_MENU);}}else if(deathShown)Gui_Remove(&deathScreen);}
+
 /* Minecraft layout in logical pixels; imported sprites optional. */
 static void HudBox(struct Context2D* ctx,int x,int y,int w,int h,int s,BitmapCol c){Context2D_Clear(ctx,c,x*s,y*s,w*s,h*s);}
 static void HudHeart(struct Context2D* ctx,int x,int y,int fill,int s){int a,b;static const char* shape[]={"0110110","1111111","1111111","0111110","0011100","0001000"};for(b=0;b<6;b++)for(a=0;a<7;a++)if(shape[b][a]=='1')HudBox(ctx,x+a+1,y+b+1,1,1,s,fill>=(a<4?1:2)?BitmapCol_Make(220,48,53,255):BitmapCol_Make(48,48,48,230));}
@@ -182,6 +205,7 @@ static void HudFood(struct Context2D* ctx,int x,int y,int fill,int s){HudBox(ctx
 static void RenderSidebar(void){struct Context2D ctx;struct FontDesc f;struct DrawTextArgs a;cc_string t;int i,w=0,h,lineH=18;if(!sidebarCount)return;if(sidebarDirty){Gfx_DeleteTexture(&sidebar.ID);Font_Make(&f,12,FONT_FLAGS_NONE);for(i=0;i<sidebarCount;i++){t=String_FromReadonly(sidebarLines[i]);DrawTextArgs_Make(&a,&t,&f,true);w=max(w,Drawer2D_TextWidth(&a));}w=min(330,w+12);h=sidebarCount*lineH+6;Context2D_Alloc(&ctx,w,h);Context2D_Clear(&ctx,BitmapCol_Make(0,0,0,150),0,0,w,h);for(i=0;i<sidebarCount;i++){t=String_FromReadonly(sidebarLines[i]);DrawTextArgs_Make(&a,&t,&f,true);Drawer2D_DrawClippedText(&ctx,&a,5,3+i*lineH,w-10);}Context2D_MakeTexture(&sidebar,&ctx);Context2D_Free(&ctx);Font_Free(&f);sidebarDirty=false;}sidebar.x=max(0,Window_Main.Width-sidebar.width-6);sidebar.y=max(0,(Window_Main.Height-sidebar.height)/2);if(sidebar.ID)Texture_Render(&sidebar);}
 static int hudScale;
 void Fusion_RenderHUD(int hotbarY){struct Context2D ctx;struct FontDesc f;struct DrawTextArgs a;cc_string t;char buf[16];int i,x,hp,food,scale=Window_Main.Width>=368?2:1,fill,barY=30;if(!Fusion_Ready)return;
+ if(Game.Time-hurtTime<0.25&&Game.Time>=hurtTime){int alpha=(int)(65*(1-(Game.Time-hurtTime)/0.25));Gfx_Draw2DFlat(0,0,Window_Main.Width,Window_Main.Height,PackedCol_Make(150,0,0,alpha));}
  if(hudScale!=scale){hudScale=scale;hudDirty=true;}
  if(hudDirty){Gfx_DeleteTexture(&hud.ID);Font_Make(&f,scale==2?14:9,FONT_FLAGS_NONE);Context2D_Alloc(&ctx,182*scale,52*scale);
  if(javaWidgets.scan0){Blit(&ctx,&javaWidgets,0,0,182,22,0,barY*scale,scale);Blit(&ctx,&javaWidgets,0,22,24,22,(state.held*20-1)*scale,barY*scale,scale);}else{HudBox(&ctx,0,barY,182,22,scale,BitmapCol_Make(20,20,20,220));for(i=0;i<9;i++){x=i*20+1;HudBox(&ctx,x,barY+1,20,20,scale,BitmapCol_Make(120,120,120,230));HudBox(&ctx,x+1,barY+2,18,18,scale,BitmapCol_Make(47,47,47,225));if(i==state.held){HudBox(&ctx,x,barY,20,2,scale,BitmapCol_Make(235,235,235,255));HudBox(&ctx,x,barY+20,20,2,scale,BitmapCol_Make(235,235,235,255));HudBox(&ctx,x,barY,2,22,scale,BitmapCol_Make(235,235,235,255));HudBox(&ctx,x+18,barY,2,22,scale,BitmapCol_Make(235,235,235,255));}}}

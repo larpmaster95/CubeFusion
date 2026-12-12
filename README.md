@@ -1,6 +1,27 @@
-# CubeFusion 0.9.0 — AURORA
+# CubeFusion 0.10.0 — Mechanics Update
+
+**Experimental, not full vanilla Java parity.** This update builds on 0.9.1 and retains its resource-pack packaging fix, launcher login, local worlds, continuous chunks, 4096-slot palette and Classic mode. Both bridge and native engine must be rebuilt together.
+
+### New in 0.10.0
+- Survival mining uses incremental 20 Hz progress, with approximate material/tool rules, efficiency enchantments, haste, fatigue, airborne and underwater penalties. Server still decides the result. Bedrock and barriers remain protected.
+- Speed, slowness and jump boost effects update the native movement controller. Sprint jumps use a forward impulse; standard local speed settings no longer multiply Java-mode horizontal velocity. This is not exact vanilla movement or collision.
+- Rain start/stop packets map to negotiated CPE weather.
+- Shift-click, number-key swapping, Q/Ctrl+Q and outside cursor clicks are forwarded to the server. Special operations use authoritative slot updates. Offline worlds implement basic player inventory transfers; offline dropping removes stacks rather than spawning item entities. Shift-crafting offline remains unsupported.
+- Native modal death/respawn menu and brief damage tint. Respawn requests wait for server acknowledgement.
+- Additional offline crafting shapes (chest, torch, cobblestone slabs, bed, wooden door, ladder) and approximate fall damage. No complete vanilla recipe, redstone, mob or entity simulation.
+- Existing server-authoritative multiplayer, animations, local asset importer and account systems are retained. Full GUI parity, all sound/particle/animation features, complete collision and PvP, native Unicode, and live interoperability remain unfinished.
+
+### Verification
+Run `npm test` to exercise bridge regressions, including the seven new mechanics tests. GitHub Actions continues to compile the bundled C engine and package Windows/Linux artifacts. No Minecraft JAR or extracted proprietary assets are distributed. Use your own local asset importer.
+
+---
+
 
 Experimental native ClassiCube / Minecraft Java 1.8.9 protocol-47 compatibility client, built from the supplied ClassiCube 1.4.0 engine. The project remains a partial implementation, not a replacement with full vanilla parity.
+
+## 0.9.1 resource pack hotfix
+
+The frozen importer resolves cp437.json beside the explicit catalog.json path, rather than relative to the PyInstaller _internal module directory. The packaged launcher self-test now imports a synthetic texture pack with an ASCII font and checks the output ZIP. Existing users can temporarily copy assets/cp437.json to _internal/assets/cp437.json. No user saves or account caches need to be removed.
 
 ## What's new in Aurora
 

@@ -1,6 +1,6 @@
-# Running CubeFusion 0.9 — AURORA
+# Running CubeFusion 0.10.0 — Mechanics Update
 
-Replace the complete 0.8.1 repository with this source, including `.github/workflows/ci.yml`. Rebuild both the bridge and native engine; the old executable cannot use 4,096 slots. Reimport your local JAR into the new appearance-0.9.zip cache. Keep the previous working version.
+Replace the complete 0.9.1 repository with this source, including `.github/workflows/ci.yml`. Rebuild both the bridge and native engine; the old executable cannot use 4,096 slots. Reimport your local JAR into the new appearance-0.9.zip cache. Keep the previous working version.
 
 1. Extract the entire GitHub build package. On Windows open `CubeFusion.exe`; on Linux run `./CubeFusion` or `./Start-CubeFusion.sh`. The runtime and patched client are bundled. No Java or compiler needed.
 2. To use actual Minecraft textures, copy your local `client.jar` next to the launcher before opening it, or select it under **Appearance → Import Java 1.8 resource pack**. The imported pack persists locally. Do not upload the JAR or imported assets into the public repository.

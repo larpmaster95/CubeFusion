@@ -25,7 +25,12 @@ class Inventory{
  else if(!n||same){const put=Math.min(button?1:c,Math.max(0,limit-n));slots[slot]=withCount(cursor,n+put);this.cursor=withCount(cursor,c-put);}
  else if(c<=limit){slots[slot]=cursor;this.cursor=item;}
  this.write('window_click',{windowId:this.window,slot,mouseButton:button,action,mode:0,item});this.changed();return true;}
- transaction(p){if(!p.accepted)this.write('transaction',{windowId:p.windowId,action:p.action,accepted:true});const t=this.pending;if(t&&t.action===p.action&&t.windowId===p.windowId){if(!p.accepted&&this.revision===t.revision){const slots=this.windows.get(t.windowId);if(slots)slots[t.slot]=t.item;this.cursor=t.cursor;}this.pending=null;this.message=p.accepted?'Click accepted':'Server rejected click; waiting for resync';}this.changed();}
+ specialClick(slot,button,mode){const slots=this.windows.get(this.window);if(!slots||this.pending||!Number.isInteger(slot)||!Number.isInteger(button))return false;
+ if(!((mode===1&&slot>=0&&slot<slots.length&&[0,1].includes(button))||(mode===2&&slot>=0&&slot<slots.length&&button>=0&&button<9)||(mode===4&&slot>=0&&slot<slots.length&&[0,1].includes(button))||(mode===0&&slot===-999&&[0,1].includes(button))))return false;
+ const item=slot<0?EMPTY:wire(slots[slot]),action=this.action=(this.action+1)&32767;this.pending={windowId:this.window,action,slot,item,cursor:wire(this.cursor),button,revision:this.revision,special:true};
+ // Do not speculate about server plugins, crafting outputs or stack transfers.
+ this.write('window_click',{windowId:this.window,slot,mouseButton:button,action,mode,item:mode===1?item:EMPTY});this.changed();return true;}
+ transaction(p){if(!p.accepted)this.write('transaction',{windowId:p.windowId,action:p.action,accepted:true});const t=this.pending;if(t&&t.action===p.action&&t.windowId===p.windowId){if(!t.special&&!p.accepted&&this.revision===t.revision){const slots=this.windows.get(t.windowId);if(slots)slots[t.slot]=t.item;this.cursor=t.cursor;}this.pending=null;this.message=p.accepted?'Click accepted':'Server rejected click; waiting for resync';}this.changed();}
  creative(slot,id,damage=0,count=64){if(!Number.isInteger(slot)||slot<9||slot>44||!Number.isInteger(id)||id<1||id>431||!Number.isInteger(damage)||damage<0||damage>32767||!Number.isInteger(count)||count<1||count>64)return false;const item={blockId:id,itemCount:count,itemDamage:damage,nbtData:undefined};this.write('set_creative_slot',{slot,item});this.slots[slot]=item;this.changed();return true;}
  state(){return {window:this.window,title:this.title,slots:Array.from(this.windows.get(this.window)||[],display),cursor:display(this.cursor),pending:!!this.pending,message:this.message};}
 }
