@@ -19,7 +19,7 @@ def child_flags():return subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
 class Launcher:
     def __init__(self,root):
         self.root=root;self.bridge=None;self.game=None;self.starting=False;self.messages=queue.Queue();self.control=tempfile.TemporaryDirectory(prefix='cubefusion-');self.dir=pathlib.Path(self.control.name);self.pack=ROOT/'assets/default-pack.zip';self.user_pack=pathlib.Path.home()/'.cubefusion'/'appearance-0.7.zip';self.state={};self.last_state='';self.inventory_window=None;self.inv_buttons=[];self.slot_buttons=[]
-        root.title('CubeFusion | Frontier 0.7.1');root.geometry('840x650');root.minsize(720,580);root.configure(bg=BG)
+        root.title('CubeFusion | PvP Update 0.8');root.geometry('840x650');root.minsize(720,580);root.configure(bg=BG)
         try:self.icon=tk.PhotoImage(file=str(ROOT/'assets/icon.png'));root.iconphoto(True,self.icon)
         except tk.TclError:self.icon=None
         style=ttk.Style();style.theme_use('clam');style.configure('TFrame',background=BG);style.configure('TLabel',background=BG,foreground=FG);style.configure('TButton',background=BTN,foreground=FG,padding=9,borderwidth=0);style.map('TButton',background=[('active','#385a73'),('disabled','#23303a')]);style.configure('Accent.TButton',background=ACC,foreground=BG,font=('TkDefaultFont',11,'bold'));style.map('Accent.TButton',background=[('active','#a0f2c9')]);style.configure('TEntry',fieldbackground=PANEL,foreground=FG,insertcolor=FG,padding=7);style.configure('TNotebook',background=BG,borderwidth=0);style.configure('TNotebook.Tab',background=PANEL,foreground=FG,padding=(15,9));style.map('TNotebook.Tab',background=[('selected',BTN)])
@@ -28,7 +28,7 @@ class Launcher:
         if self.icon:ttk.Label(head,image=self.icon.subsample(3,3)).pack(side='left',padx=(0,15));self.logo=self.icon.subsample(3,3)
         # Keep image reference and use correct label image.
         if self.icon:head.winfo_children()[0].configure(image=self.logo)
-        titles=ttk.Frame(head);titles.pack(side='left',fill='x',expand=True);ttk.Label(titles,text='CUBEFUSION',font=('TkDefaultFont',25,'bold'),foreground=ACC).pack(anchor='w');ttk.Label(titles,text='FRONTIER  /  0.7.1    •    Two worlds, one engine',foreground=MUTED).pack(anchor='w')
+        titles=ttk.Frame(head);titles.pack(side='left',fill='x',expand=True);ttk.Label(titles,text='CUBEFUSION',font=('TkDefaultFont',25,'bold'),foreground=ACC).pack(anchor='w');ttk.Label(titles,text='PVP UPDATE  /  0.8    •    Two worlds, one engine',foreground=MUTED).pack(anchor='w')
         self.status=tk.StringVar(value='READY  •  Offline');ttk.Label(head,textvariable=self.status,foreground=ACC).pack(side='right')
         tabs=ttk.Notebook(outer);tabs.pack(fill='both',expand=True,pady=(18,0));play=ttk.Frame(tabs,padding=14);assets=ttk.Frame(tabs,padding=14);logs=ttk.Frame(tabs,padding=14);tabs.add(play,text='PLAY');tabs.add(assets,text='APPEARANCE');tabs.add(logs,text='CONNECTION LOG')
         ttk.Label(play,text='Choose your world',font=('TkDefaultFont',16,'bold')).pack(anchor='w',pady=(0,10));row=ttk.Frame(play);row.pack(fill='x');ttk.Button(row,text='CLASSICUBE  |  Original game',command=self.classic).pack(side='left',expand=True,fill='x',padx=(0,5));ttk.Button(row,text='MINECRAFT  |  Java 1.8.9',style='Accent.TButton',command=self.minecraft).pack(side='left',expand=True,fill='x',padx=(5,0))

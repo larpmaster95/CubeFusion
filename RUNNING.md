@@ -1,4 +1,4 @@
-# Running CubeFusion 0.7.1 Frontier
+# Running CubeFusion 0.8 PvP Update
 
 1. Extract the entire GitHub build package. On Windows open `CubeFusion.exe`; on Linux run `./CubeFusion` or `./Start-CubeFusion.sh`. The runtime and patched client are bundled. No Java or compiler needed.
 2. To use actual Minecraft textures, copy your local `client.jar` next to the launcher before opening it, or select it under **Appearance → Import Java 1.8 resource pack**. The imported pack persists locally. Do not upload the JAR or imported assets into the public repository.
@@ -17,3 +17,9 @@ Import your local JAR again for patterned banner masks and entity textures. Cape
 ## 0.7.1 connection hotfix
 
 Duplicate join attempts are ignored while connecting. The private connection log records authentication, TCP connection, protocol state, world login, world readiness, last incoming/outgoing packet names, error code and disconnect reason. No raw packet contents or authentication session objects are logged by these diagnostics. A reset is not automatically retried. If it persists, test the same address in an authorized vanilla Java 1.8.9 client, then send the `[Java]` lines only (never send sign-in codes or tokens). The cause of a particular remote TCP reset cannot be identified without its stage or server logs. This revision retains the original GitHub Actions build workflow and the 0.7 resource pack and world saves.
+
+## PvP Update smoke test
+
+Use an authorized Minecraft 1.8.9 server that permits custom clients. First confirm the waiting-area floor supports you and that the sidebar, armor indicators and shop names appear. Check heads with embedded texture properties, and then test ordinary gameplay with a friend in an allowed match. If the barrier issue persists, report the server address, the world/position, and the private `[Java]` connection log (without tokens or sign-in codes). The barrier fix covers palette negotiation and mapping; other collision or chunk issues can still exist.
+
+Optional local HUD add-on: copy `examples/mods/minimal-hud.json` to `~/.cubefusion/mods/` and restart. It toggles scoreboard and titles; it does not load Forge JARs.

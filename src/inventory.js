@@ -2,7 +2,9 @@
 const EMPTY={blockId:-1};
 const empty=i=>!i||i.blockId<0||i.itemCount===0;
 function wire(i){return empty(i)?{...EMPTY}:i;}
-function display(i){if(empty(i))return null;let name;try{const d=require('minecraft-data')('1.8.9');name=d.items[i.blockId]?.displayName||d.blocks[i.blockId]?.displayName;}catch{}return {id:i.blockId,count:i.itemCount||1,damage:i.itemDamage||0,name:name||'Item '+i.blockId};}
+function customName(i){const display=i?.nbtData?.value?.display?.value||i?.nbtData?.display;const name=display?.Name?.value??display?.Name;return typeof name==='string'?name.replace(/§[0-9a-fk-or]/gi,'').replace(/[\x00-\x1f]/g,' ').slice(0,120):null;}
+function armorPoints(slots){const values=[1,3,2,1,2,5,4,1,2,6,5,2,3,8,6,3,2,5,3,1];return [5,6,7,8].reduce((n,j)=>{const id=slots[j]?.blockId;return n+(Number.isInteger(id)&&id>=298&&id<=317&&(id-298)%4===j-5?values[id-298]:0);},0);}
+function display(i){if(empty(i))return null;let name;try{const d=require('minecraft-data')('1.8.9');name=d.items[i.blockId]?.displayName||d.blocks[i.blockId]?.displayName;}catch{}return {id:i.blockId,count:i.itemCount||1,damage:i.itemDamage||0,name:customName(i)||name||'Item '+i.blockId};}
 class Inventory{
  constructor(write,changed=()=>{}){this.write=write;this.changed=changed;this.reset();}
  reset(){this.windows=new Map([[0,[]]]);this.window=0;this.title='Player inventory';this.cursor=EMPTY;this.action=0;this.pending=null;this.message='';this.kind='player';this.revision=0;}
@@ -27,4 +29,4 @@ class Inventory{
  creative(slot,id,damage=0,count=64){if(!Number.isInteger(slot)||slot<9||slot>44||!Number.isInteger(id)||id<1||id>431||!Number.isInteger(damage)||damage<0||damage>32767||!Number.isInteger(count)||count<1||count>64)return false;const item={blockId:id,itemCount:count,itemDamage:damage,nbtData:undefined};this.write('set_creative_slot',{slot,item});this.slots[slot]=item;this.changed();return true;}
  state(){return {window:this.window,title:this.title,slots:Array.from(this.windows.get(this.window)||[],display),cursor:display(this.cursor),pending:!!this.pending,message:this.message};}
 }
-module.exports={Inventory,empty,wire,display};
+module.exports={Inventory,empty,wire,display,armorPoints};

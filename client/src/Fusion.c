@@ -40,10 +40,12 @@ static cc_bool receiving,creativeReceiving;
 static cc_bool creativeView, shown, suppressClose, released, panelDirty, hudDirty=true;
 cc_bool Fusion_Ready, Fusion_Models, Fusion_Sneaking;
 static cc_bool freshLeft,freshRight,usedEntityLeft,usedEntityRight;
-static int moveFlags,xpLevel,xpBar;
-static Vec3 knockback;static cc_bool knockbackPending;
+static int moveFlags,xpLevel,xpBar,armorPoints;
+static Vec3 knockback, explosion;static cc_bool knockbackPending;
 static struct Screen screen;
-static struct Texture panel, hud, cursorTex;
+static struct Texture panel, hud, cursorTex, sidebar;
+static char sidebarLines[16][64], sidebarIncoming[16][64];
+static int sidebarCount;static cc_bool sidebarDirty=true;
 static struct Bitmap itemAtlas, javaWidgets, javaIcons, javaInventory, javaCrafting, javaChest;
 static struct FontDesc font;
 static cc_bool fontReady;
@@ -55,21 +57,21 @@ static void Send(int type,int a,int b,int c,int d,int e,int f) {
 static void CopyName(char* dst,const cc_uint8* src,int n) {int i;for(i=0;i<n-1&&src[i];i++){char c=src[i];dst[i]=(c>=32&&c<127&&c!='&')?c:'?';}dst[i]=0;}
 static void ReadItem(struct FItem* i,cc_uint8* p) {i->id=(p[2]<<8)|p[3];i->damage=(p[4]<<8)|p[5];i->count=p[6];i->block=p[7]|(p[63]<<8);CopyName(i->name,p+8,56);}
 static int Cursor(float n){return n<=0?0:n>=1?15:(int)(n*16);}
-void Fusion_Interact(cc_bool dig){struct RayTracer* r=&Game_SelectedPos;cc_uint8 p[64]={0};static const cc_uint8 faces[]={4,5,2,3,0,1};if(!Fusion_Ready)return;if((dig?usedEntityLeft:usedEntityRight))return;
- if(dig?freshLeft:freshRight){struct Entity* self=&Entities.CurPlayer->Base;Vec3 eye=Entity_GetEyePosition(self),dir=Vec3_GetDirVector(self->Yaw*MATH_DEG2RAD,self->Pitch*MATH_DEG2RAD),diff;int i,target=-1;float near=state.mode==1?4.5f:3.0f,t0,t1;if(r->valid){Vec3_Sub(&diff,&r->intersect,&eye);near=min(near,Math_SqrtF(Vec3_LengthSquared(&diff)));}for(i=0;i<127;i++){struct Entity* e=Entities.List[i];if(!e||!Intersection_RayIntersectsRotatedBox(eye,dir,e,&t0,&t1)||t0<0||t0>near)continue;near=t0;target=i;}if(dig)freshLeft=false;else freshRight=false;if(target>=0){Send(27,target,dig?1:0,0,0,0,0);if(dig)usedEntityLeft=true;else usedEntityRight=true;return;}}p[0]=dig?25:24;if(r->valid&&r->pos.x>=0&&r->pos.x<256&&r->pos.y>=0&&r->pos.y<256&&r->pos.z>=0&&r->pos.z<256&&r->closest<6){p[1]=1;p[2]=r->pos.x;p[3]=r->pos.y;p[4]=r->pos.z;p[5]=faces[r->closest];p[6]=Cursor(r->intersect.x-r->pos.x);p[7]=Cursor(r->intersect.y-r->pos.y);p[8]=Cursor(r->intersect.z-r->pos.z);}Mem_WriteU32_BE(p+9,Fusion_ChunkEpoch);CPE_SendPluginMessage(FUSION_CHANNEL,p);}
+void Fusion_Interact(cc_bool dig){struct RayTracer* r=&Game_SelectedPos;cc_uint8 p[64]={0};cc_bool fresh=dig?freshLeft:freshRight;static const cc_uint8 faces[]={4,5,2,3,0,1};if(!Fusion_Ready)return;if((dig?usedEntityLeft:usedEntityRight))return;
+ if(dig?freshLeft:freshRight){struct Entity* self=&Entities.CurPlayer->Base;Vec3 eye=Entity_GetEyePosition(self),dir=Vec3_GetDirVector(self->Yaw*MATH_DEG2RAD,self->Pitch*MATH_DEG2RAD),diff;int i,target=-1;float near=state.mode==1?4.5f:3.0f,t0,t1;if(r->valid){Vec3_Sub(&diff,&r->intersect,&eye);near=min(near,Math_SqrtF(Vec3_LengthSquared(&diff)));}for(i=0;i<127;i++){struct Entity* e=Entities.List[i];if(!e||!Intersection_RayIntersectsRotatedBox(eye,dir,e,&t0,&t1)||t0<0||t0>near)continue;near=t0;target=i;}if(dig)freshLeft=false;else freshRight=false;if(target>=0){Send(27,target,dig?1:0,0,0,0,0);if(dig)usedEntityLeft=true;else usedEntityRight=true;return;}}p[0]=dig?25:24;p[13]=fresh;if(r->valid&&r->pos.x>=0&&r->pos.x<256&&r->pos.y>=0&&r->pos.y<256&&r->pos.z>=0&&r->pos.z<256&&r->closest<6){p[1]=1;p[2]=r->pos.x;p[3]=r->pos.y;p[4]=r->pos.z;p[5]=faces[r->closest];p[6]=Cursor(r->intersect.x-r->pos.x);p[7]=Cursor(r->intersect.y-r->pos.y);p[8]=Cursor(r->intersect.z-r->pos.z);}Mem_WriteU32_BE(p+9,Fusion_ChunkEpoch);CPE_SendPluginMessage(FUSION_CHANNEL,p);}
 void Fusion_CancelDig(void){freshLeft=usedEntityLeft=false;if(Fusion_Ready)Send(26,0,0,0,0,0,0);}
 void Fusion_BeginClick(cc_bool dig){if(dig){freshLeft=true;usedEntityLeft=false;}else{freshRight=true;usedEntityRight=false;}}
 void Fusion_EndUse(void){freshRight=usedEntityRight=false;if(Fusion_Ready)Send(29,0,0,0,0,0,0);}
 void Fusion_Drop(cc_bool stack){if(Fusion_Ready)Send(30,stack,0,0,0,0,0);}
-void Fusion_Movement(void){int flags;if(!Fusion_Ready)return;Fusion_Sneaking=!Gui.InputGrab&&Input_IsShiftPressed();flags=(Fusion_Sneaking?1:0)|(!Gui.InputGrab&&!Fusion_Sneaking&&Input_IsCtrlPressed()&&(state.food>6||state.mode==1)?2:0)|(Entities.CurPlayer->Hacks.Flying?4:0);if(flags!=moveFlags){moveFlags=flags;Send(28,flags,0,0,0,0,0);}if(knockbackPending){Entities.CurPlayer->Base.Velocity=knockback;knockbackPending=false;}}
+void Fusion_Movement(void){int flags;if(!Fusion_Ready)return;Fusion_Sneaking=!Gui.InputGrab&&Input_IsShiftPressed();flags=(Fusion_Sneaking?1:0)|(!Gui.InputGrab&&!Fusion_Sneaking&&Input_IsCtrlPressed()&&(state.food>6||state.mode==1)?2:0)|(Entities.CurPlayer->Hacks.Flying?4:0);if(flags!=moveFlags){moveFlags=flags;Send(28,flags,0,0,0,0,0);}if(knockbackPending){Entities.CurPlayer->Base.Velocity=knockback;knockbackPending=false;}Entities.CurPlayer->Base.Velocity.x+=explosion.x;Entities.CurPlayer->Base.Velocity.y+=explosion.y;Entities.CurPlayer->Base.Velocity.z+=explosion.z;Vec3_Set(explosion,0,0,0);}
 void Fusion_SendPosition(void){struct Entity* e=&Entities.CurPlayer->Base;cc_uint8 p[64]={0};float yaw=e->Yaw-180.0f,pitch=e->Pitch;if(!Fusion_Ready)return;if(pitch>180)pitch-=360;p[0]=32;Mem_WriteU32_BE(p+1,(cc_int32)(e->Position.x*4096));Mem_WriteU32_BE(p+5,(cc_int32)(e->Position.y*4096));Mem_WriteU32_BE(p+9,(cc_int32)(e->Position.z*4096));Mem_WriteU32_BE(p+13,(cc_int32)(yaw*4096));Mem_WriteU32_BE(p+17,(cc_int32)(pitch*4096));p[21]=e->OnGround;Mem_WriteU32_BE(p+22,Fusion_ChunkEpoch);CPE_SendPluginMessage(FUSION_CHANNEL,p);}
 float Fusion_MoveScale(void){return !Fusion_Ready?1.0f:moveFlags&1?0.3f:moveFlags&2?1.3f:1.0f;}
 void Fusion_AtlasChanged(void){hudDirty=panelDirty=true;}
-void Fusion_HUDLost(void) {FusionDecor_Lost();Gfx_DeleteTexture(&hud.ID);hudDirty=true;}
-void Fusion_Reset(void) {FusionDecor_Reset();Fusion_ChunkReset();receiving=creativeReceiving=false;Fusion_Ready=Fusion_Models=Fusion_Sneaking=false;moveFlags=xpLevel=xpBar=0;knockbackPending=false;freshLeft=freshRight=usedEntityLeft=usedEntityRight=false;suppressClose=true;if(shown)Gui_Remove(&screen);suppressClose=false;Mem_Set(&state,0,sizeof(state));Mem_Set(&incoming,0,sizeof(incoming));Fusion_HUDLost();}
+void Fusion_HUDLost(void) {FusionDecor_Lost();Gfx_DeleteTexture(&hud.ID);Gfx_DeleteTexture(&sidebar.ID);sidebarDirty=hudDirty=true;}
+void Fusion_Reset(void) {FusionDecor_Reset();Fusion_ChunkReset();receiving=creativeReceiving=false;Fusion_Ready=Fusion_Models=Fusion_Sneaking=false;moveFlags=xpLevel=xpBar=armorPoints=0;sidebarCount=0;Mem_Set(sidebarLines,0,sizeof(sidebarLines));Mem_Set(sidebarIncoming,0,sizeof(sidebarIncoming));knockbackPending=false;Vec3_Set(explosion,0,0,0);freshLeft=freshRight=usedEntityLeft=usedEntityRight=false;suppressClose=true;if(shown)Gui_Remove(&screen);suppressClose=false;Mem_Set(&state,0,sizeof(state));Mem_Set(&incoming,0,sizeof(incoming));Fusion_HUDLost();}
 void Fusion_SelectSlot(int slot) {if(!Fusion_Ready||slot<0||slot>8)return;state.held=slot;hudDirty=true;Send(16,slot,0,0,0,0,0);}
 void Fusion_Packet(cc_uint8* p) {
- int idx=p[1],oldWindow,i;if(p[0]>=45&&p[0]<=49){FusionDecor_Packet(p);return;}if(p[0]>=39&&p[0]<=44){Fusion_ChunkPacket(p);return;}switch(p[0]){
+ int idx=p[1],oldWindow,i;if(p[0]>=45&&p[0]<=50){FusionDecor_Packet(p);return;}if(p[0]>=39&&p[0]<=44){Fusion_ChunkPacket(p);return;}switch(p[0]){
  case 1:receiving=true;Mem_Set(&incoming,0,sizeof(incoming));incoming.ready=p[1]!=0;incoming.mode=p[2];incoming.held=p[3]<9?p[3]:0;incoming.hp=p[4];incoming.food=p[5];incoming.window=p[6];incoming.count=p[7]<=MAX_SLOTS?p[7]:MAX_SLOTS;incoming.pending=p[8];incoming.models=p[63]!=0;incoming.kind=p[62];CopyName(incoming.title,p+9,56);break;
  case 2:if(receiving&&idx<MAX_SLOTS)ReadItem(&incoming.slots[idx],p);break;
  case 3:if(receiving&&idx<9)ReadItem(&incoming.hotbar[idx],p);break;
@@ -79,6 +81,10 @@ void Fusion_Packet(cc_uint8* p) {
  case 7:if(creativeReceiving&&idx<PAGE_SIZE)ReadItem(&creative[idx],p);break;
  case 8:if(creativeReceiving){creativeReceiving=false;panelDirty=true;}break;
  case 9:if(Fusion_Ready){knockback.x=(cc_int16)((p[1]<<8)|p[2])/8000.0f;knockback.y=(cc_int16)((p[3]<<8)|p[4])/8000.0f;knockback.z=(cc_int16)((p[5]<<8)|p[6])/8000.0f;knockbackPending=true;}break;
+ case 51:if(idx<16){int j;for(j=0;j<60&&p[2+j];j++)sidebarIncoming[idx][j]=p[2+j];sidebarIncoming[idx][j]=0;}break;
+ case 52:sidebarCount=min(16,idx);Mem_Copy(sidebarLines,sidebarIncoming,sizeof(sidebarLines));sidebarDirty=true;break;
+ case 54:armorPoints=min(20,idx);hudDirty=true;break;
+ case 53:if(Fusion_Ready){explosion.x+=(cc_int16)((p[1]<<8)|p[2])/8000.0f;explosion.y+=(cc_int16)((p[3]<<8)|p[4])/8000.0f;explosion.z+=(cc_int16)((p[5]<<8)|p[6])/8000.0f;}break;
  case 10:xpBar=p[1];xpLevel=(p[2]<<8)|p[3];hudDirty=true;break;
  case 11:if(Fusion_Ready){char raw[64];cc_string skin;CopyName(raw,p+1,63);skin=String_FromReadonly(raw);Entity_SetSkin(&Entities.CurPlayer->Base,&skin);}break;
  }
@@ -172,15 +178,16 @@ void Fusion_HideInventory(void){if(shown)Gui_Remove(&screen);}
 static void HudBox(struct Context2D* ctx,int x,int y,int w,int h,int s,BitmapCol c){Context2D_Clear(ctx,c,x*s,y*s,w*s,h*s);}
 static void HudHeart(struct Context2D* ctx,int x,int y,int fill,int s){int a,b;static const char* shape[]={"0110110","1111111","1111111","0111110","0011100","0001000"};for(b=0;b<6;b++)for(a=0;a<7;a++)if(shape[b][a]=='1')HudBox(ctx,x+a+1,y+b+1,1,1,s,fill>=(a<4?1:2)?BitmapCol_Make(220,48,53,255):BitmapCol_Make(48,48,48,230));}
 static void HudFood(struct Context2D* ctx,int x,int y,int fill,int s){HudBox(ctx,x+3,y+1,4,5,s,fill?BitmapCol_Make(181,104,44,255):BitmapCol_Make(52,47,41,230));HudBox(ctx,x+2,y+3,5,3,s,fill==2?BitmapCol_Make(195,126,59,255):BitmapCol_Make(80,62,49,255));HudBox(ctx,x+1,y+6,3,2,s,BitmapCol_Make(212,207,182,255));}
+static void RenderSidebar(void){struct Context2D ctx;struct FontDesc f;struct DrawTextArgs a;cc_string t;int i,w=0,h,lineH=18;if(!sidebarCount)return;if(sidebarDirty){Gfx_DeleteTexture(&sidebar.ID);Font_Make(&f,12,FONT_FLAGS_NONE);for(i=0;i<sidebarCount;i++){t=String_FromReadonly(sidebarLines[i]);DrawTextArgs_Make(&a,&t,&f,true);w=max(w,Drawer2D_TextWidth(&a));}w=min(330,w+12);h=sidebarCount*lineH+6;Context2D_Alloc(&ctx,w,h);Context2D_Clear(&ctx,BitmapCol_Make(0,0,0,150),0,0,w,h);for(i=0;i<sidebarCount;i++){t=String_FromReadonly(sidebarLines[i]);DrawTextArgs_Make(&a,&t,&f,true);Drawer2D_DrawClippedText(&ctx,&a,5,3+i*lineH,w-10);}Context2D_MakeTexture(&sidebar,&ctx);Context2D_Free(&ctx);Font_Free(&f);sidebarDirty=false;}sidebar.x=max(0,Window_Main.Width-sidebar.width-6);sidebar.y=max(0,(Window_Main.Height-sidebar.height)/2);if(sidebar.ID)Texture_Render(&sidebar);}
 static int hudScale;
 void Fusion_RenderHUD(int hotbarY){struct Context2D ctx;struct FontDesc f;struct DrawTextArgs a;cc_string t;char buf[16];int i,x,hp,food,scale=Window_Main.Width>=368?2:1,fill,barY=30;if(!Fusion_Ready)return;
  if(hudScale!=scale){hudScale=scale;hudDirty=true;}
  if(hudDirty){Gfx_DeleteTexture(&hud.ID);Font_Make(&f,scale==2?14:9,FONT_FLAGS_NONE);Context2D_Alloc(&ctx,182*scale,52*scale);
  if(javaWidgets.scan0){Blit(&ctx,&javaWidgets,0,0,182,22,0,barY*scale,scale);Blit(&ctx,&javaWidgets,0,22,24,22,(state.held*20-1)*scale,barY*scale,scale);}else{HudBox(&ctx,0,barY,182,22,scale,BitmapCol_Make(20,20,20,220));for(i=0;i<9;i++){x=i*20+1;HudBox(&ctx,x,barY+1,20,20,scale,BitmapCol_Make(120,120,120,230));HudBox(&ctx,x+1,barY+2,18,18,scale,BitmapCol_Make(47,47,47,225));if(i==state.held){HudBox(&ctx,x,barY,20,2,scale,BitmapCol_Make(235,235,235,255));HudBox(&ctx,x,barY+20,20,2,scale,BitmapCol_Make(235,235,235,255));HudBox(&ctx,x,barY,2,22,scale,BitmapCol_Make(235,235,235,255));HudBox(&ctx,x+18,barY,2,22,scale,BitmapCol_Make(235,235,235,255));}}}
- if(state.mode!=1&&state.mode!=3){hp=state.hp==255?0:state.hp;food=state.food==255?0:state.food;for(i=0;i<10;i++){x=i*8;fill=max(0,min(2,(hp-i*4+1)/2));if(javaIcons.scan0){Blit(&ctx,&javaIcons,16,0,9,9,x*scale,11*scale,scale);if(fill)Blit(&ctx,&javaIcons,fill==2?52:61,0,9,9,x*scale,11*scale,scale);}else HudHeart(&ctx,x,11,fill,scale);x=173-i*8;fill=max(0,min(2,food-i*2));if(javaIcons.scan0){Blit(&ctx,&javaIcons,16,27,9,9,x*scale,11*scale,scale);if(fill)Blit(&ctx,&javaIcons,fill==2?52:61,27,9,9,x*scale,11*scale,scale);}else HudFood(&ctx,x,11,fill,scale);}
+ if(state.mode!=1&&state.mode!=3){if(armorPoints)for(i=0;i<10;i++){fill=max(0,min(2,armorPoints-i*2));if(javaIcons.scan0)Blit(&ctx,&javaIcons,fill==2?34:fill==1?25:16,9,9,9,i*8*scale,1*scale,scale);else HudBox(&ctx,i*8+1,2,6,5,scale,fill?BitmapCol_Make(170,190,200,255):BitmapCol_Make(55,55,55,255));}hp=state.hp==255?0:state.hp;food=state.food==255?0:state.food;for(i=0;i<10;i++){x=i*8;fill=max(0,min(2,(hp-i*4+1)/2));if(javaIcons.scan0){Blit(&ctx,&javaIcons,16,0,9,9,x*scale,11*scale,scale);if(fill)Blit(&ctx,&javaIcons,fill==2?52:61,0,9,9,x*scale,11*scale,scale);}else HudHeart(&ctx,x,11,fill,scale);x=173-i*8;fill=max(0,min(2,food-i*2));if(javaIcons.scan0){Blit(&ctx,&javaIcons,16,27,9,9,x*scale,11*scale,scale);if(fill)Blit(&ctx,&javaIcons,fill==2?52:61,27,9,9,x*scale,11*scale,scale);}else HudFood(&ctx,x,11,fill,scale);}
  if(javaIcons.scan0){Blit(&ctx,&javaIcons,0,64,182,5,0,24*scale,scale);if(xpBar)Blit(&ctx,&javaIcons,0,69,182*xpBar/255,5,0,24*scale,scale);}else{HudBox(&ctx,0,24,182,5,scale,BitmapCol_Make(35,45,31,230));HudBox(&ctx,1,25,180*xpBar/255,3,scale,BitmapCol_Make(105,196,52,255));}
  if(xpLevel){String_InitArray_NT(t,buf);String_AppendConst(&t,"&a");String_AppendInt(&t,xpLevel);DrawTextArgs_Make(&a,&t,&f,true);Drawer2D_DrawClippedText(&ctx,&a,82*scale,11*scale,18*scale);}}
  for(i=0;i<9;i++){struct FItem* it=&state.hotbar[i];if(!it->count)continue;x=(3+20*i)*scale;if(!DrawIcon(&ctx,it,x,(barY+3)*scale,16*scale)){String_InitArray_NT(t,buf);String_AppendInt(&t,it->id);DrawTextArgs_Make(&a,&t,&f,true);Drawer2D_DrawClippedText(&ctx,&a,x,(barY+4)*scale,16*scale);}if(it->count>1){String_InitArray_NT(t,buf);String_AppendInt(&t,it->count);DrawTextArgs_Make(&a,&t,&f,true);Drawer2D_DrawClippedText(&ctx,&a,x+6*scale,(barY+11)*scale,12*scale);}}
  Context2D_MakeTexture(&hud,&ctx);Context2D_Free(&ctx);Font_Free(&f);hudDirty=false;}
- hud.x=(Window_Main.Width-182*scale)/2;hud.y=max(0,Window_Main.Height-52*scale);if(hud.ID)Texture_Render(&hud);
+ hud.x=(Window_Main.Width-182*scale)/2;hud.y=max(0,Window_Main.Height-52*scale);if(hud.ID)Texture_Render(&hud);RenderSidebar();
 }

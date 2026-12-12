@@ -6,7 +6,7 @@ win=args.target.startswith('Windows');name='CubeFusion-'+args.target
 out=P/'packages';out.mkdir(exist_ok=True);stage=out/'staging'/name
 if stage.exists():shutil.rmtree(stage)
 shutil.copytree(P/'dist/CubeFusion',stage)
-for d in ('src','node_modules','test','assets'):
+for d in ('src','node_modules','test','assets','examples'):
     shutil.copytree(P/d,stage/d,ignore=shutil.ignore_patterns('.bin'))
 for f in ('package.json','package-lock.json','README.md','LICENSE','RUNNING.md'):
     shutil.copy2(P/f,stage/f)
