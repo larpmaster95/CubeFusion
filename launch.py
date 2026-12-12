@@ -22,7 +22,7 @@ class Launcher:
         self.auth_proc=None;self.auth_name=None;self.auth_messages=queue.Queue();self.pending_launch=False;self.chat_offset=0;self.settings_path=pathlib.Path.home()/'.cubefusion'/'launcher-09.json';self.preferences={}
         try:self.preferences=json.loads(self.settings_path.read_text(encoding='utf-8'))
         except (OSError,ValueError):pass
-        root.title('CubeFusion | MECHANICS 0.10.0');root.geometry('1000x760');root.minsize(820,680);root.configure(bg=BG)
+        root.title('CubeFusion | FOUNDATIONS 0.11.0');root.geometry('1000x760');root.minsize(820,680);root.configure(bg=BG)
         try:self.icon=tk.PhotoImage(file=str(ROOT/'assets/icon.png'));root.iconphoto(True,self.icon)
         except tk.TclError:self.icon=None
         style=ttk.Style();style.theme_use('clam');style.configure('TFrame',background=BG);style.configure('TLabel',background=BG,foreground=FG);style.configure('TButton',background=BTN,foreground=FG,padding=9,borderwidth=0);style.map('TButton',background=[('active','#385a73'),('disabled','#23303a')]);style.configure('Accent.TButton',background=ACC,foreground=BG,font=('TkDefaultFont',11,'bold'));style.map('Accent.TButton',background=[('active','#a0f2c9')]);style.configure('TEntry',fieldbackground=PANEL,foreground=FG,insertcolor=FG,padding=7);style.configure('TRadiobutton',background=BG,foreground=FG,padding=5);style.map('TRadiobutton',background=[('active',PANEL)],foreground=[('active',ACC)]);style.configure('TCombobox',fieldbackground=PANEL,background=BTN,foreground=FG,padding=7);style.configure('TNotebook.Tab',font=('TkDefaultFont',10,'bold'));style.configure('TNotebook',background=BG,borderwidth=0);style.configure('TNotebook.Tab',background=PANEL,foreground=FG,padding=(15,9));style.map('TNotebook.Tab',background=[('selected',BTN)])
@@ -31,7 +31,7 @@ class Launcher:
         if self.icon:ttk.Label(head,image=self.icon.subsample(3,3)).pack(side='left',padx=(0,15));self.logo=self.icon.subsample(3,3)
         # Keep image reference and use correct label image.
         if self.icon:head.winfo_children()[0].configure(image=self.logo)
-        titles=ttk.Frame(head);titles.pack(side='left',fill='x',expand=True);ttk.Label(titles,text='CUBEFUSION',font=('TkDefaultFont',25,'bold'),foreground=ACC).pack(anchor='w');ttk.Label(titles,text='M E C H A N I C S    /    0.10.0    •    JAVA 1.8.9 + CLASSIC',foreground=MUTED).pack(anchor='w')
+        titles=ttk.Frame(head);titles.pack(side='left',fill='x',expand=True);ttk.Label(titles,text='CUBEFUSION',font=('TkDefaultFont',25,'bold'),foreground=ACC).pack(anchor='w');ttk.Label(titles,text='F O U N D A T I O N S    /    0.11.0    •    JAVA 1.8.9 + CLASSIC',foreground=MUTED).pack(anchor='w')
         self.status=tk.StringVar(value='READY  •  Offline');ttk.Label(head,textvariable=self.status,foreground=ACC).pack(side='right')
         tabs=ttk.Notebook(outer);tabs.pack(fill='both',expand=True,pady=(18,0));play=ttk.Frame(tabs,padding=14);assets=ttk.Frame(tabs,padding=14);logs=ttk.Frame(tabs,padding=14);accounts=ttk.Frame(tabs,padding=22);chat=ttk.Frame(tabs,padding=14);tabs.add(play,text='  PLAY  ');tabs.add(accounts,text='  ACCOUNT  ');tabs.add(assets,text='  APPEARANCE  ');tabs.add(chat,text='  CHAT  ');tabs.add(logs,text='  LOGS  ');self.accounts=accounts
         hero=tk.Canvas(play,height=138,bg=BG,highlightthickness=0);hero.pack(fill='x',pady=(0,14));
@@ -41,7 +41,7 @@ class Launcher:
                 t=i/w;hero.create_rectangle(i,0,i+4,h,fill='#%02x%02x%02x'%(int(20+14*t),int(43+13*t),int(54+42*t)),outline='')
             for k in range(8):
                 x=w-235+k*44;y=100+(k%3)*15;hero.create_polygon(x-35,y,x,y-32,x+35,y,x,y+32,fill=['#174e56','#206f71','#315f87'][k%3],outline='#387d8a')
-            hero.create_text(24,24,anchor='nw',text='THE MECHANICS UPDATE',fill=ACC,font=('TkDefaultFont',10,'bold'));hero.create_text(24,47,anchor='nw',text='Your worlds. Your way.',fill=FG,font=('TkDefaultFont',25,'bold'));hero.create_text(25,98,anchor='nw',text='Native engine  /  4,096 block slots  /  Java protocol 47',fill=MUTED,font=('TkDefaultFont',11))
+            hero.create_text(24,24,anchor='nw',text='THE FOUNDATIONS UPDATE',fill=ACC,font=('TkDefaultFont',10,'bold'));hero.create_text(24,47,anchor='nw',text='Your worlds. Your way.',fill=FG,font=('TkDefaultFont',25,'bold'));hero.create_text(25,98,anchor='nw',text='Native engine  /  4,096 block slots  /  Java protocol 47',fill=MUTED,font=('TkDefaultFont',11))
         hero.bind('<Configure>',paint_hero);
         ttk.Label(play,text='Choose your world',font=('TkDefaultFont',16,'bold')).pack(anchor='w',pady=(0,10));row=ttk.Frame(play);row.pack(fill='x');ttk.Button(row,text='CLASSICUBE  |  Original game',command=self.classic).pack(side='left',expand=True,fill='x',padx=(0,5));ttk.Button(row,text='MINECRAFT  |  Java 1.8.9',style='Accent.TButton',command=self.minecraft).pack(side='left',expand=True,fill='x',padx=(5,0))
         ttk.Button(play,text='SINGLEPLAYER  |  Create or open world',command=self.singleplayer).pack(fill='x',pady=(8,0))

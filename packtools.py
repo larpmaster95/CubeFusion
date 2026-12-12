@@ -85,7 +85,7 @@ def item_atlas(z):
 
 def gui_images(z):
     # Minecraft's supplied 256x256 sprite sheets are retained only in a user's local pack.
-    mapping={'fusion-widgets.png':'gui/widgets','fusion-icons.png':'gui/icons','fusion-inventory.png':'gui/container/inventory','fusion-crafting.png':'gui/container/crafting_table','fusion-chest.png':'gui/container/generic_54'}
+    mapping={'fusion-widgets.png':'gui/widgets','fusion-icons.png':'gui/icons','fusion-inventory.png':'gui/container/inventory','fusion-crafting.png':'gui/container/crafting_table','fusion-chest.png':'gui/container/generic_54','fusion-furnace.png':'gui/container/furnace'}
     for dest,src in mapping.items():
         im=read_png(z,src)
         if im is None:continue

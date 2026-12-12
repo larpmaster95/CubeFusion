@@ -1,3 +1,13 @@
+# Running CubeFusion 0.11.0 — Foundations Update
+
+Replace your repository with this entire source ZIP and run **Actions → Build CubeFusion (Windows and Linux)**. Download the artifact for your OS. Rebuild both components together. Back up `~/.cubefusion/worlds/` first and keep the previous working version. In Appearance, import your local Minecraft JAR again (do not upload it to the public repo) for the new furnace UI.
+
+In local Survival, right-click a placed chest or furnace, and use E for your inventory. To smelt, put an eligible item in the upper slot and fuel in the lower slot, then collect the result. Close and reopen to check contents. Hold right mouse while holding a food item to eat when hungry. Release to cancel. The air meter is visible underwater. The new native progress bar appears while mining. Singleplayer is still experimental and does not reproduce vanilla exactly.
+
+---
+
+## Earlier controls and troubleshooting
+
 # Running CubeFusion 0.10.0 — Mechanics Update
 
 Replace the complete 0.9.1 repository with this source, including `.github/workflows/ci.yml`. Rebuild both the bridge and native engine; the old executable cannot use 4,096 slots. Reimport your local JAR into the new appearance-0.9.zip cache. Keep the previous working version.

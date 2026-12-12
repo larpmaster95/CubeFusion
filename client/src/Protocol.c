@@ -660,6 +660,14 @@ static void Classic_SetBlock(cc_uint8* data) {
 
 	ReadBlock(data, block);
 	if (World_Contains(x, y, z)) {
+		if (Fusion_Ready && block == BLOCK_AIR) {
+			BlockID old = World_GetBlock(x, y, z);
+			IVec3 pos; Vec3 player = Entities.CurPlayer->Base.Position;
+			if (old != BLOCK_AIR && Math_AbsF(player.x-x)<12 && Math_AbsF(player.y-y)<12 && Math_AbsF(player.z-z)<12) {
+				pos.x=x; pos.y=y; pos.z=z; Particles_BreakBlockEffect(pos,old,block);
+				Audio_PlayDigSound(Blocks.DigSounds[old]);
+			}
+		}
 		Game_UpdateBlock(x, y, z, block);
 	}
 }

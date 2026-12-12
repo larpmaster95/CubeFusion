@@ -1,6 +1,6 @@
 {
   "name": "cubefusion",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "description": "Experimental ClassiCube / Java 1.8 compatibility client",
   "scripts": {
@@ -10,7 +10,8 @@
     "install": "node -e \"console.log('Run npm run build:native to enable C decoder')\""
   },
   "dependencies": {
-    "minecraft-protocol": "^1.54.0"
+    "minecraft-protocol": "^1.54.0",
+    "minecraft-data": "3.102.3"
   },
   "devDependencies": {
     "node-gyp": "^11.0.0"

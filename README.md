@@ -1,3 +1,30 @@
+# CubeFusion 0.11.0 — Foundations Update
+
+This is an experimental native ClassiCube / Java 1.8 protocol-47 client, not a complete reimplementation of vanilla Minecraft. It builds on the 0.10.0 Mechanics source. The C engine renders the world, GUI, particles and movement; the Node bridge handles network packets and the independent local-world simulation. The supplied Minecraft JAR is used only as a local asset source; Java bytecode is not translated or redistributed.
+
+## New features
+
+- Native furnace screen for Minecraft-mode multiplayer and local worlds, with progress and fuel indicators. Uses the local resource pack furnace GUI when imported, or the original fallback layout. Added protocol-47 container property handling and output-slot prediction.
+- Persistent singleplayer chests and furnaces, fuel consumption, smelting, lit furnace state and container quick transfer. Containers are stored as optional fields in the existing local-world JSON save format. No double chests or hoppers yet.
+- Original local crafting rule additions (tools, several armor sets, building materials and utilities). The existing PrismarineJS minecraft-data dependency is now also declared directly; its versioned static recipes are interpreted with metadata matching, shaped/mirrored and shapeless inputs, and supported remaining-container results. Dynamic recipes and unsupported multi-count rules are not complete. The dependency-backed path is tested with synthetic recipe fixtures here, not a full installed data set.
+- Local food consumption with a 32-tick hold, cancellation, exhaustion, approximate regeneration/starvation, underwater air and drowning, tool wear, basic drops, door toggling, and bed/door placement. These are simplified simulations; not full vanilla gameplay.
+- Native air bubble HUD, mining progress indicator, nearby server-confirmed block-break particles and existing engine sound effects. Right-click interactions on common containers and doors are debounced; multiplayer remains server-authoritative.
+- Existing 4096-slot block palette, chunk streaming, resource importer, accounts, menus, head/cape/banner/scoreboard systems and original Classic mode retained.
+
+## Build and test
+
+Upload the whole source tree, including `.github/workflows/ci.yml`, then run Build CubeFusion (Windows and Linux). Rebuild the bridge and native engine together. Reimport your own `client.jar` in Appearance to enable the furnace GUI texture. No proprietary JAR or its extracted assets are included in this ZIP.
+
+Local verification: 66 tests passed with native C decoder and 66 with the JS fallback, using no npm-installed protocol/data dependencies; mesh, block-ID and chunk C test harnesses passed. The full terminal/software-rendered Linux C executable compiled and linked. Python launcher/importer syntax checked, and your local JAR resolved 299/299 existing terrain slots and the furnace GUI texture. Desktop GPU builds, the installed recipe data set, real Microsoft authentication and live multiplayer have not been verified locally. GitHub CI installs the dependencies and runs the tests and package smoke checks.
+
+## Not yet implemented completely
+
+Exact vanilla models, arbitrary JSON model import, all 1.8 metadata/collision variants, exact physics and PvP, full mobs and AI, projectiles, entity equipment, all animations/sounds/particles, dimensions, redstone, enchanting, brewing, specialized menus, complete Unicode and exact vanilla world generation. Minecraft's compiled JAR cannot simply be converted into a working native C game by extracting it. Keep your working prior build and back up saves before testing.
+
+---
+
+## Previous release documentation (0.10.0 and earlier)
+
 # CubeFusion 0.10.0 — Mechanics Update
 
 **Experimental, not full vanilla Java parity.** This update builds on 0.9.1 and retains its resource-pack packaging fix, launcher login, local worlds, continuous chunks, 4096-slot palette and Classic mode. Both bridge and native engine must be rebuilt together.
