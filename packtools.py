@@ -1,6 +1,7 @@
 """Create a ClassiCube terrain atlas from a locally owned Java 1.8 pack or JAR."""
 import io,json,pathlib,random,zipfile,hashlib
 from PIL import Image,ImageDraw,ImageColor
+from modelbake import compile_models
 BASE=pathlib.Path(__file__).resolve().parent
 COLORS={'white':'#dededc','orange':'#da782a','magenta':'#bb4da8','light_blue':'#62acd9','yellow':'#d8bd34','lime':'#72af30','pink':'#dc82a4','gray':'#42474b','silver':'#90928c','cyan':'#36888c','purple':'#8250ad','blue':'#414da5','brown':'#6b4933','green':'#506c2e','red':'#a43837','black':'#24262a'}
 def base_color(n):
@@ -18,6 +19,8 @@ def base_color(n):
     if 'obsidian' in n or 'bedrock' in n:return '#393440'
     return '#8a8e91'
 def original(n,size=16):
+    if n.startswith('redstone_power_'):
+        level=int(n.rsplit('_',1)[1]); im=Image.new('RGBA',(size,size));d=ImageDraw.Draw(im);d.line((0,size//2,size-1,size//2),fill=(76+179*level//15,0,0,255),width=max(1,size//8));return im
     rgb=ImageColor.getrgb(base_color(n));rng=random.Random(n);im=Image.new('RGBA',(size,size));pix=im.load()
     for y in range(size):
         for x in range(size):
@@ -49,6 +52,11 @@ def read_png(z,name):
 
 def read_texture(z,n,category="blocks"):
     if not z:return None
+    if category=='blocks' and n.startswith('redstone_power_'):
+        level=int(n.rsplit('_',1)[1]); im=read_texture(z,'redstone_dust_line')
+        if im is None:return None
+        from PIL import ImageChops
+        alpha=im.getchannel('A');factor=level/15;rgb=(int(76+179*factor),int(max(0,factor*factor*.7-.5)*255),int(max(0,factor*factor*.6-.7)*255)); out=ImageChops.multiply(im.convert('RGB'),Image.new('RGB',im.size,rgb)).convert('RGBA');out.putalpha(alpha);return out
     if category=='blocks':
         n=ALIASES.get(n,n)
         if n in ('chest_top','chest_side'):
@@ -142,9 +150,11 @@ def animations(z,cat,size):
     b=io.BytesIO();atlas.save(b,format='PNG');return b.getvalue(),('\n'.join(desc)+'\n').encode()
 
 def entity_images(z):
-    mapping={'char.png':'entity/steve','chicken.png':'entity/chicken','creeper.png':'entity/creeper/creeper','pig.png':'entity/pig/pig','sheep.png':'entity/sheep/sheep','sheep_fur.png':'entity/sheep/sheep_fur','skeleton.png':'entity/skeleton/skeleton','spider.png':'entity/spider/spider','zombie.png':'entity/zombie/zombie'}
+    mapping={'cow.png':'entity/cow/cow','char.png':'entity/steve','chicken.png':'entity/chicken','creeper.png':'entity/creeper/creeper','pig.png':'entity/pig/pig','sheep.png':'entity/sheep/sheep','sheep_fur.png':'entity/sheep/sheep_fur','skeleton.png':'entity/skeleton/skeleton','spider.png':'entity/spider/spider','zombie.png':'entity/zombie/zombie'}
     for dest,source in mapping.items():
         im=read_png(z,source)
+        if im is None and dest=='cow.png':
+            im=Image.new('RGBA',(64,32),'#e5d9bf');d=ImageDraw.Draw(im);d.rectangle((0,0,15,8),fill='#4d392b');d.rectangle((30,10,45,22),fill='#544338');d.rectangle((3,5,5,6),fill='#252525');d.rectangle((10,5,12,6),fill='#252525')
         if im is None:continue
         buf=io.BytesIO();im.save(buf,format='PNG');yield dest,buf.getvalue()
 
@@ -176,12 +186,16 @@ def convert(catalog_path,output,source=None,size=16):
                     alpha=im.getchannel('A');im=ImageChops.multiply(im.convert('RGB'),Image.new('RGB',im.size,'#83bc59')).convert('RGBA');im.putalpha(alpha)
             else:im=original(n,size)
             atlas.paste(im,((i%16)*size,(i//16)*size))
+        baked,extra=compile_models(z,cat,read_texture)
+        for i,(_,im) in enumerate(extra,len(cat["tiles"])):
+            atlas.paste(im.resize((size,size),Image.Resampling.NEAREST),((i%16)*size,(i//16)*size))
         items,item_found=item_atlas(z)
         if source and not found and not item_found:raise ValueError('No supported Java 1.8 textures found in this ZIP/JAR')
         buf=io.BytesIO();atlas.save(buf,format='PNG');output=pathlib.Path(output);output.parent.mkdir(parents=True,exist_ok=True)
         item_buf=io.BytesIO();items.save(item_buf,format='PNG')
         with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as out:
             out.writestr('terrain.png',buf.getvalue());out.writestr('fusion-items.png',item_buf.getvalue())
+            if baked:out.writestr('fusion-models.bin',baked)
             for name,data in gui_images(z):out.writestr(name,data)
             font=java_font(z,pathlib.Path(catalog_path).resolve().with_name('cp437.json'))
             if font:out.writestr('default.png',font)

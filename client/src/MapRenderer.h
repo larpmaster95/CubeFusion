@@ -29,7 +29,7 @@ struct ChunkPartInfo {
 #endif
 	int offset;      /* -1 if no vertices at all */
 	int spriteCount; /* Sprite vertices count */
-	cc_uint16 counts[FACE_COUNT]; /* Counts per face */
+	int counts[FACE_COUNT]; /* Counts per face */
 };
 
 /* Describes data necessary for rendering a chunk. */

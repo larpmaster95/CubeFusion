@@ -1,4 +1,5 @@
 #include "Fusion.h"
+#include "FusionBaked.h"
 #include "MapRenderer.h"
 #include "Block.h"
 #include "Builder.h"
@@ -84,6 +85,7 @@ CC_NOINLINE static int MapRenderer_UsedAtlases(void) {
 	for (i = 0; i < Array_Elems(Blocks.Textures); i++) {
 		maxLoc = max(maxLoc, Blocks.Textures[i]);
 	}
+	maxLoc=max(maxLoc,Fusion_BakedMaxTexture);
 	return Atlas1D_Index(maxLoc) + 1;
 }
 
@@ -108,10 +110,18 @@ static void CheckWeather(float delta) {
 	Gfx_SetAlphaBlending(false);
 }
 
-#ifdef CC_CLIPPING_FLAGS
-	#define DrawBatch(count, start) Gfx_DrawIndexedTris_T2fC4b(count, start, info->skipClip ? DRAW_HINT_NOCLIP : 0)
+/* Baked multipart models can exceed the 16-bit GPU index buffer per draw. */
+static void DrawChunkRange(int count,int start,DrawHints hints) {
+#if CC_GFX_BACKEND == CC_GFX_BACKEND_GL11
+ Gfx_DrawIndexedTris_T2fC4b(count,start,hints);
 #else
-	#define DrawBatch(count, start) Gfx_DrawIndexedTris_T2fC4b(count, start, 0)
+ while(count>0){int batch=min(count,GFX_MAX_VERTICES-4);Gfx_DrawIndexedTris_T2fC4b(batch,start,hints);start+=batch;count-=batch;}
+#endif
+}
+#ifdef CC_CLIPPING_FLAGS
+ #define DrawBatch(count,start) DrawChunkRange(count,start,info->skipClip ? DRAW_HINT_NOCLIP : 0)
+#else
+ #define DrawBatch(count,start) DrawChunkRange(count,start,0)
 #endif
 
 #if CC_GFX_BACKEND == CC_GFX_BACKEND_GL11

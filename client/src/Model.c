@@ -1662,6 +1662,34 @@ static void PigModel_Register(void) {
 	Model_Register(&pig_model);
 }
 
+/* CubeFusion cow: independently defined quadruped geometry. */
+#define CF_COW_VERTS (8 * MODEL_BOX_VERTICES)
+static struct ModelPart cfCow[8];
+static struct ModelVertex cfCowVertices[CF_COW_VERTS];
+static struct ModelTex cfCowTex={"cow.png"};
+static void CFCow_Make(void){
+ static const struct BoxDesc head={BoxDesc_Tex(0,0),BoxDesc_Box(-4,12,-13,4,20,-7),BoxDesc_Rot(0,16,-7)};
+ static const struct BoxDesc body={BoxDesc_Tex(18,4),BoxDesc_Box(-6,8,-8,6,18,10),BoxDesc_Rot(0,13,1)};
+ static const struct BoxDesc legs[]={
+  {BoxDesc_Tex(0,16),BoxDesc_Box(-5,0,-6,-1,9,-2),BoxDesc_Rot(-3,9,-4)},
+  {BoxDesc_Tex(0,16),BoxDesc_Box(1,0,-6,5,9,-2),BoxDesc_Rot(3,9,-4)},
+  {BoxDesc_Tex(0,16),BoxDesc_Box(-5,0,5,-1,9,9),BoxDesc_Rot(-3,9,7)},
+  {BoxDesc_Tex(0,16),BoxDesc_Box(1,0,5,5,9,9),BoxDesc_Rot(3,9,7)}};
+ static const struct BoxDesc horns[]={
+  {BoxDesc_Tex(22,0),BoxDesc_Box(-5,19,-11,-3,23,-9),BoxDesc_Rot(0,16,-7)},
+  {BoxDesc_Tex(22,0),BoxDesc_Box(3,19,-11,5,23,-9),BoxDesc_Rot(0,16,-7)}};
+ int i;BoxDesc_BuildBox(&cfCow[0],&head);BoxDesc_BuildRotatedBox(&cfCow[1],&body);
+ for(i=0;i<4;i++)BoxDesc_BuildBox(&cfCow[2+i],&legs[i]);for(i=0;i<2;i++)BoxDesc_BuildBox(&cfCow[6+i],&horns[i]);
+}
+static void CFCow_Draw(struct Entity* e){float pitch=-e->Pitch*MATH_DEG2RAD;Model_ApplyTexture(e);Model_LockVB(e,CF_COW_VERTS);Model_DrawRotate(pitch,0,0,&cfCow[0],true);Model_DrawPart(&cfCow[1]);Model_DrawRotate(e->Anim.LeftLegX,0,0,&cfCow[2],false);Model_DrawRotate(e->Anim.RightLegX,0,0,&cfCow[3],false);Model_DrawRotate(e->Anim.RightLegX,0,0,&cfCow[4],false);Model_DrawRotate(e->Anim.LeftLegX,0,0,&cfCow[5],false);Model_DrawRotate(pitch,0,0,&cfCow[6],true);Model_DrawRotate(pitch,0,0,&cfCow[7],true);Model_UnlockVB();Gfx_DrawVb_IndexedTris(CF_COW_VERTS);}
+static float CFCow_NameY(struct Entity* e){return 1.55f;}
+static float CFCow_EyeY(struct Entity* e){return 1.25f;}
+static void CFCow_Size(struct Entity* e){Model_RetSize(14,22,14);}
+static void CFCow_Bounds(struct Entity* e){Model_RetAABB(-6,0,-13,6,23,10);}
+static struct Model cfCowModel={"cow",cfCowVertices,&cfCowTex,CFCow_Make,CFCow_Draw,CFCow_NameY,CFCow_EyeY,CFCow_Size,CFCow_Bounds};
+static void CFCow_Register(void){Model_Init(&cfCowModel);cfCowModel.maxVertices=CF_COW_VERTS;Model_Register(&cfCowModel);}
+
+
 
 /*########################################################################################################################*
 *---------------------------------------------------------SheepModel------------------------------------------------------*
@@ -2388,6 +2416,7 @@ static void RegisterDefaultModels(void) {
 	Model_RegisterTexture(&chicken_tex);
 	Model_RegisterTexture(&creeper_tex);
 	Model_RegisterTexture(&pig_tex);
+	Model_RegisterTexture(&cfCowTex);
 	Model_RegisterTexture(&sheep_tex);
 	Model_RegisterTexture(&fur_tex);
 	Model_RegisterTexture(&skeleton_tex);
@@ -2405,6 +2434,7 @@ static void RegisterDefaultModels(void) {
 	ChickenModel_Register();
 	CreeperModel_Register();
 	PigModel_Register();
+	CFCow_Register();
 	SheepModel_Register();
 	NoFurModel_Register();
 	SkeletonModel_Register();

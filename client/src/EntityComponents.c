@@ -754,6 +754,7 @@ void PhysicsComp_UpdateVelocityState(struct PhysicsComp* comp) {
 	}
 
 	if (!comp->Jumping) { comp->CanLiquidJump = false; return; }
+	if(Fusion_Ready&&entity==&Entities.CurPlayer->Base&&!hacks->Floating){if(Entity_TouchesAnyWater(entity)||Entity_TouchesAnyLava(entity))entity->Velocity.y+=.04f;else if(Entity_TouchesAnyRope(entity))entity->Velocity.y=max(entity->Velocity.y,.2f);else if(entity->OnGround)PhysicsComp_DoNormalJump(comp);return;}
 	touchWater = Entity_TouchesAnyWater(entity);
 	touchLava  = Entity_TouchesAnyLava(entity);
 
@@ -938,6 +939,7 @@ static float PhysicsComp_GetBaseSpeed(struct PhysicsComp* comp) {
 	return baseModifier == MATH_LARGENUM ? solidModifier : baseModifier;
 }
 
+#include "FusionMovement.h"
 #define LIQUID_GRAVITY 0.02f
 #define ROPE_GRAVITY   0.034f
 void PhysicsComp_PhysicsTick(struct PhysicsComp* comp, Vec3 vel) {
@@ -949,6 +951,7 @@ void PhysicsComp_PhysicsTick(struct PhysicsComp* comp, Vec3 vel) {
 
 	if (hacks->Noclip) entity->OnGround = false;
 	baseSpeed = PhysicsComp_GetBaseSpeed(comp);
+	if(Fusion_Ready&&entity==&Entities.CurPlayer->Base&&!hacks->Floating){CF_MovePlayer(comp,vel,baseSpeed);return;}
 	verSpeed  = baseSpeed * (PhysicsComp_GetSpeed(hacks, 8.0f, hacks->CanSpeed) / 5.0f);
 	horSpeed  = baseSpeed * PhysicsComp_GetSpeed(hacks,  8.0f / 5.0f, true) * hacks->BaseHorSpeed;
 	/* previously horSpeed used to be multiplied by factor of 0.02 in last case */

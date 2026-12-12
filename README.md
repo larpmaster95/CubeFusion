@@ -1,3 +1,28 @@
+# CubeFusion 0.12.0 — NEXUS (Models, Mobs and Redstone)
+
+An experimental native ClassiCube / Minecraft Java 1.8.9 protocol-47 compatibility client. This update builds on 0.11.0, not on Minecraft source. The renderer and movement path are C; the network translation and original offline simulation are JavaScript. No Java runtime is required, and no Minecraft JAR or extracted assets are distributed.
+
+## New in 0.12
+
+- **Native model baking:** the local importer now resolves Java 1.8 block-state variants, model parents, texture indirection, per-face UVs, element rotations, and block-state rotations into textured native quads. The catalog preserves existing IDs and adds metadata-specific definitions, including colored redstone signal levels. Models and additional texture tiles are loaded from the locally generated texture pack. All mesh face counts are 32-bit and large draw ranges are split to fit the GPU index buffer. Air, barrier and older-client palette safeguards remain intact. Supported models include levers, torches, rails, ladders, buttons, pressure plates, hoppers, cauldrons, brewing stands, stairs (straight), trapdoors, fence gates, slabs, crops, flowers, piston geometry and more. The renderer still uses procedural fallbacks for many neighbor-derived states and special tile-entity models. Weighted variants choose the first model; UV lock, exact biome tint, connected stair corners and arbitrary model namespaces are not fully implemented. Do not confuse coverage of numerical states with full visual parity.
+- **Offline creatures:** eight local creature types (pig, sheep, cow, chicken, zombie, skeleton, spider, creeper), day/night spawning, simple wandering, local obstacle avoidance and pursuit, gravity, basic contact damage and local entity interaction/drops. New native cow mesh and local cow texture import. Multiplayer mob movement remains server-authoritative. Several other multiplayer species still have placeholder models. The offline hostile types use simplified shared melee behavior; no bow AI, creeper explosions, breeding, taming, full pathfinding, mob persistence or vanilla spawning rules yet.
+- **Offline redstone:** bounded nearby circuit solver, wire attenuation and clearing unpowered loops, levers, timed buttons, player-activated pressure plates, delayed directional repeaters, simple torch inversion, comparator compare/subtract and basic container fullness, daylight sensors, lamps, powered door/gate/trapdoor edges, and basic normal/sticky pistons with blocked movement checks. Redstone dust displays power-dependent colors. Basic circuits are single-height and direct-neighbor; not all indirect power, vertical dust, quasi-connectivity, redstone torches' directional rules, repeater locking, piston timing, entity collisions, comparator inputs or other vanilla rules are implemented. Multiplayer receives redstone block changes from the server rather than running local simulation.
+- **Native Java-mode movement:** swept Y/X/Z AABB clipping, two-part straight stair collision, step-up attempt, sneak edge protection, grounded/air friction, normal/ice/slime surface coefficients, gravity, jump, liquid drag, ladder limits and basic soul sand/slime response. This is a closer independent implementation, not tick-for-tick vanilla parity. Complex collision shapes, dynamic liquids, entity pushing and creative flight are not fully matched. Classic mode uses the existing ClassiCube movement path.
+
+## Build and run
+
+Upload the complete source tree (including hidden `.github`) and run **Actions → Build CubeFusion (Windows and Linux)**. Rebuild both native engine and bridge. Import your local Minecraft 1.8 JAR again in Appearance; the 0.12 pack cache is separate (`appearance-0.12.zip`). The previous pack is not deleted. Your account cache and local worlds are retained. Back up the worlds before testing.
+
+For local verification, create a creative flat world. Place a lever, a short horizontal line of redstone dust, and a lamp adjacent to the end. Toggle the lever and check that the wire changes brightness and the lamp turns on and off. Try a repeater facing the lamp and a piston facing a stone block. Test movement on stairs, slabs, ice, water and slime in local worlds first. The simulation spawns animals during daytime and basic hostile mobs at night.
+
+## Verification
+
+75/75 Node tests passed in both the C decoder and JS fallback modes. Four synthetic model-baker tests and four native C harnesses passed (mesh counts, ID guard, chunks and movement). Full Linux terminal/software renderer compiled and linked. Local JAR import and record validation completed. Desktop GPU builds and visual behavior, Microsoft login and live multiplayer were not verified here. No claim of exact full vanilla compatibility.
+
+---
+
+## Previous release documentation
+
 # CubeFusion 0.11.0 — Foundations Update
 
 This is an experimental native ClassiCube / Java 1.8 protocol-47 client, not a complete reimplementation of vanilla Minecraft. It builds on the 0.10.0 Mechanics source. The C engine renders the world, GUI, particles and movement; the Node bridge handles network packets and the independent local-world simulation. The supplied Minecraft JAR is used only as a local asset source; Java bytecode is not translated or redistributed.

@@ -1,6 +1,9 @@
 /* CubeFusion native Java inventory and HUD. Original code, BSD-3-Clause. */
 #include "Fusion.h"
 #include "FusionDecor.h"
+#include "FusionBaked.h"
+#include "MapRenderer.h"
+#include "Stream.h"
 #include "FusionChunks.h"
 #include "Gui.h"
 #include "Screens.h"
@@ -103,8 +106,30 @@ void Fusion_Packet(cc_uint8* p) {
  }
 }
 static void DrawLabel(struct Context2D* ctx,const char* str,int x,int y,int width) {struct DrawTextArgs a;cc_string s=String_FromReadonly(str);if(width<1)return;DrawTextArgs_Make(&a,&s,&font,false);Drawer2D_DrawClippedText(ctx,&a,x,y,width);}
+struct FusionBakedModel Fusion_Baked[BLOCK_COUNT];
+int Fusion_BakedMaxTexture;
+static void ClearBaked(void) { int i; for(i=0;i<BLOCK_COUNT;i++){Mem_Free(Fusion_Baked[i].quads);Fusion_Baked[i].quads=NULL;Fusion_Baked[i].count=0;} Fusion_BakedMaxTexture=0; }
+static void BakedModels(struct Stream* stream,const cc_string* name) {
+ cc_uint8 h[6],buf[44];int n,i,j,k,id,count,tex,maxTex=0;struct FusionQuad* q; (void)name;
+ ClearBaked();if(Stream_Read(stream,h,6)||h[0]!='C'||h[1]!='F'||h[2]!='M'||h[3]!='1')goto bad;
+ n=Mem_ReadU16_LE(h+4);if(n>BLOCK_COUNT-1)goto bad;
+ for(i=0;i<n;i++){
+  if(Stream_Read(stream,h,4))goto bad;id=Mem_ReadU16_LE(h);count=Mem_ReadU16_LE(h+2);
+  if(id<=0||id>=BLOCK_COUNT||count<1||count>96||Fusion_Baked[id].quads)goto bad;
+  q=(struct FusionQuad*)Mem_TryAlloc(count,sizeof(*q));if(!q)goto bad;
+  Fusion_Baked[id].quads=q;Fusion_Baked[id].count=count;
+  for(j=0;j<count;j++){
+   if(Stream_Read(stream,buf,44))goto bad;tex=Mem_ReadU16_LE(buf);if(tex>=Atlas2D.RowsCount*16||buf[2]>=6||buf[3])goto bad;
+   q[j].tex=tex;q[j].face=buf[2];q[j].flags=0;maxTex=max(maxTex,tex);
+   for(k=0;k<20;k++){q[j].p[k]=(cc_int16)Mem_ReadU16_LE(buf+4+k*2);if(q[j].p[k]<-512||q[j].p[k]>768)goto bad;}
+  }
+ }
+ Fusion_BakedMaxTexture=maxTex;MapRenderer_Refresh();return;
+ bad:ClearBaked();MapRenderer_Refresh();
+}
+static struct TextureEntry bakedEntry={"fusion-models.bin",BakedModels};
 static void FreeBitmap(struct Bitmap* bmp){Mem_Free(bmp->scan0);bmp->scan0=NULL;}
-void Fusion_FreeTextures(void){FreeBitmap(&itemAtlas);FreeBitmap(&javaWidgets);FreeBitmap(&javaIcons);FreeBitmap(&javaInventory);FreeBitmap(&javaCrafting);FreeBitmap(&javaChest);FreeBitmap(&javaFurnace);Fusion_AtlasChanged();}
+void Fusion_FreeTextures(void){ClearBaked();FreeBitmap(&itemAtlas);FreeBitmap(&javaWidgets);FreeBitmap(&javaIcons);FreeBitmap(&javaInventory);FreeBitmap(&javaCrafting);FreeBitmap(&javaChest);FreeBitmap(&javaFurnace);Fusion_AtlasChanged();}
 static void LoadBitmap(struct Bitmap* dest,struct Stream* stream,int w,int h){struct Bitmap bmp;if(Png_Decode(&bmp,stream))return;if(bmp.width!=w||bmp.height!=h){Mem_Free(bmp.scan0);return;}FreeBitmap(dest);*dest=bmp;Fusion_AtlasChanged();}
 static void ItemsPng(struct Stream* stream,const cc_string* name){LoadBitmap(&itemAtlas,stream,512,256);}
 static void WidgetsPng(struct Stream* stream,const cc_string* name){LoadBitmap(&javaWidgets,stream,256,256);}
@@ -115,7 +140,7 @@ static void ChestPng(struct Stream* stream,const cc_string* name){LoadBitmap(&ja
 static void FurnacePng(struct Stream* stream,const cc_string* name){LoadBitmap(&javaFurnace,stream,256,256);}
 static struct TextureEntry furnaceEntry={"fusion-furnace.png",FurnacePng};
 static struct TextureEntry itemsEntry={"fusion-items.png",ItemsPng}, widgetsEntry={"fusion-widgets.png",WidgetsPng}, iconsEntry={"fusion-icons.png",IconsPng}, invEntry={"fusion-inventory.png",InventoryPng}, craftEntry={"fusion-crafting.png",CraftingPng}, chestEntry={"fusion-chest.png",ChestPng};
-void Fusion_RegisterTextures(void){TextureEntry_Register(&itemsEntry);TextureEntry_Register(&widgetsEntry);TextureEntry_Register(&iconsEntry);TextureEntry_Register(&invEntry);TextureEntry_Register(&craftEntry);TextureEntry_Register(&chestEntry);TextureEntry_Register(&furnaceEntry);}
+void Fusion_RegisterTextures(void){TextureEntry_Register(&bakedEntry);TextureEntry_Register(&itemsEntry);TextureEntry_Register(&widgetsEntry);TextureEntry_Register(&iconsEntry);TextureEntry_Register(&invEntry);TextureEntry_Register(&craftEntry);TextureEntry_Register(&chestEntry);TextureEntry_Register(&furnaceEntry);}
 static void Blit(struct Context2D* ctx,struct Bitmap* bmp,int sx,int sy,int w,int h,int dx,int dy,int scale){int x,y,xx,yy;BitmapCol color;if(!bmp->scan0||sx<0||sy<0||sx+w>bmp->width||sy+h>bmp->height)return;for(y=0;y<h*scale;y++){yy=dy+y;if(yy<0||yy>=ctx->height)continue;for(x=0;x<w*scale;x++){xx=dx+x;if(xx<0||xx>=ctx->width)continue;color=Bitmap_GetPixel(bmp,sx+x/scale,sy+y/scale);if(BitmapCol_A(color))Bitmap_GetPixel(&ctx->bmp,xx,yy)=color;}}}
 static void IconFace(struct Context2D* ctx,BlockID b,int face,int x,int y,int size,float ox,float oy,float ux,float uy,float vx,float vy,int shade){
  int i,j,tx,ty,ts=Atlas2D.TileSize;float px,py,u,v,det=ux*vy-uy*vx;BitmapCol col;TextureLoc loc=Block_Tex(b,face);tx=Atlas2D_TileX(loc)*ts;ty=Atlas2D_TileY(loc)*ts;

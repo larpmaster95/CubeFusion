@@ -20,5 +20,9 @@ lines.append('};')
 lines.append('static const unsigned char Fusion_ModelMeta[BLOCK_COUNT] = {')
 for b in c:
     if b.get('model')=='stairs':lines.append(f' [{b["id"]}] = {b["modelMeta"]},')
+lines.append('};')
+lines.append('static const unsigned char Fusion_JavaBlock[BLOCK_COUNT] = {')
+for b in c:
+    if b['mc'] is not None:lines.append(f' [{b["id"]}] = {b["mc"]},')
 lines.extend(['};','#endif'])
 (root/'client/src/FusionModels.h').write_text('\n'.join(lines)+'\n')

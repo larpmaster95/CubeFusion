@@ -1,3 +1,15 @@
+# Running CubeFusion 0.12.0 — NEXUS
+
+1. Replace the GitHub repository with the entire source ZIP and run **Actions → Build CubeFusion (Windows and Linux)**.
+2. Extract the OS artifact and run CubeFusion.exe or ./CubeFusion. Both the native renderer and bridge must come from 0.12.
+3. In **Appearance**, import your own Minecraft 1.8 `client.jar` again; accept the local texture pack prompt inside the game. The new cache filename is `appearance-0.12.zip` so old baked model IDs are never accidentally reused. The JAR and locally converted textures are not part of this repository.
+4. Create a flat creative singleplayer world to test the new redstone blocks, models and mobs. The original Classic mode, multiplayer profile selection and previous world saves are retained. Back up the saves first. Mobs are generated locally and do not persist across restarts in this release.
+5. Test multiplayer with an authorized server that permits custom clients. The changed movement physics are experimental and may differ from server expectations. If movement rubber-bands, use your previous stable build and report coordinates, surface type and the private diagnostic log (without tokens or sign-in codes).
+
+The actual Windows and Linux GPU builds, on-screen models and live-server behavior still need testing. See README.md for the limits of this implementation.
+
+---
+
 # Running CubeFusion 0.11.0 — Foundations Update
 
 Replace your repository with this entire source ZIP and run **Actions → Build CubeFusion (Windows and Linux)**. Download the artifact for your OS. Rebuild both components together. Back up `~/.cubefusion/worlds/` first and keep the previous working version. In Appearance, import your local Minecraft JAR again (do not upload it to the public repo) for the new furnace UI.

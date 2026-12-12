@@ -1,9 +1,10 @@
 /* Included inside Builder.c after AddVertices. Uses the same two-pass mesh allocator. */
 #include "Fusion.h"
 #include "FusionModels.h"
+#include "FusionBaked.h"
 struct FusionBox { float x1,y1,z1,x2,y2,z2; int texFace; };
 static cc_bool Fusion_IsModel(BlockID b) {
- return Fusion_Models && (Fusion_ModelKind[b]||b==FUSION_BED_FOOT||b==FUSION_BED_HEAD||b==FUSION_FENCE||b==FUSION_BARS||b==FUSION_PANE||b==FUSION_OAK_UPPER||b==FUSION_IRON_UPPER);
+ return Fusion_Models && (Fusion_Baked[b].count||Fusion_ModelKind[b]||b==FUSION_BED_FOOT||b==FUSION_BED_HEAD||b==FUSION_FENCE||b==FUSION_BARS||b==FUSION_PANE||b==FUSION_OAK_UPPER||b==FUSION_IRON_UPPER);
 }
 static void Fusion_Box(struct FusionBox* a,int* count,int x1,int y1,int z1,int x2,int y2,int z2,int texFace) {
  struct FusionBox* b=&a[(*count)++];b->x1=x1/16.0f;b->y1=y1/16.0f;b->z1=z1/16.0f;b->x2=x2/16.0f;b->y2=y2/16.0f;b->z2=z2/16.0f;b->texFace=texFace;
@@ -32,8 +33,11 @@ static int Fusion_Boxes(BlockID b,int c,struct FusionBox* a) {
  }
  return n;
 }
-static void Fusion_CountModel(BlockID b,int c){struct FusionBox a[9];int n=Fusion_Boxes(b,c,a),i,f;for(i=0;i<n;i++)for(f=0;f<FACE_COUNT;f++){int base=(Blocks.Draw[b]==DRAW_TRANSLUCENT)*ATLAS1D_MAX_ATLASES;TextureLoc loc=Block_Tex(b,a[i].texFace<0?f:a[i].texFace);Builder_Parts[base+Atlas1D_Index(loc)].faces.count[f]+=4;}}
+static void Fusion_CountModel(BlockID b,int c){
+ if(Fusion_Baked[b].count){int i,base=(Blocks.Draw[b]==DRAW_TRANSLUCENT)*ATLAS1D_MAX_ATLASES;for(i=0;i<Fusion_Baked[b].count;i++){struct FusionQuad* q=&Fusion_Baked[b].quads[i];Builder_Parts[base+Atlas1D_Index(q->tex)].faces.count[q->face]+=4;}return;}struct FusionBox a[9];int n=Fusion_Boxes(b,c,a),i,f;for(i=0;i<n;i++)for(f=0;f<FACE_COUNT;f++){int base=(Blocks.Draw[b]==DRAW_TRANSLUCENT)*ATLAS1D_MAX_ATLASES;TextureLoc loc=Block_Tex(b,a[i].texFace<0?f:a[i].texFace);Builder_Parts[base+Atlas1D_Index(loc)].faces.count[f]+=4;}}
 static void Fusion_RenderModel(BlockID b,int c,int x,int y,int z){
+ if(Fusion_Baked[b].count){int i,j,f,base=(Blocks.Draw[b]==DRAW_TRANSLUCENT)*ATLAS1D_MAX_ATLASES;for(i=0;i<Fusion_Baked[b].count;i++){struct FusionQuad* q=&Fusion_Baked[b].quads[i];struct VertexTextured* v;PackedCol col;float origin=Atlas1D_RowId(q->tex)*Atlas1D.InvTileSize;f=q->face;col=Blocks.Brightness[b]?PACKEDCOL_WHITE:f<2?Lighting.Color_XSide_Fast(x,y,z):f<4?Lighting.Color_ZSide_Fast(x,y,z):f==4?Lighting.Color_YMin_Fast(x,y,z):Lighting.Color_YMax_Fast(x,y,z);if(Blocks.Tinted[b])col=PackedCol_Tint(col,Blocks.FogCol[b]);v=Builder_Parts[base+Atlas1D_Index(q->tex)].faces.vertices[f];for(j=0;j<4;j++,v++){cc_int16* p=q->p+j*5;v->x=x+p[0]/256.0f;v->y=y+p[1]/256.0f;v->z=z+p[2]/256.0f;v->U=p[3]/256.0f*UV2_Scale;v->V=origin+p[4]/256.0f*Atlas1D.InvTileSize*UV2_Scale;v->Col=col;}Builder_Parts[base+Atlas1D_Index(q->tex)].faces.vertices[f]=v;}return;}
+
  struct FusionBox a[9],*q;int n=Fusion_Boxes(b,c,a),i,f,base=(Blocks.Draw[b]==DRAW_TRANSLUCENT)*ATLAS1D_MAX_ATLASES;TextureLoc loc;PackedCol col;struct Builder1DPart* part;
  static void (*draw[6])(int,PackedCol,TextureLoc,struct VertexTextured**)={Drawer_XMin,Drawer_XMax,Drawer_ZMin,Drawer_ZMax,Drawer_YMin,Drawer_YMax};
  Drawer.Tinted=Blocks.Tinted[b];Drawer.TintCol=Blocks.FogCol[b];

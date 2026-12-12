@@ -20,6 +20,9 @@ jobs:
           git diff --exit-code -- client/src/FusionModels.h
           gcc -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections scripts/test-mesh.c -o /tmp/fusion-mesh-test
           /tmp/fusion-mesh-test
+          python3 scripts/test-modelbake.py
+          gcc -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections scripts/test-movement.c -o /tmp/fusion-movement-test
+          /tmp/fusion-movement-test
           gcc -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections scripts/test-block-ids.c -o /tmp/fusion-block-id-test
           /tmp/fusion-block-id-test
           gcc -O2 scripts/test-chunks.c -o /tmp/fusion-chunks-test
