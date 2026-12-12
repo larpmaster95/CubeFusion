@@ -1,5 +1,6 @@
 /* CubeFusion native Java inventory and HUD. Original code, BSD-3-Clause. */
 #include "Fusion.h"
+#include "FusionDecor.h"
 #include "FusionChunks.h"
 #include "Gui.h"
 #include "Screens.h"
@@ -64,11 +65,11 @@ void Fusion_Movement(void){int flags;if(!Fusion_Ready)return;Fusion_Sneaking=!Gu
 void Fusion_SendPosition(void){struct Entity* e=&Entities.CurPlayer->Base;cc_uint8 p[64]={0};float yaw=e->Yaw-180.0f,pitch=e->Pitch;if(!Fusion_Ready)return;if(pitch>180)pitch-=360;p[0]=32;Mem_WriteU32_BE(p+1,(cc_int32)(e->Position.x*4096));Mem_WriteU32_BE(p+5,(cc_int32)(e->Position.y*4096));Mem_WriteU32_BE(p+9,(cc_int32)(e->Position.z*4096));Mem_WriteU32_BE(p+13,(cc_int32)(yaw*4096));Mem_WriteU32_BE(p+17,(cc_int32)(pitch*4096));p[21]=e->OnGround;Mem_WriteU32_BE(p+22,Fusion_ChunkEpoch);CPE_SendPluginMessage(FUSION_CHANNEL,p);}
 float Fusion_MoveScale(void){return !Fusion_Ready?1.0f:moveFlags&1?0.3f:moveFlags&2?1.3f:1.0f;}
 void Fusion_AtlasChanged(void){hudDirty=panelDirty=true;}
-void Fusion_HUDLost(void) {Gfx_DeleteTexture(&hud.ID);hudDirty=true;}
-void Fusion_Reset(void) {Fusion_ChunkReset();receiving=creativeReceiving=false;Fusion_Ready=Fusion_Models=Fusion_Sneaking=false;moveFlags=xpLevel=xpBar=0;knockbackPending=false;freshLeft=freshRight=usedEntityLeft=usedEntityRight=false;suppressClose=true;if(shown)Gui_Remove(&screen);suppressClose=false;Mem_Set(&state,0,sizeof(state));Mem_Set(&incoming,0,sizeof(incoming));Fusion_HUDLost();}
+void Fusion_HUDLost(void) {FusionDecor_Lost();Gfx_DeleteTexture(&hud.ID);hudDirty=true;}
+void Fusion_Reset(void) {FusionDecor_Reset();Fusion_ChunkReset();receiving=creativeReceiving=false;Fusion_Ready=Fusion_Models=Fusion_Sneaking=false;moveFlags=xpLevel=xpBar=0;knockbackPending=false;freshLeft=freshRight=usedEntityLeft=usedEntityRight=false;suppressClose=true;if(shown)Gui_Remove(&screen);suppressClose=false;Mem_Set(&state,0,sizeof(state));Mem_Set(&incoming,0,sizeof(incoming));Fusion_HUDLost();}
 void Fusion_SelectSlot(int slot) {if(!Fusion_Ready||slot<0||slot>8)return;state.held=slot;hudDirty=true;Send(16,slot,0,0,0,0,0);}
 void Fusion_Packet(cc_uint8* p) {
- int idx=p[1],oldWindow,i;if(p[0]>=39&&p[0]<=44){Fusion_ChunkPacket(p);return;}switch(p[0]){
+ int idx=p[1],oldWindow,i;if(p[0]>=45&&p[0]<=49){FusionDecor_Packet(p);return;}if(p[0]>=39&&p[0]<=44){Fusion_ChunkPacket(p);return;}switch(p[0]){
  case 1:receiving=true;Mem_Set(&incoming,0,sizeof(incoming));incoming.ready=p[1]!=0;incoming.mode=p[2];incoming.held=p[3]<9?p[3]:0;incoming.hp=p[4];incoming.food=p[5];incoming.window=p[6];incoming.count=p[7]<=MAX_SLOTS?p[7]:MAX_SLOTS;incoming.pending=p[8];incoming.models=p[63]!=0;incoming.kind=p[62];CopyName(incoming.title,p+9,56);break;
  case 2:if(receiving&&idx<MAX_SLOTS)ReadItem(&incoming.slots[idx],p);break;
  case 3:if(receiving&&idx<9)ReadItem(&incoming.hotbar[idx],p);break;

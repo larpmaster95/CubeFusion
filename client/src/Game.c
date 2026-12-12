@@ -41,6 +41,7 @@
 #include "SystemFonts.h"
 #include "Formats.h"
 #include "EntityRenderers.h"
+#include "FusionDecor.h"
 
 struct _GameData Game;
 static cc_uint64 frameStart;
@@ -510,6 +511,7 @@ static void Render3DFrame(float delta, float t) {
 
 	MapRenderer_Update(delta);
 	MapRenderer_RenderNormal(delta);
+	FusionDecor_Render();
 	EnvRenderer_RenderMapSides();
 
 	EntityShadows_Render();

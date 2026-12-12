@@ -2,6 +2,7 @@
 """CubeFusion desktop launcher and Java inventory companion."""
 import os,sys,subprocess,pathlib,shutil,socket,threading,queue,time,tempfile,json,uuid
 import tkinter as tk
+import zipfile
 from tkinter import ttk,filedialog,messagebox
 from packtools import convert
 ROOT=pathlib.Path(sys.executable if getattr(sys,'frozen',False) else __file__).resolve().parent
@@ -17,8 +18,8 @@ def child_env():
 def child_flags():return subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0
 class Launcher:
     def __init__(self,root):
-        self.root=root;self.bridge=None;self.game=None;self.starting=False;self.messages=queue.Queue();self.control=tempfile.TemporaryDirectory(prefix='cubefusion-');self.dir=pathlib.Path(self.control.name);self.pack=ROOT/'assets/default-pack.zip';self.user_pack=pathlib.Path.home()/'.cubefusion'/'appearance-0.6.zip';self.state={};self.last_state='';self.inventory_window=None;self.inv_buttons=[];self.slot_buttons=[]
-        root.title('CubeFusion | Horizon 0.6');root.geometry('840x650');root.minsize(720,580);root.configure(bg=BG)
+        self.root=root;self.bridge=None;self.game=None;self.starting=False;self.messages=queue.Queue();self.control=tempfile.TemporaryDirectory(prefix='cubefusion-');self.dir=pathlib.Path(self.control.name);self.pack=ROOT/'assets/default-pack.zip';self.user_pack=pathlib.Path.home()/'.cubefusion'/'appearance-0.7.zip';self.state={};self.last_state='';self.inventory_window=None;self.inv_buttons=[];self.slot_buttons=[]
+        root.title('CubeFusion | Frontier 0.7');root.geometry('840x650');root.minsize(720,580);root.configure(bg=BG)
         try:self.icon=tk.PhotoImage(file=str(ROOT/'assets/icon.png'));root.iconphoto(True,self.icon)
         except tk.TclError:self.icon=None
         style=ttk.Style();style.theme_use('clam');style.configure('TFrame',background=BG);style.configure('TLabel',background=BG,foreground=FG);style.configure('TButton',background=BTN,foreground=FG,padding=9,borderwidth=0);style.map('TButton',background=[('active','#385a73'),('disabled','#23303a')]);style.configure('Accent.TButton',background=ACC,foreground=BG,font=('TkDefaultFont',11,'bold'));style.map('Accent.TButton',background=[('active','#a0f2c9')]);style.configure('TEntry',fieldbackground=PANEL,foreground=FG,insertcolor=FG,padding=7);style.configure('TNotebook',background=BG,borderwidth=0);style.configure('TNotebook.Tab',background=PANEL,foreground=FG,padding=(15,9));style.map('TNotebook.Tab',background=[('selected',BTN)])
@@ -27,10 +28,11 @@ class Launcher:
         if self.icon:ttk.Label(head,image=self.icon.subsample(3,3)).pack(side='left',padx=(0,15));self.logo=self.icon.subsample(3,3)
         # Keep image reference and use correct label image.
         if self.icon:head.winfo_children()[0].configure(image=self.logo)
-        titles=ttk.Frame(head);titles.pack(side='left',fill='x',expand=True);ttk.Label(titles,text='CUBEFUSION',font=('TkDefaultFont',25,'bold'),foreground=ACC).pack(anchor='w');ttk.Label(titles,text='HORIZON  /  0.6    •    Two worlds, one engine',foreground=MUTED).pack(anchor='w')
+        titles=ttk.Frame(head);titles.pack(side='left',fill='x',expand=True);ttk.Label(titles,text='CUBEFUSION',font=('TkDefaultFont',25,'bold'),foreground=ACC).pack(anchor='w');ttk.Label(titles,text='FRONTIER  /  0.7    •    Two worlds, one engine',foreground=MUTED).pack(anchor='w')
         self.status=tk.StringVar(value='READY  •  Offline');ttk.Label(head,textvariable=self.status,foreground=ACC).pack(side='right')
         tabs=ttk.Notebook(outer);tabs.pack(fill='both',expand=True,pady=(18,0));play=ttk.Frame(tabs,padding=14);assets=ttk.Frame(tabs,padding=14);logs=ttk.Frame(tabs,padding=14);tabs.add(play,text='PLAY');tabs.add(assets,text='APPEARANCE');tabs.add(logs,text='CONNECTION LOG')
         ttk.Label(play,text='Choose your world',font=('TkDefaultFont',16,'bold')).pack(anchor='w',pady=(0,10));row=ttk.Frame(play);row.pack(fill='x');ttk.Button(row,text='CLASSICUBE  |  Original game',command=self.classic).pack(side='left',expand=True,fill='x',padx=(0,5));ttk.Button(row,text='MINECRAFT  |  Java 1.8.9',style='Accent.TButton',command=self.minecraft).pack(side='left',expand=True,fill='x',padx=(5,0))
+        ttk.Button(play,text='SINGLEPLAYER  |  Create or open world',command=self.singleplayer).pack(fill='x',pady=(8,0))
         ttk.Label(play,text='Minecraft server address (optional; blank opens lobby)',foreground=MUTED).pack(anchor='w',pady=(18,4));self.target=tk.StringVar();ttk.Entry(play,textvariable=self.target).pack(fill='x')
         ttk.Label(play,text='ClassiCube executable',foreground=MUTED).pack(anchor='w',pady=(12,4));row=ttk.Frame(play);row.pack(fill='x');self.exe=tk.StringVar(value=self.find_exe());ttk.Entry(row,textvariable=self.exe).pack(side='left',fill='x',expand=True);ttk.Button(row,text='Browse',command=self.browse).pack(side='left',padx=(5,0))
         row=ttk.Frame(play);row.pack(fill='x',pady=16);ttk.Button(row,text='Open Java inventory',command=self.open_inventory).pack(side='left',fill='x',expand=True);ttk.Button(row,text='Join address',command=lambda:self.action('join',target=self.target.get().strip())).pack(side='left',padx=5);ttk.Button(row,text='Disconnect game',command=self.stop_game).pack(side='left')
@@ -72,18 +74,38 @@ class Launcher:
     def classic(self):
         if self.game and self.game.poll() is None:return messagebox.showinfo('Running','Close the current game first.')
         self.stop_bridge();self.client([])
-    def minecraft(self):
+    def singleplayer(self):
+        from tkinter import simpledialog
+        name=simpledialog.askstring('Local worlds','World name (letters, numbers, _ and -):',initialvalue='World',parent=self.root)
+        if not name:return
+        import re
+        if not re.fullmatch(r'[A-Za-z0-9_-]{1,40}',name):return messagebox.showerror('World','Invalid world name')
+        existing=(pathlib.Path.home()/'.cubefusion/worlds'/f'{name}.json').is_file()
+        mode=1;seed=0;flat=False
+        if not existing:
+            mode=1 if messagebox.askyesno('Game mode','Create a creative world? No = survival.') else 0
+            seed=simpledialog.askinteger('Seed','Numeric seed:',initialvalue=0,parent=self.root)
+            if seed is None:return
+            flat=messagebox.askyesno('World type','Use a flat world? No = hills.')
+        self.minecraft({'name':name,'mode':mode,'seed':seed,'flat':flat})
+    def minecraft(self,local=None):
         if self.starting:return
         if self.game and self.game.poll() is None:return messagebox.showinfo('Running','Close the current game first.')
         if not pathlib.Path(self.exe.get()).is_file():return messagebox.showerror('Missing renderer','Select ClassiCube first.')
-        if not (ROOT/'node_modules/minecraft-protocol').is_dir():return messagebox.showerror('Setup needed','Use the GitHub Actions package or run npm install.')
+        if not local and not (ROOT/'node_modules/minecraft-protocol').is_dir():return messagebox.showerror('Setup needed','Use the GitHub Actions package or run npm install.')
         self.stop_bridge();node=str(NODE) if NODE.is_file() else shutil.which('node')
         if not node:return messagebox.showerror('Node missing','Use the GitHub build package.')
         try:
             with socket.socket() as s:s.bind(('127.0.0.1',PORT))
         except OSError:return messagebox.showerror('Port busy','Close the other CubeFusion bridge.')
         self.bridge_ready=False;self.starting=True
-        try:self.bridge=subprocess.Popen([node,str(ROOT/'src/main.js')],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',env={**child_env(),'CUBEFUSION_PORT':str(PORT),'CUBEFUSION_CONTROL':str(self.dir),'CUBEFUSION_PACK':str(self.pack),'CUBEFUSION_TARGET':self.target.get().strip()},creationflags=child_flags())
+        masks=self.dir/'banner-masks.json'
+        masks.unlink(missing_ok=True)
+        try:
+            with zipfile.ZipFile(self.pack) as z:
+                if z.getinfo('fusion-banner-masks.json').file_size<500000:masks.write_bytes(z.read('fusion-banner-masks.json'))
+        except (OSError,KeyError,ValueError,zipfile.BadZipFile):pass
+        try:self.bridge=subprocess.Popen([node,str(ROOT/'src/main.js')],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',env={**child_env(),'CUBEFUSION_PORT':str(PORT),'CUBEFUSION_CONTROL':str(self.dir),'CUBEFUSION_PACK':str(self.pack),'CUBEFUSION_TARGET':'' if local else self.target.get().strip(),'CUBEFUSION_LOCAL':json.dumps(local) if local else '','CUBEFUSION_BANNER_MASKS':str(masks)},creationflags=child_flags())
         except OSError as e:self.starting=False;return messagebox.showerror('Bridge failed',str(e))
         proc=self.bridge
         def read():
@@ -145,7 +167,12 @@ class Launcher:
         for p in self.dir.glob('action-*.json'):p.unlink(missing_ok=True)
         (self.dir/'state.json').unlink(missing_ok=True);self.refresh_inventory()
     def stop_game(self):
-        if self.game and self.game.poll() is None:self.game.terminate()
+        if self.game and self.game.poll() is None:
+            self.game.terminate()
+            try:self.game.wait(timeout=2)
+            except subprocess.TimeoutExpired:self.game.kill();self.game.wait()
+        if self.bridge and self.bridge.poll() is None:
+            time.sleep(.2)
         self.stop_bridge()
     def close(self):self.stop_game();self.control.cleanup();self.root.destroy()
 if __name__=='__main__':

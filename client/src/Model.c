@@ -1,4 +1,5 @@
 #include "Model.h"
+#include "FusionDecor.h"
 #include "ExtMath.h"
 #include "Funcs.h"
 #include "Game.h"
@@ -1145,6 +1146,7 @@ static void HumanModel_MakeParts(void) {
 
 static void HumanModel_Draw(struct Entity* e) {
 	HumanModel_DrawCore(e, &human_set, true);
+	FusionDecor_Cape(e);
 }
 
 static void HumanModel_DrawArm(struct Entity* e) {

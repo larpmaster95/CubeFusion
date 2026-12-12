@@ -95,6 +95,27 @@ def gui_images(z):
         if dest=='fusion-widgets.png':yield 'gui.png',buf.getvalue()
         if dest=='fusion-icons.png':yield 'icons.png',buf.getvalue()
 
+def entity_images(z):
+    mapping={'char.png':'entity/steve','chicken.png':'entity/chicken','creeper.png':'entity/creeper/creeper','pig.png':'entity/pig/pig','sheep.png':'entity/sheep/sheep','sheep_fur.png':'entity/sheep/sheep_fur','skeleton.png':'entity/skeleton/skeleton','spider.png':'entity/spider/spider','zombie.png':'entity/zombie/zombie'}
+    for dest,source in mapping.items():
+        im=read_png(z,source)
+        if im is None:continue
+        buf=io.BytesIO();im.save(buf,format='PNG');yield dest,buf.getvalue()
+
+def banner_masks(z):
+    import base64
+    masks={}
+    if not z:return masks
+    prefix='assets/minecraft/textures/entity/banner/'
+    for name in z.namelist():
+        if not name.startswith(prefix) or not name.endswith('.png'):continue
+        im=read_png(z,'entity/banner/'+pathlib.PurePosixPath(name).stem)
+        if im is None:continue
+        # Vanilla model cloth broad face is the 20x40 rectangle at (1,1).
+        im=im.resize((64,64),Image.Resampling.NEAREST).crop((1,1,21,41)).resize((32,64),Image.Resampling.NEAREST)
+        masks[pathlib.PurePosixPath(name).stem]=base64.b64encode(im.getchannel('A').tobytes()).decode('ascii')
+    return masks
+
 def convert(catalog_path,output,source=None,size=16):
     cat=json.loads(pathlib.Path(catalog_path).read_text());atlas=Image.new('RGBA',(size*16,size*(32 if len(cat['tiles'])>256 else 16)));found=0
     z=zipfile.ZipFile(source) if source else None
@@ -116,6 +137,8 @@ def convert(catalog_path,output,source=None,size=16):
         with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as out:
             out.writestr('terrain.png',buf.getvalue());out.writestr('fusion-items.png',item_buf.getvalue())
             for name,data in gui_images(z):out.writestr(name,data)
+            out.writestr('fusion-banner-masks.json',json.dumps(banner_masks(z)))
+            for name,data in entity_images(z):out.writestr(name,data)
         return found,len(cat['tiles'])
     finally:
         if z:z.close()
