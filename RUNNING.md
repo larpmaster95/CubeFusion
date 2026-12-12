@@ -1,4 +1,4 @@
-# Running CubeFusion 0.7 Frontier
+# Running CubeFusion 0.7.1 Frontier
 
 1. Extract the entire GitHub build package. On Windows open `CubeFusion.exe`; on Linux run `./CubeFusion` or `./Start-CubeFusion.sh`. The runtime and patched client are bundled. No Java or compiler needed.
 2. To use actual Minecraft textures, copy your local `client.jar` next to the launcher before opening it, or select it under **Appearance → Import Java 1.8 resource pack**. The imported pack persists locally. Do not upload the JAR or imported assets into the public repository.
@@ -13,3 +13,7 @@ On Arch Linux, install missing runtime dependencies if needed: openal, libglvnd,
 Choose **Singleplayer → Create or open world** in the launcher. Enter a world name. New worlds offer creative/survival, seed and hills/flat; existing names reopen saves. No account needed. Use `/save` to save immediately; disconnect normally. Alternatively `/mc singleplayer MyWorld creative 42 flat` from the Minecraft lobby. Existing worlds keep their original settings. Saves: `~/.cubefusion/worlds/`.
 
 Import your local JAR again for patterned banner masks and entity textures. Capes and map-frame graphics appear automatically on compatible servers; these visual paths are experimental and have not been live-tested.
+
+## 0.7.1 connection hotfix
+
+Duplicate join attempts are ignored while connecting. The private connection log records authentication, TCP connection, protocol state, world login, world readiness, last incoming/outgoing packet names, error code and disconnect reason. No raw packet contents or authentication session objects are logged by these diagnostics. A reset is not automatically retried. If it persists, test the same address in an authorized vanilla Java 1.8.9 client, then send the `[Java]` lines only (never send sign-in codes or tokens). The cause of a particular remote TCP reset cannot be identified without its stage or server logs. This revision retains the original GitHub Actions build workflow and the 0.7 resource pack and world saves.

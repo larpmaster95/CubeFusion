@@ -1,4 +1,4 @@
-# CubeFusion 0.7 — FRONTIER
+# CubeFusion 0.7.1 — FRONTIER
 
 Two worlds, one engine. Experimental Minecraft Java 1.8–1.8.9 compatibility client using the supplied ClassiCube 1.4.0 native C engine, a local Node.js Java protocol bridge and Microsoft authentication. No Java runtime or separate Minecraft game process is used. Classic mode remains available.
 
@@ -43,3 +43,7 @@ Choose Minecraft mode, enter server address and follow the official Microsoft si
 `client/`: supplied ClassiCube 1.4.0 source and upstream license. `client/src/FusionChunks.c`: native streaming and rebase. `src/chunks.js`: bridge chunk queue and codec. `client/src/Fusion.c`: HUD and inventory. `FusionMesh.h` / `FusionModels.h`: multipart meshes. `packtools.py`: local asset converter. `scripts/`: build, package, model generation and C regression tests. `npm test` runs mock tests. `python scripts/models.py` regenerates model tables. `python packtools.py` regenerates the original fallback atlas. Do not commit the locally imported Minecraft assets or Microsoft account tokens.
 
 ClassiCube: https://github.com/ClassiCube/ClassiCube (supplied source, upstream commit 38206c309f759fb7cec126e0857682d56eabbb08, see client/license.txt and credits.txt). Java networking: https://github.com/PrismarineJS/node-minecraft-protocol. CubeFusion is unofficial; the two games are separate projects.
+
+## 0.7.1 connection hotfix
+
+Duplicate join attempts are ignored while connecting. The private connection log records authentication, TCP connection, protocol state, world login, world readiness, last incoming/outgoing packet names, error code and disconnect reason. No raw packet contents or authentication session objects are logged by these diagnostics. A reset is not automatically retried. If it persists, test the same address in an authorized vanilla Java 1.8.9 client, then send the `[Java]` lines only (never send sign-in codes or tokens). The cause of a particular remote TCP reset cannot be identified without its stage or server logs. This revision retains the original GitHub Actions build workflow and the 0.7 resource pack and world saves.
