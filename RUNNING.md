@@ -1,4 +1,7 @@
-# Running CubeFusion 0.8 PvP Update
+# Running CubeFusion 0.8.1 PvP Hotfix
+
+**0.8.1 hotfix:** ClassiCube 1.4.0 accepts IDs 0–767. The PvP catalogue accidentally sent IDs 768–783, and the CPE parser wrapped 768 to air (0), defining air as a dark-oak fence gate. Reassigned all 16 overflow IDs to unused slots, kept 767 definitions, and added bridge/catalog validation and native wire-ID checks. Rebuild and restart both client and bridge; no save deletion or texture reimport is necessary for this fix.
+
 
 1. Extract the entire GitHub build package. On Windows open `CubeFusion.exe`; on Linux run `./CubeFusion` or `./Start-CubeFusion.sh`. The runtime and patched client are bundled. No Java or compiler needed.
 2. To use actual Minecraft textures, copy your local `client.jar` next to the launcher before opening it, or select it under **Appearance → Import Java 1.8 resource pack**. The imported pack persists locally. Do not upload the JAR or imported assets into the public repository.

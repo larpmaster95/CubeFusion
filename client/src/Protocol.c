@@ -1908,10 +1908,24 @@ static void BlockDefs_DefineBlockCommonEnd(cc_uint8* data, cc_uint8 shape, Block
 	Blocks.FogCol[block]     = PackedCol_Make(data[2], data[3], data[4], 255);
 }
 
-static void BlockDefs_DefineBlock(cc_uint8* data) {
-	BlockID block = BlockDefs_DefineBlockCommonStart(&data, false);
+/* Do not allow ReadBlock's modulo conversion to alias an invalid custom
+   definition onto another block (especially ID 0 / air). */
+static cc_bool BlockDefs_ValidWireID(const cc_uint8* data) {
+ int id = data[0];
+#ifdef EXTENDED_BLOCKS
+ if (IsSupported(extBlocks_Ext)) id = Mem_ReadU16_BE(data);
+#endif
+ if (id >= BLOCK_COUNT) return false;
+ if (id == BLOCK_AIR && IsSupported(fusionInventory_Ext)) return false;
+ return true;
+}
 
-	cc_uint8 shape = *data++;
+static void BlockDefs_DefineBlock(cc_uint8* data) {
+	BlockID block;
+	cc_uint8 shape;
+	if (!BlockDefs_ValidWireID(data)) return;
+	block = BlockDefs_DefineBlockCommonStart(&data, false);
+	shape = *data++;
 	if (shape > 0 && shape <= 16) {
 		Blocks.MaxBB[block].y = shape / 16.0f;
 	}
@@ -1924,6 +1938,7 @@ static void BlockDefs_UndefineBlock(cc_uint8* data) {
 	BlockID block;
 	cc_bool didBlockLight;
 
+	if (!BlockDefs_ValidWireID(data)) return;
 	ReadBlock(data, block);
 	didBlockLight = Blocks.BlocksLight[block];
 
@@ -1933,7 +1948,9 @@ static void BlockDefs_UndefineBlock(cc_uint8* data) {
 
 static void BlockDefs_DefineBlockExt(cc_uint8* data) {
 	Vec3 minBB, maxBB;
-	BlockID block = BlockDefs_DefineBlockCommonStart(&data, 
+	BlockID block;
+	if (!BlockDefs_ValidWireID(data)) return;
+	block = BlockDefs_DefineBlockCommonStart(&data, 
 						blockDefsExt_Ext.serverVersion >= 2);
 
 	minBB.x = (cc_int8)(*data++) / 16.0f;

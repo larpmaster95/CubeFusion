@@ -1,4 +1,9 @@
-# CubeFusion 0.8.0 — PvP Update
+# CubeFusion 0.8.1 — PvP Air/Block ID Hotfix
+
+**0.8.1 hotfix:** ClassiCube 1.4.0 accepts IDs 0–767. The PvP catalogue accidentally sent IDs 768–783, and the CPE parser wrapped 768 to air (0), defining air as a dark-oak fence gate. Reassigned all 16 overflow IDs to unused slots, kept 767 definitions, and added bridge/catalog validation and native wire-ID checks. Rebuild and restart both client and bridge; no save deletion or texture reimport is necessary for this fix.
+
+**0.8.1 validation:** 44/44 Node tests in each decoder mode, native CPE wire-ID guard, C mesh and chunk tests, and Linux terminal/software renderer compile and link. Desktop GPU builds and live multiplayer not tested.
+
 
 Two worlds, one engine. Experimental Minecraft Java 1.8–1.8.9 compatibility client using the supplied ClassiCube 1.4.0 native C engine, a local Node.js Java protocol bridge and Microsoft authentication. No Java runtime or separate Minecraft game process is used. Classic mode remains available.
 

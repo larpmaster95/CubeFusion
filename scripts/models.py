@@ -2,6 +2,8 @@
 import json,pathlib
 root=pathlib.Path(__file__).resolve().parents[1]
 c=json.loads((root/'assets/catalog.json').read_text())['blocks']
+assert len({b['id'] for b in c})==len(c), 'Duplicate palette ID'
+assert all(1<=b['id']<=767 and b['mc']!=0 for b in c), 'Invalid palette ID (0 is reserved for air; max 767)'
 keys={'BED_FOOT':'Bed Foot','BED_HEAD':'Bed Head','FENCE':'Fence','BARS':'Iron Bars','PANE':'Glass Pane','OAK_UPPER':'Oak Door Upper','IRON_UPPER':'Iron Door Upper'}
 lines=['/* Generated from assets/catalog.json by scripts/models.py. */','#ifndef FUSION_MODELS_H','#define FUSION_MODELS_H']
 for k,v in keys.items():
