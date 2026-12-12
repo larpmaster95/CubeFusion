@@ -1,3 +1,26 @@
+# CubeFusion 0.13.0 — ARCHIVE
+
+A native ClassiCube-derived Java 1.8.9 compatibility client. This release extends NEXUS 0.12.0's resource handling and menus. The engine is C; the network bridge and original local simulation are JavaScript. No Java runtime is required.
+
+## What changed
+
+- **Complete local resource preservation:** importing your own `client.jar` stores all supported non-executable resources, including model JSON, blockstates, PNGs, font metadata, language files, shader source, text files, animation metadata and pack artwork in `fusion-java-assets.zip`, with a SHA-256 manifest. This inner archive avoids basename collisions in ClassiCube's texture loader. The source JAR and extracted resources are NOT included in this GitHub package. The converter rejects unsafe paths, duplicate entries and excessive sizes; it never executes imported classes or shaders. The actual supplied JAR contained 3,085 resources under `assets/minecraft/` plus `pack.png`; every byte of those 3,086 entries was preserved locally. It contained no OGG audio. Archive preservation is not equivalent to rendering/executing every resource.
+- **Minecraft-mode main menu:** choose Minecraft Main Menu on the Play tab. A separate launcher window uses a scrolling projection of the locally imported six-face panorama, the title sprite, and the widget button textures. Singleplayer opens the existing world workflow; Multiplayer opens a real saved-server/address selection window; account/options, resource packs and return buttons route to the launcher. Original fallback artwork is used without a JAR. The main menu is part of the desktop launcher, not a native C title screen. The old ClassiCube launch flow is unchanged.
+- **Native container layouts:** dispenser/dropper, hopper, brewing stand, enchanting table, anvil, villager, beacon and horse inventory textures and protocol slot positions. Unknown slot counts retain the generic inventory. Standard slot clicks remain server-authoritative. The enchanting table accepts one of three server-advertised choices and forwards protocol-47 enchant_item; only valid active offers are enabled. The GUI does not implement all special actions (anvil name input, villager trade selection, beacon power selection, animated horse preview, full brewing progress or full offline equivalents). Layout coverage is not a claim that all container gameplay exists.
+- **Weather artwork:** native clouds, rain and snow loaders now consume the corresponding local Java textures. Existing model baking, item icons, skin/cape/head/banner support, font conversion, HUD, continuous chunks, local mobs, redstone and movement paths remain intact.
+
+## Build & launch
+
+Replace your repository with this source tree, including `.github/workflows/ci.yml` and `client/`. Run **Actions → Build CubeFusion (Windows and Linux)**. Extract the appropriate packaged artifact. Start `CubeFusion.exe` on Windows or `./CubeFusion` on Linux. Import your own `client.jar` in Appearance (or place it beside the launcher before its first startup). The new pack cache is `~/.cubefusion/appearance-0.13.zip`; older packs, worlds and authentication caches are retained. Click **Minecraft Main Menu**. Accept the local in-game resource pack prompt and restart Java mode after changing packs. No local compiler is required.
+
+## Tests and limitations
+
+78 Node tests passed in each decoder mode; the native decoder binary was reused from 0.12 because its source is unchanged. Four archive/import tests and one native container layout harness passed. The entire C engine compiled and linked on Linux with its terminal/software renderer (the local environment required linking versioned Xi/GL libraries). A Linux Xvfb smoke test opened the launcher, panorama and server selector. JAR import resolved all 315 catalogue texture slots and verified all 3,086 archived resources against the original bytes. Actual Windows/Linux GPU builds, live server menus and Microsoft login are unverified. Github CI adds tests for the new importer and layout code. No proprietary assets are bundled. Full model/animation/Unicode/GUI/physics/gameplay parity and shader execution are not implemented. Archived assets are not automatically usable until an engine path consumes them.
+
+---
+
+## Previous release documentation
+
 # CubeFusion 0.12.0 — NEXUS (Models, Mobs and Redstone)
 
 An experimental native ClassiCube / Minecraft Java 1.8.9 protocol-47 compatibility client. This update builds on 0.11.0, not on Minecraft source. The renderer and movement path are C; the network translation and original offline simulation are JavaScript. No Java runtime is required, and no Minecraft JAR or extracted assets are distributed.

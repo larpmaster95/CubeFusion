@@ -1,3 +1,9 @@
+# 0.13 ARCHIVE quick start
+
+Import your own Minecraft JAR again in Appearance. The new cache preserves the complete local asset archive and adds new container and weather textures. Open **Minecraft Main Menu** on Play to use the imported title-screen panorama and server selector. Existing worlds, accounts and packs are retained. Rebuild via the GitHub Actions workflow. The eight new native layouts support basic server inventory operations, not all specialized gameplay.
+
+---
+
 # Running CubeFusion 0.12.0 — NEXUS
 
 1. Replace the GitHub repository with the entire source ZIP and run **Actions → Build CubeFusion (Windows and Linux)**.

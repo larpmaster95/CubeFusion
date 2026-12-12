@@ -2,6 +2,7 @@
 #include "Fusion.h"
 #include "FusionDecor.h"
 #include "FusionBaked.h"
+#include "FusionContainers.h"
 #include "MapRenderer.h"
 #include "Stream.h"
 #include "FusionChunks.h"
@@ -45,7 +46,7 @@ static cc_bool creativeView, shown, suppressClose, released, panelDirty, hudDirt
 cc_bool Fusion_Ready, Fusion_Models, Fusion_Sneaking;
 static cc_bool freshLeft,freshRight,usedEntityLeft,usedEntityRight;
 static int moveFlags,xpLevel,xpBar,armorPoints;
-static int furnaceValues[4],digProgress,airTicks=300;
+static int furnaceValues[10],digProgress,airTicks=300;
 static float effectSpeed=1.0f,effectJump=0.42f;
 static Vec3 knockback, explosion;static cc_bool knockbackPending;
 static struct Screen screen,deathScreen;
@@ -56,6 +57,8 @@ static struct Texture panel, hud, cursorTex, sidebar;
 static char sidebarLines[16][64], sidebarIncoming[16][64];
 static int sidebarCount;static cc_bool sidebarDirty=true;
 static struct Bitmap itemAtlas, javaWidgets, javaIcons, javaInventory, javaCrafting, javaChest, javaFurnace;
+static struct Bitmap extraGui[8];
+static struct FusionContainerLayout extraLayout;
 static struct FontDesc font;
 static cc_bool fontReady;
 static int panelX,panelY,panelW,panelH,cellW,cellH,visibleRows;
@@ -94,7 +97,7 @@ void Fusion_Packet(cc_uint8* p) {
  case 9:if(Fusion_Ready){knockback.x=(cc_int16)((p[1]<<8)|p[2])/8000.0f;knockback.y=(cc_int16)((p[3]<<8)|p[4])/8000.0f;knockback.z=(cc_int16)((p[5]<<8)|p[6])/8000.0f;knockbackPending=true;}break;
  case 51:if(idx<16){int j;for(j=0;j<60&&p[2+j];j++)sidebarIncoming[idx][j]=p[2+j];sidebarIncoming[idx][j]=0;}break;
  case 52:sidebarCount=min(16,idx);Mem_Copy(sidebarLines,sidebarIncoming,sizeof(sidebarLines));sidebarDirty=true;break;
- case 57:if(state.window&&p[1]==state.window&&p[2]<4){furnaceValues[p[2]]=(p[3]<<8)|p[4];panelDirty=true;}break;
+ case 57:if(state.window&&p[1]==state.window&&p[2]<10){furnaceValues[p[2]]=(p[3]<<8)|p[4];panelDirty=true;}break;
  case 58:digProgress=min(100,p[1]);break;
  case 59:airTicks=min(300,(p[1]<<8)|p[2]);hudDirty=true;break;
  case 56:effectSpeed=((p[1]<<8)|p[2])/1000.0f;effectJump=((p[3]<<8)|p[4])/1000.0f;break;
@@ -129,7 +132,7 @@ static void BakedModels(struct Stream* stream,const cc_string* name) {
 }
 static struct TextureEntry bakedEntry={"fusion-models.bin",BakedModels};
 static void FreeBitmap(struct Bitmap* bmp){Mem_Free(bmp->scan0);bmp->scan0=NULL;}
-void Fusion_FreeTextures(void){ClearBaked();FreeBitmap(&itemAtlas);FreeBitmap(&javaWidgets);FreeBitmap(&javaIcons);FreeBitmap(&javaInventory);FreeBitmap(&javaCrafting);FreeBitmap(&javaChest);FreeBitmap(&javaFurnace);Fusion_AtlasChanged();}
+void Fusion_FreeTextures(void){int i;for(i=0;i<8;i++)FreeBitmap(&extraGui[i]);ClearBaked();FreeBitmap(&itemAtlas);FreeBitmap(&javaWidgets);FreeBitmap(&javaIcons);FreeBitmap(&javaInventory);FreeBitmap(&javaCrafting);FreeBitmap(&javaChest);FreeBitmap(&javaFurnace);Fusion_AtlasChanged();}
 static void LoadBitmap(struct Bitmap* dest,struct Stream* stream,int w,int h){struct Bitmap bmp;if(Png_Decode(&bmp,stream))return;if(bmp.width!=w||bmp.height!=h){Mem_Free(bmp.scan0);return;}FreeBitmap(dest);*dest=bmp;Fusion_AtlasChanged();}
 static void ItemsPng(struct Stream* stream,const cc_string* name){LoadBitmap(&itemAtlas,stream,512,256);}
 static void WidgetsPng(struct Stream* stream,const cc_string* name){LoadBitmap(&javaWidgets,stream,256,256);}
@@ -138,9 +141,25 @@ static void InventoryPng(struct Stream* stream,const cc_string* name){LoadBitmap
 static void CraftingPng(struct Stream* stream,const cc_string* name){LoadBitmap(&javaCrafting,stream,256,256);}
 static void ChestPng(struct Stream* stream,const cc_string* name){LoadBitmap(&javaChest,stream,256,256);}
 static void FurnacePng(struct Stream* stream,const cc_string* name){LoadBitmap(&javaFurnace,stream,256,256);}
+static void ExtraGui0(struct Stream* stream,const cc_string* name){LoadBitmap(&extraGui[0],stream,256,256);}
+static struct TextureEntry extraGuiEntry0={"fusion-dispenser.png",ExtraGui0};
+static void ExtraGui1(struct Stream* stream,const cc_string* name){LoadBitmap(&extraGui[1],stream,256,256);}
+static struct TextureEntry extraGuiEntry1={"fusion-hopper.png",ExtraGui1};
+static void ExtraGui2(struct Stream* stream,const cc_string* name){LoadBitmap(&extraGui[2],stream,256,256);}
+static struct TextureEntry extraGuiEntry2={"fusion-brewing_stand.png",ExtraGui2};
+static void ExtraGui3(struct Stream* stream,const cc_string* name){LoadBitmap(&extraGui[3],stream,256,256);}
+static struct TextureEntry extraGuiEntry3={"fusion-enchanting_table.png",ExtraGui3};
+static void ExtraGui4(struct Stream* stream,const cc_string* name){LoadBitmap(&extraGui[4],stream,256,256);}
+static struct TextureEntry extraGuiEntry4={"fusion-anvil.png",ExtraGui4};
+static void ExtraGui5(struct Stream* stream,const cc_string* name){LoadBitmap(&extraGui[5],stream,256,256);}
+static struct TextureEntry extraGuiEntry5={"fusion-villager.png",ExtraGui5};
+static void ExtraGui6(struct Stream* stream,const cc_string* name){LoadBitmap(&extraGui[6],stream,256,256);}
+static struct TextureEntry extraGuiEntry6={"fusion-beacon.png",ExtraGui6};
+static void ExtraGui7(struct Stream* stream,const cc_string* name){LoadBitmap(&extraGui[7],stream,256,256);}
+static struct TextureEntry extraGuiEntry7={"fusion-horse.png",ExtraGui7};
 static struct TextureEntry furnaceEntry={"fusion-furnace.png",FurnacePng};
 static struct TextureEntry itemsEntry={"fusion-items.png",ItemsPng}, widgetsEntry={"fusion-widgets.png",WidgetsPng}, iconsEntry={"fusion-icons.png",IconsPng}, invEntry={"fusion-inventory.png",InventoryPng}, craftEntry={"fusion-crafting.png",CraftingPng}, chestEntry={"fusion-chest.png",ChestPng};
-void Fusion_RegisterTextures(void){TextureEntry_Register(&bakedEntry);TextureEntry_Register(&itemsEntry);TextureEntry_Register(&widgetsEntry);TextureEntry_Register(&iconsEntry);TextureEntry_Register(&invEntry);TextureEntry_Register(&craftEntry);TextureEntry_Register(&chestEntry);TextureEntry_Register(&furnaceEntry);}
+void Fusion_RegisterTextures(void){TextureEntry_Register(&bakedEntry);TextureEntry_Register(&itemsEntry);TextureEntry_Register(&widgetsEntry);TextureEntry_Register(&iconsEntry);TextureEntry_Register(&invEntry);TextureEntry_Register(&craftEntry);TextureEntry_Register(&chestEntry);TextureEntry_Register(&furnaceEntry);TextureEntry_Register(&extraGuiEntry0);TextureEntry_Register(&extraGuiEntry1);TextureEntry_Register(&extraGuiEntry2);TextureEntry_Register(&extraGuiEntry3);TextureEntry_Register(&extraGuiEntry4);TextureEntry_Register(&extraGuiEntry5);TextureEntry_Register(&extraGuiEntry6);TextureEntry_Register(&extraGuiEntry7);}
 static void Blit(struct Context2D* ctx,struct Bitmap* bmp,int sx,int sy,int w,int h,int dx,int dy,int scale){int x,y,xx,yy;BitmapCol color;if(!bmp->scan0||sx<0||sy<0||sx+w>bmp->width||sy+h>bmp->height)return;for(y=0;y<h*scale;y++){yy=dy+y;if(yy<0||yy>=ctx->height)continue;for(x=0;x<w*scale;x++){xx=dx+x;if(xx<0||xx>=ctx->width)continue;color=Bitmap_GetPixel(bmp,sx+x/scale,sy+y/scale);if(BitmapCol_A(color))Bitmap_GetPixel(&ctx->bmp,xx,yy)=color;}}}
 static void IconFace(struct Context2D* ctx,BlockID b,int face,int x,int y,int size,float ox,float oy,float ux,float uy,float vx,float vy,int shade){
  int i,j,tx,ty,ts=Atlas2D.TileSize;float px,py,u,v,det=ux*vy-uy*vx;BitmapCol col;TextureLoc loc=Block_Tex(b,face);tx=Atlas2D_TileX(loc)*ts;ty=Atlas2D_TileY(loc)*ts;
@@ -164,18 +183,21 @@ static void DrawNumber(struct Context2D* ctx,const char* prefix,int val,int x,in
 static int ItemCount(void){return creativeView?creativeCount:state.count;}
 static void SlotPos(int i,int x,int y){if(i<MAX_SLOTS){slotX[i]=x*uiScale;slotY[i]=y*uiScale;}}
 static void Layout(void* obj) {
- int i,j,rows,n=ItemCount(),h;
+ int i,j,rows,n=ItemCount(),h,w=176,x,y;
  for(i=0;i<MAX_SLOTS;i++)slotX[i]=slotY[i]=-1;
  panelKind=creativeView?3:!state.window?1:state.kind==1?2:state.kind==2?4:state.kind==3?5:0;
+ if(!creativeView&&state.window&&Fusion_ContainerLayout(state.kind,n,&extraLayout))panelKind=state.kind+2;
  rows=max(1,(n+8)/9);if(panelKind==4)rows=max(1,min(6,(n-36)/9));
  h=panelKind==1||panelKind==2||panelKind==5?166:panelKind==4?114+18*rows:panelKind==3?130:min(220,50+18*rows);
- uiScale=(Window_Main.Width>=360&&Window_Main.Height>=h*2+16)?2:1;
- panelW=176*uiScale;panelH=h*uiScale;panelX=(Window_Main.Width-panelW)/2;panelY=(Window_Main.Height-panelH)/2;cellW=cellH=18*uiScale;
+ if(panelKind>=6){w=extraLayout.w;h=extraLayout.h;}
+ uiScale=(Window_Main.Width>=w*2+8&&Window_Main.Height>=h*2+16)?2:1;
+ panelW=w*uiScale;panelH=h*uiScale;panelX=(Window_Main.Width-panelW)/2;panelY=(Window_Main.Height-panelH)/2;cellW=cellH=18*uiScale;
  visibleRows=panelKind==3?5:max(1,(h-45)/18);
  if(panelKind==1){SlotPos(0,144,36);for(i=0;i<4;i++){SlotPos(1+i,88+(i%2)*18,26+(i/2)*18);SlotPos(5+i,8,8+18*i);}for(i=9;i<36;i++)SlotPos(i,8+((i-9)%9)*18,84+((i-9)/9)*18);for(i=36;i<45;i++)SlotPos(i,8+(i-36)*18,142);}
  else if(panelKind==2){SlotPos(0,124,35);for(i=1;i<10;i++)SlotPos(i,30+((i-1)%3)*18,17+((i-1)/3)*18);for(i=10;i<37;i++)SlotPos(i,8+((i-10)%9)*18,84+((i-10)/9)*18);for(i=37;i<46;i++)SlotPos(i,8+(i-37)*18,142);}
  else if(panelKind==5){SlotPos(0,56,17);SlotPos(1,56,53);SlotPos(2,116,35);for(i=3;i<30;i++)SlotPos(i,8+((i-3)%9)*18,84+((i-3)/9)*18);for(i=30;i<39;i++)SlotPos(i,8+(i-30)*18,142);}
  else if(panelKind==4){int base=max(0,n-36);for(i=0;i<base;i++)SlotPos(i,8+(i%9)*18,18+(i/9)*18);for(j=0;j<27;j++)SlotPos(base+j,8+(j%9)*18,31+rows*18+(j/9)*18);for(j=0;j<9;j++)SlotPos(base+27+j,8+j*18,89+rows*18);}
+ else if(panelKind>=6){for(i=0;i<n;i++){Fusion_ContainerSlot(state.kind,&extraLayout,i,&x,&y);SlotPos(i,x,y);}}
  else {scrollRow=min(scrollRow,max(0,rows-visibleRows));for(i=0;i<visibleRows*9;i++){j=i+scrollRow*9;if(j<n)SlotPos(j,8+(i%9)*18,22+(i/9)*18);}}
  panelDirty=true;
 }
@@ -188,9 +210,11 @@ static void BuildPanel(void) {
  if(panelKind==2&&javaCrafting.scan0){Blit(&ctx,&javaCrafting,0,0,176,166,0,0,s);textured=true;}
  if(panelKind==5&&javaFurnace.scan0){Blit(&ctx,&javaFurnace,0,0,176,166,0,0,s);textured=true;}
  if(panelKind==4&&javaChest.scan0){rows=max(1,min(6,(state.count-36)/9));Blit(&ctx,&javaChest,0,0,176,17+18*rows,0,0,s);Blit(&ctx,&javaChest,0,126,176,96,0,(17+18*rows)*s,s);textured=true;}
+ if(panelKind>=6&&extraGui[state.kind-4].scan0){Blit(&ctx,&extraGui[state.kind-4],0,0,extraLayout.w,extraLayout.h,0,0,s);textured=true;}
+ if(panelKind==9&&state.kind==7){for(i=0;i<3;i++){int yy=(14+19*i)*s;if(!textured)Context2D_Clear(&ctx,BitmapCol_Make(110,95,62,255),60*s,yy,106*s,18*s);DrawNumber(&ctx,furnaceValues[i]>0?"Level ":"- ",furnaceValues[i],82*s,yy+4*s,78*s);}}
  if(panelKind==5){int flame=furnaceValues[1]>0?min(14,14*furnaceValues[0]/furnaceValues[1]):0,arrow=furnaceValues[3]>0?min(24,24*furnaceValues[2]/furnaceValues[3]):0;if(javaFurnace.scan0){if(flame)Blit(&ctx,&javaFurnace,176,14-flame,14,flame,56*s,(36+14-flame)*s,s);if(arrow)Blit(&ctx,&javaFurnace,176,14,arrow,17,79*s,34*s,s);}else{Context2D_Clear(&ctx,BitmapCol_Make(75,75,75,255),56*s,36*s,14*s,14*s);if(flame)Context2D_Clear(&ctx,BitmapCol_Make(240,135,30,255),56*s,(50-flame)*s,14*s,flame*s);Context2D_Clear(&ctx,BitmapCol_Make(90,90,90,255),79*s,40*s,24*s,5*s);if(arrow)Context2D_Clear(&ctx,BitmapCol_Make(225,225,225,255),79*s,40*s,arrow*s,5*s);}}
  for(i=0;i<ItemCount();i++){x=slotX[i];y=slotY[i];if(x<0||y<0||y+17*s>panelH)continue;it=creativeView?&creative[i]:&state.slots[i];if(!textured)SlotBackground(&ctx,x,y,s);if(i==hoverSlot)Context2D_Clear(&ctx,BitmapCol_Make(191,191,191,255),x,y,16*s,16*s);if(it->count){if(!DrawIcon(&ctx,it,x,y,16*s))DrawNumber(&ctx,"",it->id,x,y+2*s,16*s);if(it->count>1)DrawNumber(&ctx,"",it->count,x+5*s,y+8*s,12*s);}}
- if(panelKind==5){DrawLabel(&ctx,"Furnace",8*s,4*s,160*s);DrawLabel(&ctx,"Inventory",8*s,73*s,160*s);}else if(panelKind==1){DrawLabel(&ctx,"Crafting",89*s,8*s,76*s);DrawLabel(&ctx,"Inventory",8*s,73*s,160*s);}else if(panelKind==2){DrawLabel(&ctx,"Crafting",8*s,4*s,160*s);DrawLabel(&ctx,"Inventory",8*s,73*s,160*s);}else if(panelKind==4){DrawLabel(&ctx,"Container",8*s,4*s,160*s);}else{DrawLabel(&ctx,creativeView?"Creative catalogue":state.title,8*s,5*s,160*s);}
+ if(panelKind>=6){DrawLabel(&ctx,state.title,8*s,4*s,(extraLayout.w-16)*s);DrawLabel(&ctx,"Inventory",extraLayout.invX*s,(extraLayout.invY-11)*s,160*s);}else if(panelKind==5){DrawLabel(&ctx,"Furnace",8*s,4*s,160*s);DrawLabel(&ctx,"Inventory",8*s,73*s,160*s);}else if(panelKind==1){DrawLabel(&ctx,"Crafting",89*s,8*s,76*s);DrawLabel(&ctx,"Inventory",8*s,73*s,160*s);}else if(panelKind==2){DrawLabel(&ctx,"Crafting",8*s,4*s,160*s);DrawLabel(&ctx,"Inventory",8*s,73*s,160*s);}else if(panelKind==4){DrawLabel(&ctx,"Container",8*s,4*s,160*s);}else{DrawLabel(&ctx,creativeView?"Creative catalogue":state.title,8*s,5*s,160*s);}
  if(panelKind==3||panelKind==0){String_InitArray_NT(text,buf);if(creativeView){String_AppendConst(&text,"Page ");String_AppendInt(&text,page+1);String_AppendConst(&text,"/");String_AppendInt(&text,pages);}else String_AppendConst(&text,"Inventory");text.buffer[text.length]=0;DrawLabel(&ctx,buf,8*s,panelH-16*s,160*s);}
  Context2D_MakeTexture(&panel,&ctx);Context2D_Free(&ctx);panel.x=panelX;panel.y=panelY;
  Gfx_DeleteTexture(&cursorTex.ID);
@@ -211,8 +235,8 @@ static int Key(void* obj,int key,struct InputDevice* dev){if(key==CCMOUSE_R){Cli
 static void KeyUp(void* obj,int key,struct InputDevice* dev){if(key==CCKEY_E||InputBind_Claims(BIND_INVENTORY,key,dev))released=true;}
 static int At(int x,int y){int i;x-=panelX;y-=panelY;for(i=0;i<ItemCount();i++)if(slotX[i]>=0&&x>=slotX[i]-uiScale&&x<slotX[i]+17*uiScale&&y>=slotY[i]-uiScale&&y<slotY[i]+17*uiScale)return i;return -1;}
 static int Move(void* obj,int id,int x,int y){int i=At(x,y);if(i>=ItemCount())i=-1;if(i!=hoverSlot){hoverSlot=i;panelDirty=true;}return true;}
-static int Click(void* obj,int id,int x,int y){int i=At(x,y);struct FItem* it;if(i<0||i>=ItemCount()){if(!creativeView&&!state.pending&&state.cursor.count&&(x<panelX||x>=panelX+panelW||y<panelY||y>=panelY+panelH)){state.pending=true;Send(33,state.window,255,Input.Pressed[CCMOUSE_R]?1:0,0,0,0);}return TOUCH_TYPE_GUI;}if(creativeView){it=&creative[i];if(it->count)Send(19,0,it->id>>8,it->id,it->damage>>8,it->damage,Input_IsShiftPressed()?1:64);}else if(!state.pending){state.pending=true;panelDirty=true;if(Input_IsShiftPressed())Send(33,state.window,i,Input.Pressed[CCMOUSE_R]?1:0,1,0,0);else Send(17,state.window,i,Input.Pressed[CCMOUSE_R]?1:0,0,0,0);}return TOUCH_TYPE_GUI;}
-static int Scroll(void* obj,float delta){if(panelKind==1||panelKind==2||panelKind==4||panelKind==5)return true;scrollRow=max(0,min(max(0,(ItemCount()+8)/9-visibleRows),scrollRow+(delta>0?-1:1)));panelDirty=true;return true;}
+static int Click(void* obj,int id,int x,int y){int i=At(x,y);struct FItem* it;if(panelKind==9&&state.kind==7&&!state.pending&&!Input.Pressed[CCMOUSE_R]){int xx=(x-panelX)/uiScale,yy=(y-panelY)/uiScale;if(xx>=60&&xx<168&&yy>=14&&yy<71){int option=(yy-14)/19;if(furnaceValues[option]>0)Send(34,state.window,option,0,0,0,0);return TOUCH_TYPE_GUI;}}if(i<0||i>=ItemCount()){if(!creativeView&&!state.pending&&state.cursor.count&&(x<panelX||x>=panelX+panelW||y<panelY||y>=panelY+panelH)){state.pending=true;Send(33,state.window,255,Input.Pressed[CCMOUSE_R]?1:0,0,0,0);}return TOUCH_TYPE_GUI;}if(creativeView){it=&creative[i];if(it->count)Send(19,0,it->id>>8,it->id,it->damage>>8,it->damage,Input_IsShiftPressed()?1:64);}else if(!state.pending){state.pending=true;panelDirty=true;if(Input_IsShiftPressed())Send(33,state.window,i,Input.Pressed[CCMOUSE_R]?1:0,1,0,0);else Send(17,state.window,i,Input.Pressed[CCMOUSE_R]?1:0,0,0,0);}return TOUCH_TYPE_GUI;}
+static int Scroll(void* obj,float delta){if(panelKind==1||panelKind==2||panelKind==4||panelKind>=5)return true;scrollRow=max(0,min(max(0,(ItemCount()+8)/9-visibleRows),scrollRow+(delta>0?-1:1)));panelDirty=true;return true;}
 static int Pad(void* obj,struct PadAxisUpdate* upd){return false;}
 static const struct ScreenVTABLE vtable={Init,Screen_NullUpdate,Free,Render,Screen_NullFunc,Key,KeyUp,Screen_TKeyPress,Screen_TText,Click,Screen_PointerUp,Move,Scroll,Layout,Lost,Recreated,Pad};
 void Fusion_ShowInventory(void){if(!Fusion_Ready||shown||state.hp==0)return;Fusion_CancelDig();Fusion_EndUse();if(!state.window)Send(31,0,0,0,0,0,0);screen.VTABLE=&vtable;screen.grabsInput=true;screen.closable=true;screen.blocksWorld=false;creativeView=false;scrollRow=0;Gui_Add(&screen,GUI_PRIORITY_INVENTORY);}

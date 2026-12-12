@@ -14,7 +14,7 @@ class Inventory{
  items(p){this.revision++;this.windows.set(p.windowId,p.items.slice());if(p.windowId===this.window&&this.window&&p.items.length>=36){const tail=p.items.slice(-36);for(let i=0;i<36;i++)this.slots[9+i]=tail[i];}this.changed();}
  set(p){this.revision++;if((p.windowId===-1||p.windowId===255)&&p.slot===-1)this.cursor=wire(p.item);else if(p.slot>=0){const w=this.windows.get(p.windowId);if(w){w[p.slot]=p.item;if(p.windowId===this.window&&this.window&&w.length>=36&&p.slot>=w.length-36)this.slots[9+p.slot-(w.length-36)]=p.item;}}this.changed();}
  openPlayer(){if(!this.window){this.write('client_command',{payload:2});this.changed();}}
- resultSlot(slot){return slot===2&&this.kind==='minecraft:furnace'||slot===0&&(this.window===0||this.kind==='minecraft:crafting_table'||this.kind==='minecraft:crafting');}
+ resultSlot(slot){return slot===2&&['minecraft:furnace','minecraft:anvil','minecraft:villager'].includes(this.kind)||slot===0&&(this.window===0||this.kind==='minecraft:crafting_table'||this.kind==='minecraft:crafting');}
  click(slot,button=0){const slots=this.windows.get(this.window);if(!slots||!Number.isInteger(slot)||slot<0||slot>=slots.length||this.pending||![0,1].includes(button))return false;
  const item=wire(slots[slot]),cursor=wire(this.cursor),action=this.action=(this.action+1)&32767;this.pending={windowId:this.window,action,slot,item,cursor,button,revision:this.revision};
  // Predict ordinary pickup/split/merge. Server's slot/cursor packets override prediction.

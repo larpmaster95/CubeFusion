@@ -127,7 +127,7 @@ class Session{
  case 'held_item_slot':this.held=p.slot;this.syncInventory();break;
  case 'open_window':this.inv.open(p);if(!this.nativeUI())this.say('Container opened. Use the launcher Inventory panel.');break;
  case 'close_window':this.inv.close(false);break;
- case 'craft_progress_bar':if(p.windowId===this.inv.window&&this.inv.kind==='minecraft:furnace'&&Number.isInteger(p.property)&&p.property>=0&&p.property<=3){this.inv.properties[p.property]=Math.max(0,Math.min(32767,p.value|0));if(this.nativeUI())this.send(N.packet(57,b=>{b[1]=p.windowId;b[2]=p.property;b.writeUInt16BE(this.inv.properties[p.property],3);}));}break;
+ case 'craft_progress_bar':if(p.windowId===this.inv.window&&['minecraft:furnace','minecraft:brewing_stand','minecraft:enchanting_table','minecraft:anvil','minecraft:beacon'].includes(this.inv.kind)&&Number.isInteger(p.property)&&p.property>=0&&p.property<=9){this.inv.properties[p.property]=Math.max(0,Math.min(32767,p.value|0));if(this.nativeUI())this.send(N.packet(57,b=>{b[1]=p.windowId;b[2]=p.property;b.writeUInt16BE(this.inv.properties[p.property],3);}));}break;
  case 'transaction':this.inv.transaction(p);break;
  case 'resource_pack_send':this.write('resource_pack_receive',{hash:p.hash,result:1});this.say('Server resource pack declined: not supported.');break;
  }}

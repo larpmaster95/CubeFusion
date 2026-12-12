@@ -1,6 +1,6 @@
 {
   "name": "cubefusion",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "private": true,
   "description": "Experimental ClassiCube / Java 1.8 compatibility client",
   "scripts": {

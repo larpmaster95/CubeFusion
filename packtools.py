@@ -2,6 +2,7 @@
 import io,json,pathlib,random,zipfile,hashlib
 from PIL import Image,ImageDraw,ImageColor
 from modelbake import compile_models
+from assetvault import archive_resources
 BASE=pathlib.Path(__file__).resolve().parent
 COLORS={'white':'#dededc','orange':'#da782a','magenta':'#bb4da8','light_blue':'#62acd9','yellow':'#d8bd34','lime':'#72af30','pink':'#dc82a4','gray':'#42474b','silver':'#90928c','cyan':'#36888c','purple':'#8250ad','blue':'#414da5','brown':'#6b4933','green':'#506c2e','red':'#a43837','black':'#24262a'}
 def base_color(n):
@@ -93,7 +94,7 @@ def item_atlas(z):
 
 def gui_images(z):
     # Minecraft's supplied 256x256 sprite sheets are retained only in a user's local pack.
-    mapping={'fusion-widgets.png':'gui/widgets','fusion-icons.png':'gui/icons','fusion-inventory.png':'gui/container/inventory','fusion-crafting.png':'gui/container/crafting_table','fusion-chest.png':'gui/container/generic_54','fusion-furnace.png':'gui/container/furnace'}
+    mapping={'fusion-widgets.png':'gui/widgets','fusion-icons.png':'gui/icons','fusion-inventory.png':'gui/container/inventory','fusion-crafting.png':'gui/container/crafting_table','fusion-chest.png':'gui/container/generic_54','fusion-furnace.png':'gui/container/furnace',**{'fusion-'+n+'.png':'gui/container/'+n for n in ('dispenser','hopper','brewing_stand','enchanting_table','anvil','villager','beacon','horse')}}
     for dest,src in mapping.items():
         im=read_png(z,src)
         if im is None:continue
@@ -172,6 +173,12 @@ def banner_masks(z):
         masks[pathlib.PurePosixPath(name).stem]=base64.b64encode(im.getchannel('A').tobytes()).decode('ascii')
     return masks
 
+def environment_images(z):
+    for name in ('clouds','rain','snow'):
+        im=read_png(z,'environment/'+name)
+        if im is None:continue
+        b=io.BytesIO();im.save(b,format='PNG');yield name+'.png',b.getvalue()
+
 def convert(catalog_path,output,source=None,size=16):
     cat=json.loads(pathlib.Path(catalog_path).read_text());atlas=Image.new('RGBA',(size*16,size*(32 if len(cat['tiles'])>256 else 16)));found=0
     z=zipfile.ZipFile(source) if source else None
@@ -193,6 +200,7 @@ def convert(catalog_path,output,source=None,size=16):
         if source and not found and not item_found:raise ValueError('No supported Java 1.8 textures found in this ZIP/JAR')
         buf=io.BytesIO();atlas.save(buf,format='PNG');output=pathlib.Path(output);output.parent.mkdir(parents=True,exist_ok=True)
         item_buf=io.BytesIO();items.save(item_buf,format='PNG')
+        vault,manifest=archive_resources(z)
         with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as out:
             out.writestr('terrain.png',buf.getvalue());out.writestr('fusion-items.png',item_buf.getvalue())
             if baked:out.writestr('fusion-models.bin',baked)
@@ -203,6 +211,10 @@ def convert(catalog_path,output,source=None,size=16):
             if anim:out.writestr('animations.png',anim[0]);out.writestr('animations.txt',anim[1])
             out.writestr('fusion-banner-masks.json',json.dumps(banner_masks(z)))
             for name,data in entity_images(z):out.writestr(name,data)
+            for name,data in environment_images(z):out.writestr(name,data)
+            if vault:
+                out.writestr('fusion-java-assets.zip',vault)
+                out.writestr('fusion-assets-manifest.json',json.dumps(manifest,separators=(',',':')))
         return found,len(cat['tiles'])
     finally:
         if z:z.close()
