@@ -14,6 +14,7 @@ struct LocalPlayer;
 
 /* Entity component that performs model animation depending on movement speed and time */
 struct AnimatedComp {
+	double FusionSwingStart;
 	float BobbingModel;
 	float WalkTime, Swing;
 	float WalkTimeO, WalkTimeN, SwingO, SwingN, BobStrengthO, BobStrengthN;

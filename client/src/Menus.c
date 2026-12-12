@@ -548,9 +548,12 @@ static void PauseScreen_Layout(void* screen) {
 static void PauseScreen_Init(void* screen) {
 	struct PauseScreen* s = (struct PauseScreen*)screen;
 	static const struct SimpleButtonDesc javaDescs[] = {
-  {0,-50,"Options...",Menu_SwitchOptions},
-  {0,0,"Resource packs...",Menu_SwitchTexPacks},
-  {0,50,"Controls / hotkeys...",Menu_SwitchHotkeys}
+  {-160,-50,"Options...",Menu_SwitchOptions},
+  {160,-50,"Video settings...",Menu_SwitchGfx},
+  {-160,0,"Resource packs...",Menu_SwitchTexPacks},
+  {160,0,"Controls...",SwitchBindsMain},
+  {-160,50,"Chat settings...",Menu_SwitchChat},
+  {160,50,"Sound / general...",Menu_SwitchMisc}
  };
 	static const struct SimpleButtonDesc descs[] = {
 		{ -160,  -50, "Options...",             Menu_SwitchOptions   },
@@ -667,6 +670,7 @@ void ClassicPauseScreen_Show(void) {
 static struct OptionsGroupScreen {
 	Screen_Body
 	struct FontDesc textFont;
+ cc_bool javaMode;
 	struct ButtonWidget btns[8];
 	struct TextWidget desc;
 	struct ButtonWidget done;
@@ -694,15 +698,28 @@ static const struct SimpleButtonDesc optsGroup_btns[8] = {
 	{  160,   50, "Nostalgia options...", Menu_SwitchNostalgia   }
 };
 
+static const struct SimpleButtonDesc javaOpts_btns[6] = {
+ { -160, -100, "Music / general...", Menu_SwitchMisc },
+ {  160, -100, "Video settings...",  Menu_SwitchGfx },
+ { -160,  -50, "Controls...",        SwitchBindsMain },
+ {  160,  -50, "Chat settings...",   Menu_SwitchChat },
+ { -160,    0, "Interface / font...", Menu_SwitchGui },
+ {  160,    0, "Resource packs...",  Menu_SwitchTexPacks }
+};
+static const char* const javaOpts_descs[6] = {
+ "&eSound, music, and view bobbing", "&eFPS and view distance", "&eKeyboard and mouse bindings",
+ "&eChat visibility and options", "&eGUI scaling and fonts", "&eChoose a local resource pack"
+};
 static void OptionsGroupScreen_CheckHacksAllowed(void* screen) {
 	struct OptionsGroupScreen* s = (struct OptionsGroupScreen*)screen;
+	if (s->javaMode) return;
 	Widget_SetDisabled(&s->btns[6],
 			!Entities.CurPlayer->Hacks.CanAnyHacks); /* env settings */
 	s->dirty = true;
 }
 
 CC_NOINLINE static void OptionsGroupScreen_UpdateDesc(struct OptionsGroupScreen* s) {
-	TextWidget_SetConst(&s->desc, optsGroup_descs[s->selectedI], &s->textFont);
+	TextWidget_SetConst(&s->desc, (s->javaMode?javaOpts_descs:optsGroup_descs)[s->selectedI], &s->textFont);
 }
 
 static void OptionsGroupScreen_ContextLost(void* screen) {
@@ -719,7 +736,7 @@ static void OptionsGroupScreen_ContextRecreated(void* screen) {
 	Gui_MakeTitleFont(&titleFont);
 	Gui_MakeBodyFont(&s->textFont);
 
-	Menu_SetButtons(s->btns, &titleFont, optsGroup_btns, 8);
+	Menu_SetButtons(s->btns, &titleFont, s->javaMode?javaOpts_btns:optsGroup_btns, s->javaMode?6:8);
 	ButtonWidget_SetConst(&s->done, "Done", &titleFont);
 
 	if (s->selectedI >= 0) OptionsGroupScreen_UpdateDesc(s);
@@ -729,7 +746,7 @@ static void OptionsGroupScreen_ContextRecreated(void* screen) {
 
 static void OptionsGroupScreen_Layout(void* screen) {
 	struct OptionsGroupScreen* s = (struct OptionsGroupScreen*)screen;
-	Menu_LayoutButtons(s->btns, optsGroup_btns, 8);
+	Menu_LayoutButtons(s->btns, s->javaMode?javaOpts_btns:optsGroup_btns, s->javaMode?6:8);
 	Widget_SetLocation(&s->desc, ANCHOR_CENTRE, ANCHOR_CENTRE, 0, 100);
 	Menu_LayoutBack(&s->done);
 }
@@ -737,6 +754,7 @@ static void OptionsGroupScreen_Layout(void* screen) {
 static void OptionsGroupScreen_Init(void* screen) {
 	struct OptionsGroupScreen* s = (struct OptionsGroupScreen*)screen;
 
+	s->javaMode=Fusion_Ready;
 	Event_Register_(&UserEvents.HackPermsChanged, s, OptionsGroupScreen_CheckHacksAllowed);
 	s->widgets     = s->__widgets;
 	s->numWidgets  = 0;
@@ -744,7 +762,7 @@ static void OptionsGroupScreen_Init(void* screen) {
 	s->selectedI   = -1;
 	s->widgetsPerPage = 4;
 
-	Menu_AddButtons(s,  s->btns, 300, optsGroup_btns, 8);
+	Menu_AddButtons(s,  s->btns, 300, s->javaMode?javaOpts_btns:optsGroup_btns, s->javaMode?6:8);
 	TextWidget_Add(s,   &s->desc);
 	AddPrimaryButton(s, &s->done, Menu_SwitchPause);
 
@@ -760,7 +778,7 @@ static int OptionsGroupScreen_PointerMove(void* screen, int id, int x, int y) {
 	struct OptionsGroupScreen* s = (struct OptionsGroupScreen*)screen;
 	int i = Menu_DoPointerMove(s, id, x, y);
 	if (i == -1 || i == s->selectedI) return true;
-	if (i >= Array_Elems(optsGroup_descs)) return true;
+	if (i >= (s->javaMode?6:8)) return true;
 
 	s->selectedI = i;
 	OptionsGroupScreen_UpdateDesc(s);

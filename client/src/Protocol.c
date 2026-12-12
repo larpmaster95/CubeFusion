@@ -95,6 +95,7 @@ static struct CpeExt
 	pluginMessages_Ext  = { "PluginMessages", 1 },
  fusionInventory_Ext = { "CubeFusionInventory", 1 },
  fusionChunks_Ext = { "CubeFusionChunks", 1 },
+ fusionWide_Ext = { "CubeFusionBlocks4096", 1 },
  fusionDecor_Ext = { "CubeFusionDecorations", 1 },
 	extTeleport_Ext     = { "ExtEntityTeleport", 1 },
 	lightingMode_Ext    = { "LightingMode", 1 },
@@ -110,7 +111,7 @@ static struct CpeExt* cpe_clientExtensions[] = {
 	&messageTypes_Ext, &hackControl_Ext, &playerClick_Ext, &fullCP437_Ext, &longerMessages_Ext, &blockDefs_Ext,
 	&blockDefsExt_Ext, &bulkBlockUpdate_Ext, &textColors_Ext, &envMapAspect_Ext, &entityProperty_Ext, &extEntityPos_Ext,
 	&twoWayPing_Ext, &invOrder_Ext, &instantMOTD_Ext, &fastMap_Ext, &setHotbar_Ext, &setSpawnpoint_Ext, &velControl_Ext,
-	&customParticles_Ext, &pluginMessages_Ext, &fusionInventory_Ext, &fusionChunks_Ext, &fusionDecor_Ext, &extTeleport_Ext, &lightingMode_Ext, &cinematicGui_Ext, &notifyAction_Ext,
+	&customParticles_Ext, &pluginMessages_Ext, &fusionInventory_Ext, &fusionChunks_Ext, &fusionWide_Ext, &fusionDecor_Ext, &extTeleport_Ext, &lightingMode_Ext, &cinematicGui_Ext, &notifyAction_Ext,
 	&toggleBlockList_Ext,
 #ifdef CUSTOM_MODELS
 	&customModels_Ext,
@@ -134,7 +135,7 @@ static struct CpeExt* cpe_clientExtensions[] = {
 #else
 #define ReadBlock(data, value)\
 if (IsSupported(extBlocks_Ext)) {\
-	value = Mem_ReadU16_BE(data) % BLOCK_COUNT; data += 2;\
+	value = Mem_ReadU16_BE(data); data += 2; if (value >= BLOCK_COUNT || (!IsSupported(fusionWide_Ext) && value > 767)) value = BLOCK_STONE;\
 } else { value = *data++; }
 #endif
 
@@ -1321,7 +1322,7 @@ static void CPE_BulkBlockUpdate(cc_uint8* data) {
 		World_Unpack(index, x, y, z);
 
 #ifdef EXTENDED_BLOCKS
-		Game_UpdateBlock(x, y, z, blocks[i] % BLOCK_COUNT);
+		Game_UpdateBlock(x, y, z, blocks[i] < BLOCK_COUNT && (IsSupported(fusionWide_Ext) || blocks[i] <= 767) ? blocks[i] : BLOCK_STONE);
 #else
 		Game_UpdateBlock(x, y, z, blocks[i]);
 #endif
@@ -1915,7 +1916,7 @@ static cc_bool BlockDefs_ValidWireID(const cc_uint8* data) {
 #ifdef EXTENDED_BLOCKS
  if (IsSupported(extBlocks_Ext)) id = Mem_ReadU16_BE(data);
 #endif
- if (id >= BLOCK_COUNT) return false;
+ if (id >= BLOCK_COUNT || (!IsSupported(fusionWide_Ext) && id > 767)) return false;
  if (id == BLOCK_AIR && IsSupported(fusionInventory_Ext)) return false;
  return true;
 }

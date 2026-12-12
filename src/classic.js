@@ -1,7 +1,7 @@
 'use strict';
-const zlib=require('node:zlib');
-const fixed=s=>{const b=Buffer.alloc(64,32);Buffer.from(String(s).replace(/[^\x20-\x7e]/g,'?'),'ascii').copy(b,0,0,64);return b;};
-const text=b=>b.toString('ascii').replace(/ +$/,'');
+const zlib=require('node:zlib'),{encode,decode}=require('./charset');
+const fixed=s=>{const b=Buffer.alloc(64,32);encode(s).copy(b,0,0,64);return b;};
+const text=b=>decode(b).replace(/ +$/,'');
 const byte=n=>((Math.round(n)%256)+256)%256;
 const ang=n=>byte(n*256/360);
 // Java yaw 0 faces +Z; Classic yaw 0 faces -Z.

@@ -108,6 +108,10 @@ void AnimatedComp_GetCurrent(struct Entity* e, float t) {
 	if (e->Model->calcHumanAnims && !Game_SimpleArmsAnim) {
 		AnimatedComp_CalcHumanAnim(anim, idleXRot, idleZRot);
 	}
+ if (Fusion_Ready && anim->FusionSwingStart > 0 && Game.Time - anim->FusionSwingStart < 0.3) {
+  float swing=(float)((Game.Time-anim->FusionSwingStart)/0.3);
+  anim->RightArmX -= Math_SinF(swing*MATH_PI)*1.35f;
+ }
 }
 
 

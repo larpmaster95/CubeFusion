@@ -95,6 +95,52 @@ def gui_images(z):
         if dest=='fusion-widgets.png':yield 'gui.png',buf.getvalue()
         if dest=='fusion-icons.png':yield 'icons.png',buf.getvalue()
 
+def java_font(z):
+    if not z:return None
+    ascii_img=read_png(z,'font/ascii')
+    if ascii_img is None:return None
+    ascii_img=ascii_img.resize((256,256),Image.Resampling.NEAREST)
+    table=json.loads((BASE/'assets/cp437.json').read_text());out=Image.new('RGBA',(256,256));pages={}
+    for i,cp in enumerate(table):
+        if 32<=cp<127:
+            glyph=ascii_img.crop(((cp%16)*16,(cp//16)*16,(cp%16+1)*16,(cp//16+1)*16))
+        else:
+            pg=cp>>8
+            if pg not in pages:pages[pg]=read_png(z,'font/unicode_page_%02x'%pg)
+            page=pages[pg]
+            if page is None:continue
+            page=page.resize((256,256),Image.Resampling.NEAREST);v=cp&255
+            glyph=page.crop(((v%16)*16,(v//16)*16,(v%16+1)*16,(v//16+1)*16))
+            box=glyph.getbbox()
+            if box:glyph=glyph.crop((box[0],0,box[2],16))
+        out.paste(glyph,((i%16)*16,(i//16)*16))
+    b=io.BytesIO();out.save(b,format='PNG');return b.getvalue()
+
+def animations(z,cat,size):
+    # Classic renderer supports horizontal strips and a fixed frame interval.
+    if not z:return None
+    rows=[]
+    for i,name in enumerate(cat['tiles']):
+        name=ALIASES.get(name,name);im=read_png(z,'blocks/'+name)
+        if im is None or im.height<=im.width or im.height%im.width:continue
+        n=min(64,im.height//im.width);meta=None
+        for prefix in ('assets/minecraft/textures/','textures/'):
+            try:meta=json.loads(z.read(prefix+'blocks/'+name+'.png.mcmeta')).get('animation',{});break
+            except (KeyError,ValueError,TypeError):pass
+        if not isinstance(meta,dict):continue
+        order=meta.get('frames',list(range(n)))
+        if not isinstance(order,list):continue
+        order=[f.get('index') if isinstance(f,dict) else f for f in order][:64];order=[f for f in order if isinstance(f,int) and 0<=f<n]
+        if len(order)<2:continue
+        delay=meta.get('frametime',1);delay=max(0,min(65535,int(delay)-1)) if isinstance(delay,(int,float)) else 0
+        rows.append((i,im,order,delay))
+    if not rows:return None
+    atlas=Image.new('RGBA',(max(len(r[2]) for r in rows)*size,len(rows)*size));desc=[]
+    for y,(i,im,order,delay) in enumerate(rows):
+        for x,f in enumerate(order):atlas.paste(im.crop((0,f*im.width,im.width,(f+1)*im.width)).resize((size,size),Image.Resampling.NEAREST),(x*size,y*size))
+        desc.append(f'{i%16} {i//16} 0 {y*size} {size} {len(order)} {delay}')
+    b=io.BytesIO();atlas.save(b,format='PNG');return b.getvalue(),('\n'.join(desc)+'\n').encode()
+
 def entity_images(z):
     mapping={'char.png':'entity/steve','chicken.png':'entity/chicken','creeper.png':'entity/creeper/creeper','pig.png':'entity/pig/pig','sheep.png':'entity/sheep/sheep','sheep_fur.png':'entity/sheep/sheep_fur','skeleton.png':'entity/skeleton/skeleton','spider.png':'entity/spider/spider','zombie.png':'entity/zombie/zombie'}
     for dest,source in mapping.items():
@@ -137,6 +183,10 @@ def convert(catalog_path,output,source=None,size=16):
         with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED) as out:
             out.writestr('terrain.png',buf.getvalue());out.writestr('fusion-items.png',item_buf.getvalue())
             for name,data in gui_images(z):out.writestr(name,data)
+            font=java_font(z)
+            if font:out.writestr('default.png',font)
+            anim=animations(z,cat,size)
+            if anim:out.writestr('animations.png',anim[0]);out.writestr('animations.txt',anim[1])
             out.writestr('fusion-banner-masks.json',json.dumps(banner_masks(z)))
             for name,data in entity_images(z):out.writestr(name,data)
         return found,len(cat['tiles'])

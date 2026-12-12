@@ -54,13 +54,13 @@ static int uiScale, panelKind, slotX[MAX_SLOTS],slotY[MAX_SLOTS];
 static void Send(int type,int a,int b,int c,int d,int e,int f) {
  cc_uint8 p[64]={0};p[0]=type;p[1]=a;p[2]=b;p[3]=c;p[4]=d;p[5]=e;p[6]=f;CPE_SendPluginMessage(FUSION_CHANNEL,p);
 }
-static void CopyName(char* dst,const cc_uint8* src,int n) {int i;for(i=0;i<n-1&&src[i];i++){char c=src[i];dst[i]=(c>=32&&c<127&&c!='&')?c:'?';}dst[i]=0;}
+static void CopyName(char* dst,const cc_uint8* src,int n) {int i;for(i=0;i<n-1&&src[i];i++){cc_uint8 c=src[i];dst[i]=(c!='&')?c:'?';}dst[i]=0;}
 static void ReadItem(struct FItem* i,cc_uint8* p) {i->id=(p[2]<<8)|p[3];i->damage=(p[4]<<8)|p[5];i->count=p[6];i->block=p[7]|(p[63]<<8);CopyName(i->name,p+8,56);}
 static int Cursor(float n){return n<=0?0:n>=1?15:(int)(n*16);}
 void Fusion_Interact(cc_bool dig){struct RayTracer* r=&Game_SelectedPos;cc_uint8 p[64]={0};cc_bool fresh=dig?freshLeft:freshRight;static const cc_uint8 faces[]={4,5,2,3,0,1};if(!Fusion_Ready)return;if((dig?usedEntityLeft:usedEntityRight))return;
  if(dig?freshLeft:freshRight){struct Entity* self=&Entities.CurPlayer->Base;Vec3 eye=Entity_GetEyePosition(self),dir=Vec3_GetDirVector(self->Yaw*MATH_DEG2RAD,self->Pitch*MATH_DEG2RAD),diff;int i,target=-1;float near=state.mode==1?4.5f:3.0f,t0,t1;if(r->valid){Vec3_Sub(&diff,&r->intersect,&eye);near=min(near,Math_SqrtF(Vec3_LengthSquared(&diff)));}for(i=0;i<127;i++){struct Entity* e=Entities.List[i];if(!e||!Intersection_RayIntersectsRotatedBox(eye,dir,e,&t0,&t1)||t0<0||t0>near)continue;near=t0;target=i;}if(dig)freshLeft=false;else freshRight=false;if(target>=0){Send(27,target,dig?1:0,0,0,0,0);if(dig)usedEntityLeft=true;else usedEntityRight=true;return;}}p[0]=dig?25:24;p[13]=fresh;if(r->valid&&r->pos.x>=0&&r->pos.x<256&&r->pos.y>=0&&r->pos.y<256&&r->pos.z>=0&&r->pos.z<256&&r->closest<6){p[1]=1;p[2]=r->pos.x;p[3]=r->pos.y;p[4]=r->pos.z;p[5]=faces[r->closest];p[6]=Cursor(r->intersect.x-r->pos.x);p[7]=Cursor(r->intersect.y-r->pos.y);p[8]=Cursor(r->intersect.z-r->pos.z);}Mem_WriteU32_BE(p+9,Fusion_ChunkEpoch);CPE_SendPluginMessage(FUSION_CHANNEL,p);}
 void Fusion_CancelDig(void){freshLeft=usedEntityLeft=false;if(Fusion_Ready)Send(26,0,0,0,0,0,0);}
-void Fusion_BeginClick(cc_bool dig){if(dig){freshLeft=true;usedEntityLeft=false;}else{freshRight=true;usedEntityRight=false;}}
+void Fusion_BeginClick(cc_bool dig){if(dig){freshLeft=true;usedEntityLeft=false;if(Fusion_Ready)Entities.CurPlayer->Base.Anim.FusionSwingStart=Game.Time;}else{freshRight=true;usedEntityRight=false;}}
 void Fusion_EndUse(void){freshRight=usedEntityRight=false;if(Fusion_Ready)Send(29,0,0,0,0,0,0);}
 void Fusion_Drop(cc_bool stack){if(Fusion_Ready)Send(30,stack,0,0,0,0,0);}
 void Fusion_Movement(void){int flags;if(!Fusion_Ready)return;Fusion_Sneaking=!Gui.InputGrab&&Input_IsShiftPressed();flags=(Fusion_Sneaking?1:0)|(!Gui.InputGrab&&!Fusion_Sneaking&&Input_IsCtrlPressed()&&(state.food>6||state.mode==1)?2:0)|(Entities.CurPlayer->Hacks.Flying?4:0);if(flags!=moveFlags){moveFlags=flags;Send(28,flags,0,0,0,0,0);}if(knockbackPending){Entities.CurPlayer->Base.Velocity=knockback;knockbackPending=false;}Entities.CurPlayer->Base.Velocity.x+=explosion.x;Entities.CurPlayer->Base.Velocity.y+=explosion.y;Entities.CurPlayer->Base.Velocity.z+=explosion.z;Vec3_Set(explosion,0,0,0);}
@@ -83,6 +83,7 @@ void Fusion_Packet(cc_uint8* p) {
  case 9:if(Fusion_Ready){knockback.x=(cc_int16)((p[1]<<8)|p[2])/8000.0f;knockback.y=(cc_int16)((p[3]<<8)|p[4])/8000.0f;knockback.z=(cc_int16)((p[5]<<8)|p[6])/8000.0f;knockbackPending=true;}break;
  case 51:if(idx<16){int j;for(j=0;j<60&&p[2+j];j++)sidebarIncoming[idx][j]=p[2+j];sidebarIncoming[idx][j]=0;}break;
  case 52:sidebarCount=min(16,idx);Mem_Copy(sidebarLines,sidebarIncoming,sizeof(sidebarLines));sidebarDirty=true;break;
+ case 55:if(Fusion_Ready&&Entities.List[idx])Entities.List[idx]->Anim.FusionSwingStart=Game.Time;break;
  case 54:armorPoints=min(20,idx);hudDirty=true;break;
  case 53:if(Fusion_Ready){explosion.x+=(cc_int16)((p[1]<<8)|p[2])/8000.0f;explosion.y+=(cc_int16)((p[3]<<8)|p[4])/8000.0f;explosion.z+=(cc_int16)((p[5]<<8)|p[6])/8000.0f;}break;
  case 10:xpBar=p[1];xpLevel=(p[2]<<8)|p[3];hudDirty=true;break;

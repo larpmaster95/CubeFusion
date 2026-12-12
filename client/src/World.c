@@ -103,7 +103,7 @@ CC_NOINLINE void World_SetDimensions(int width, int height, int length) {
 #ifdef EXTENDED_BLOCKS
 void World_SetMapUpper(BlockRaw* blocks) {
 	World.Blocks2 = blocks;
-	World.IDMask  = 0x3FF;
+	World.IDMask  = BLOCK_MAX_DEFINED;
 }
 #endif
 
